@@ -690,6 +690,20 @@
     const SUPABASE_KEY = 'sb_publishable_A1TK74sY55nUvsjgYampKA_sxFb0tll';   // ochiq kalit (service_role EMAS!)
     const PHONE_LOGIN_DOMAIN = 'tel.ayiti-lims.uz';   // telefon raqam shu domen bilan ichki login-emailga aylanadi
     const CLOUD = !!(SUPABASE_URL && SUPABASE_KEY && window.supabase);
+
+    // Laboratoriya rekvizitlari (rasmiy protokol shapkasi uchun — "Хулоса №2" shaklidan olingan)
+    const LAB = {
+      committee: 'КОМИТЕТ РУЗ ПО АВТОМОБИЛЬНЫМ ДОРОГАМ',
+      org: 'ГОСУДАРСТВЕННОЕ УЧРЕЖДЕНИЕ',
+      institute: 'АВТОДОРОЖНЫЙ НАУЧНО-ИССЛЕДОВАТЕЛЬСКИЙ ИНСТИТУТ',
+      lab: 'ИСПЫТАТЕЛЬНАЯ ЛАБОРАТОРИЯ',
+      phone: '90 989 29 39', email: 'ayiti@mail.ru', web: 'www.ayiti.uz',
+      accreditation: 'O’ZAK.SL.0213 от 27.06.2022г. до 26.06.2027г.', accreditedUntil: '2027-06-26',
+      smk: 'ДП СМК 13:F04',
+      address: '100000, Республика Узбекистан, город Ташкент, МирзоУлугбекский район, улица Мустакиллик, дом 68а',
+      headTitle: 'Начальник Испытательной лаборатории', head: 'Курбонов С.З.',
+      formVersion: '1.0', formDate: '26.03.2023 г.'
+    };
     const sb = CLOUD ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
     // =====================================================================
@@ -845,9 +859,9 @@
           subcontractor: 'Jalb qilinmagan', condition: 'Harorat 22±5 °C   Nisbiy namlik, %: 55±20', testDate: '31.07.2026 y',
           deviations: 'Yo‘q', opinions: 'Yo‘q', normCoeff: 1.22,
           rows: [
-            { pk: '6+30', wet: '2.28 / 2.29', dry: '2.21 / 2.22', moisture: '3.3 / 3.1', bulk: '1.79', coeff: 1.23 },
-            { pk: '8+00', wet: '2.25 / 2.25', dry: '2.18 / 2.18', moisture: '2.9 / 3.1', bulk: '1.79', coeff: 1.22 },
-            { pk: '9+50', wet: '2.27 / 2.29', dry: '2.20 / 2.21', moisture: '3.3 / 3.3', bulk: '1.79', coeff: 1.23 }
+            { pk: '6+30', m: [{ wet: 2.28, w: 3.3, bulk: 1.79, dry: 2.21, coeff: 1.23 }, { wet: 2.29, w: 3.1, bulk: 1.79, dry: 2.22, coeff: 1.24 }] },
+            { pk: '8+00', m: [{ wet: 2.25, w: 2.9, bulk: 1.79, dry: 2.18, coeff: 1.22 }, { wet: 2.25, w: 3.1, bulk: 1.79, dry: 2.18, coeff: 1.22 }] },
+            { pk: '9+50', m: [{ wet: 2.27, w: 3.3, bulk: 1.79, dry: 2.20, coeff: 1.23 }, { wet: 2.29, w: 3.3, bulk: 1.79, dry: 2.21, coeff: 1.24 }] }
           ]
         },
         labData: {
@@ -907,7 +921,9 @@
       { id: 'N-03', code: 'EN 14023', title: 'Полимер-модификацияланган битумлар', parameter: 'Юмшаш ҳарорати (КШ)', min: 55.0, max: 85.0, unit: '°C', url: 'https://avtoyulnorma.uz/', uncert: 0.8 },
       { id: 'N-04', code: 'O‘zDSt 3102', title: 'Автомобиль йўллари қопламаси текислиги', parameter: 'IRI текислик индекси', min: 0.5, max: 2.2, unit: 'м/км', url: 'https://avtoyulnorma.uz/', uncert: 0.1 },
       { id: 'N-05', code: 'SHNK 2.05.02-07', title: 'Автомобиль йўллари. Лойиҳалаш меъёрлари', parameter: 'Зичланиш коэффициенти', min: 0.98, max: 1.05, unit: 'коэф.', url: 'https://avtoyulnorma.uz/', uncert: 0.01 },
-      { id: 'N-06', code: 'MQN 29-2007', title: 'Avtomobil yo‘llari ko‘tarmalarining zichlanganlik darajasini nazorat qilishning texnologik qoidalari', parameter: 'Zichlik koeffitsienti', min: 1.22, max: null, unit: 'коэф.', url: 'https://avtoyulnorma.uz/', uncert: 0.01 }
+      { id: 'N-06', code: 'MQN 29-2007', title: 'Avtomobil yo‘llari ko‘tarmalarining zichlanganlik darajasini nazorat qilishning texnologik qoidalari', parameter: 'Yo‘l poyi zichlanganlik koeffitsienti', min: 1.22, max: null, unit: 'коэф.', url: 'https://avtoyulnorma.uz/', uncert: 0.01 },
+      { id: 'N-07', code: 'MQN 29-2007', title: 'Avtomobil yo‘llari ko‘tarmalarining zichlanganlik darajasini nazorat qilishning texnologik qoidalari', parameter: 'Yo‘l asosi zichlanganlik koeffitsienti', min: 1.25, max: null, unit: 'коэф.', url: 'https://avtoyulnorma.uz/', uncert: 0.01 },
+      { id: 'N-08', code: 'GOST 12730.1-2020', title: 'Бетоны. Методы определения плотности', parameter: 'Средняя плотность', min: null, max: null, unit: 'g/cm³', url: 'https://avtoyulnorma.uz/', uncert: 0.041 }
     ];
 
     const INITIAL_AUDIT = [
@@ -1187,7 +1203,7 @@
     }
     function dateStatus(iso) {
       const vu = parseIso(iso);
-      if (!vu) return { level: 'expired', days: -1 };
+      if (!vu) return { level: 'expired', days: 0, missing: true };
       const d = daysBetween(today(), vu);
       if (d < 0) return { level: 'expired', days: d };
       if (d <= 30) return { level: 'expiring', days: d };
@@ -1198,6 +1214,7 @@
     function staffCheck(staffId, codes) {
       const st = state.staff.find(x => x.id === staffId);
       if (!st) return { ok: false, text: 'Ижрочи ходимни танланг (6.2).' };
+      if (staffStatus(st).missing) return { ok: false, text: `${st.name}: ваколат ҳужжати ва муддати киритилмаган («Ресурслар» бўлимида тўлдиринг).` };
       if (staffStatus(st).level === 'expired') return { ok: false, text: `${st.name}: ваколат муддати ўтган (${fmtDate(st.authorizedUntil)}).` };
       const bad = [...new Set(codes.filter(c => c && !isAuthorized(st, c)))];
       if (bad.length) return { ok: false, text: `${st.name} қуйидаги усулларга ваколатсиз: ${bad.join(', ')}.` };
@@ -1241,12 +1258,47 @@
       }
       return { k: null, value: null };
     }
-    function pkCalc(wet1, wet2, w1, w2, bulk) {
-      const W = [num(wet1), num(wet2)], M = [num(w1), num(w2)], B = num(bulk);
-      if (W.some(v => v === null || v <= 0) || M.some(v => v === null || v < 0) || B === null || B <= 0) return null;
-      const dry = W.map((rho, i) => round2(rho / (1 + M[i] / 100)));
-      return { dry, coeff: round2(((dry[0] + dry[1]) / 2) / B) };
+    // MQN 29-2007: ρd = ρ / (1 + 0,01·W);  K = ρd / ρto'kma — HAR BIR O'LCHOV UCHUN ALOHIDA
+    // (A/15–A/31 hisobotlaridagi 39 ta o'lchov bilan tekshirilgan: 37 tasi aynan mos)
+    function pkMeas(wet, w, bulk) {
+      const r = num(wet), W = num(w), B = num(bulk);
+      if (r === null || W === null || B === null || r <= 0 || B <= 0 || W < 0) return null;
+      const dry = r / (1 + W / 100);
+      return { wet: r, w: W, bulk: B, dry: round2(dry), coeff: round2(dry / B) };
     }
+    function pkMeasList(row) {
+      if (Array.isArray(row.m)) return row.m;
+      const sp = v => String(v ?? '').split('/').map(x => x.trim());
+      const W = sp(row.wet), D = sp(row.dry), M = sp(row.moisture);
+      return W.map((_, i) => ({ wet: num(W[i]), dry: num(D[i]), w: num(M[i]), bulk: num(row.bulk), coeff: i === 0 ? num(row.coeff) : null }));
+    }
+    const fmtDec = (v, d = 2) => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v))) ? '—' : Number(v).toFixed(d).replace('.', ',');
+    const PK_LAYERS = {
+      '1.22': { label: 'Yo‘l poyi (≥ 1,22)', purpose: 'Yo‘l poyi zichlanganlik koeffitsientini hajm egallash usuli bilan aniqlash' },
+      '1.25': { label: 'Yo‘l asosi (≥ 1,25)', purpose: 'Yo‘l asosi zichlanganlik koeffitsientini hajm egallash usuli bilan aniqlash' }
+    };
+    function pkTableHtml(rt, canEdit, th) {
+      const norm = Number(rt.normCoeff);
+      const head = `
+        <thead class="bg-slate-100 font-bold text-center"><tr>
+          <th class="${th}" rowspan="2">№</th><th class="${th}" rowspan="2">PK o‘rni</th><th class="${th}" colspan="2">SHQA zichligi, g/cm³</th>
+          <th class="${th}" rowspan="2">Namlik, %</th><th class="${th}" rowspan="2">To‘kma zichlik, g/cm³</th><th class="${th}" rowspan="2">Zichlik koeffitsienti, ${fmtDec(norm)}</th>
+          ${canEdit ? `<th class="${th}" rowspan="2"></th>` : ''}
+        </tr><tr><th class="${th}">Nam holatda</th><th class="${th}">Quruq holatda</th></tr></thead>`;
+      const rows = rt.rows || [];
+      const body = rows.length ? rows.map((row, i) => {
+        const ms = pkMeasList(row);
+        return ms.map((m, j) => `<tr>
+          ${j === 0 ? `<td class="${th} text-center" rowspan="${ms.length}">${i + 1}</td><td class="${th} text-center font-mono font-semibold" rowspan="${ms.length}">${esc(row.pk)}</td>` : ''}
+          <td class="${th} text-center font-mono">${fmtDec(m.wet)}</td><td class="${th} text-center font-mono">${fmtDec(m.dry)}</td>
+          <td class="${th} text-center font-mono">${fmtDec(m.w, 1)}</td><td class="${th} text-center font-mono">${fmtDec(m.bulk)}</td>
+          <td class="${th} text-center font-mono font-bold ${m.coeff === null ? '' : Number(m.coeff) >= norm ? 'text-emerald-700' : 'text-rose-700'}">${fmtDec(m.coeff)}</td>
+          ${canEdit && j === 0 ? `<td class="${th} text-center" rowspan="${ms.length}"><button type="button" data-del-pk="${i}" class="del-pk-btn text-rose-600 hover:underline cursor-pointer">Ўчириш</button></td>` : ''}
+        </tr>`).join('');
+      }).join('') : `<tr><td colspan="${canEdit ? 8 : 7}" class="${th} text-center text-slate-400">Қаторлар йўқ</td></tr>`;
+      return `<table class="w-full border-collapse border border-slate-400 text-[11px]">${head}<tbody>${body}</tbody></table>`;
+    }
+    const pkAllMeas = rt => (rt?.rows || []).flatMap(pkMeasList).filter(m => m.coeff !== null && m.coeff !== undefined);
 
     const eqStatus = eq => dateStatus(eq?.validUntil);
 
@@ -1630,7 +1682,7 @@
         alerts += state.staff.filter(x => staffStatus(x).level !== 'valid').map(x => {
           const st = staffStatus(x), exp = st.level === 'expired';
           return `<div class="p-3 rounded-xl border ${exp ? 'bg-rose-50 border-rose-200 text-rose-900' : 'bg-amber-50 border-amber-200 text-amber-900'} flex items-center justify-between gap-2 text-xs">
-            <div><p class="font-bold">Ходим ваколати: ${esc(x.name)}</p><p class="opacity-80">${fmtDate(x.authorizedUntil)} (${exp ? `${Math.abs(st.days)} кун ўтди` : `${st.days} кун қолди`})</p></div>
+            <div><p class="font-bold">Ходим ваколати: ${esc(x.name)}</p><p class="opacity-80">${st.missing ? 'Ваколат ҳужжати ва муддати киритилмаган' : `${fmtDate(x.authorizedUntil)} (${exp ? `${Math.abs(st.days)} кун ўтди` : `${st.days} кун қолди`})`}</p></div>
             <span class="px-2 py-0.5 rounded-full font-bold ${exp ? 'bg-rose-200 text-rose-900' : 'bg-amber-200 text-amber-900'}">${exp ? 'БЛОКЛАНГАН' : 'ЯҚИН'}</span></div>`;
         }).join('');
         alerts += state.rooms.map(rm => ({ rm, lt: latestEnv(rm.id) })).filter(x => x.lt && envCheck(x.rm.id, x.lt.t, x.lt.h).ok === false).map(x => `
@@ -1773,7 +1825,7 @@
     function staffOptionsHtml(code, selectedId) {
       return '<option value="">— Ижрочини танланг —</option>' + state.staff.map(st => {
         const s = staffStatus(st), auth = isAuthorized(st, code), ok = s.level !== 'expired' && auth;
-        const tag = s.level === 'expired' ? '⛔ ваколат муддати ўтган' : !auth ? '⛔ бу усулга ваколатсиз' : s.level === 'expiring' ? `⚠️ ваколатга ${s.days} кун қолди` : '✅';
+        const tag = s.missing ? '⛔ ваколат маълумоти киритилмаган' : s.level === 'expired' ? '⛔ ваколат муддати ўтган' : !auth ? '⛔ бу усулга ваколатсиз' : s.level === 'expiring' ? `⚠️ ваколатга ${s.days} кун қолди` : '✅';
         return `<option value="${esc(st.id)}" ${st.id === selectedId ? 'selected' : ''} ${ok ? '' : 'disabled'}>${esc(st.name)} — ${esc(st.position)} ${tag}</option>`;
       }).join('');
     }
@@ -1916,41 +1968,33 @@
         <div class="bg-blue-50/50 p-4 rounded-xl border border-blue-200 space-y-3 mb-4 text-xs">
           <div>
             <h4 class="font-bold text-blue-950">Дала синови ҳисобот шаблони (PK жадвали, ${esc(rt.reportNo)})</h4>
-            <p class="text-[11px] text-slate-500">Меъёрий зичлик коэффициенти: ≥ ${esc(rt.normCoeff)} • Автоматик ҳисоб: ρd = ρ / (1 + 0,01·W); K = ρd(ўртача) / ρтўкма</p>
+            <p class="text-[11px] text-slate-500">Ҳар бир PK да 2 та ўлчов. Автоматик ҳисоб (MQN 29-2007): ρd = ρ / (1 + 0,01·W); K = ρd / ρтўкма — ҳар бир ўлчов учун алоҳида.</p>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <select id="rtNormCoeff" ${dis} class="px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white">
+              ${Object.entries(PK_LAYERS).map(([k, v]) => `<option value="${k}" ${Number(rt.normCoeff) === Number(k) ? 'selected' : ''}>${v.label}</option>`).join('')}
+            </select>
             <input id="rtObject" type="text" value="${esc(rt.objectName)}" ${dis} placeholder="Объект номи" class="px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white" />
             <input id="rtLocation" type="text" value="${esc(rt.location)}" ${dis} placeholder="Синов ўтказилган жой (PK)" class="px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white" />
             <input id="rtContractor" type="text" value="${esc(rt.contractor)}" ${dis} placeholder="Қурилиш ташкилоти" class="px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white" />
           </div>
-          <div class="overflow-x-auto bg-white rounded-lg border border-slate-200">
-            <table class="w-full text-[11px] text-left border-collapse">
-              <thead class="bg-slate-100 text-slate-600"><tr>
-                <th class="p-1.5 border-b">PK o‘rni</th><th class="p-1.5 border-b">ρ nam / ρd quruq, g/cm³</th><th class="p-1.5 border-b">Namlik W, %</th><th class="p-1.5 border-b">To‘kma</th><th class="p-1.5 border-b">Zichlik koef.</th>${canEdit ? '<th class="p-1.5 border-b"></th>' : ''}
-              </tr></thead>
-              <tbody>
-                ${(rt.rows || []).map((row, i) => `
-                  <tr class="border-b border-slate-100">
-                    <td class="p-1.5 font-mono font-semibold">${esc(row.pk)}</td>
-                    <td class="p-1.5 font-mono">${esc(row.wet)} / ${esc(row.dry)}</td>
-                    <td class="p-1.5 font-mono">${esc(row.moisture)}</td>
-                    <td class="p-1.5 font-mono">${esc(row.bulk)}</td>
-                    <td class="p-1.5 font-mono font-bold ${Number(row.coeff) >= Number(rt.normCoeff) ? 'text-emerald-700' : 'text-rose-700'}">${esc(row.coeff)}${row.auto ? ' <span class="text-[9px] font-normal text-slate-400">авто</span>' : ''}</td>
-                    ${canEdit ? `<td class="p-1.5 text-right"><button type="button" data-del-pk="${i}" class="del-pk-btn text-rose-600 hover:underline cursor-pointer">Ўчириш</button></td>` : ''}
-                  </tr>`).join('') || `<tr><td colspan="6" class="p-2 text-center text-slate-400">Қаторлар йўқ</td></tr>`}
-              </tbody>
-            </table>
-          </div>
+          <div class="overflow-x-auto bg-white rounded-lg">${pkTableHtml(rt, canEdit, 'border border-slate-300 p-1.5')}</div>
+          ${(() => { const all = pkAllMeas(rt); if (!all.length) return ''; const mn = Math.min(...all.map(m => m.coeff)); const bad = all.filter(m => m.coeff < Number(rt.normCoeff)).length;
+            return `<p class="text-[11px] ${bad ? 'text-rose-700 font-semibold' : 'text-emerald-700 font-semibold'}">${all.length} та ўлчов • энг кичик K = ${fmtDec(mn)} • ${bad ? `${bad} та ўлчов меъёрдан паст` : 'барча ўлчовлар меъёрга мос'}</p>`; })()}
           ${canEdit ? `
-          <div class="flex flex-wrap items-center gap-2">
-            <input id="newPk" type="text" placeholder="PK (10+50)" class="w-24 px-2 py-1 border border-slate-300 rounded bg-white" />
-            <input id="newWet1" type="text" inputmode="decimal" placeholder="ρ nam 1" class="pk-inp w-20 px-2 py-1 border border-slate-300 rounded bg-white font-mono" />
-            <input id="newWet2" type="text" inputmode="decimal" placeholder="ρ nam 2" class="pk-inp w-20 px-2 py-1 border border-slate-300 rounded bg-white font-mono" />
-            <input id="newM1" type="text" inputmode="decimal" placeholder="W1, %" class="pk-inp w-16 px-2 py-1 border border-slate-300 rounded bg-white font-mono" />
-            <input id="newM2" type="text" inputmode="decimal" placeholder="W2, %" class="pk-inp w-16 px-2 py-1 border border-slate-300 rounded bg-white font-mono" />
-            <input id="newBulk" type="text" inputmode="decimal" placeholder="To‘kma" class="pk-inp w-20 px-2 py-1 border border-slate-300 rounded bg-white font-mono" />
-            <button type="button" id="btnAddPkRow" class="px-2.5 py-1 rounded bg-white border border-blue-300 text-blue-800 font-semibold cursor-pointer">+ Қатор</button>
-            <span id="pkPreview" class="text-[11px] font-mono text-slate-600"></span>
+          <div class="p-2 rounded-lg bg-white border border-dashed border-blue-300 space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="newPk" type="text" placeholder="PK (10+50)" class="w-24 px-2 py-1 border border-slate-300 rounded bg-white" />
+              <span class="text-slate-500">1-ўлчов:</span>
+              <input id="newWet1" type="text" inputmode="decimal" placeholder="ρ nam" class="pk-inp w-16 px-2 py-1 border border-slate-300 rounded bg-white font-mono" />
+              <input id="newM1" type="text" inputmode="decimal" placeholder="W, %" class="pk-inp w-14 px-2 py-1 border border-slate-300 rounded bg-white font-mono" />
+              <span class="text-slate-500">2-ўлчов:</span>
+              <input id="newWet2" type="text" inputmode="decimal" placeholder="ρ nam" class="pk-inp w-16 px-2 py-1 border border-slate-300 rounded bg-white font-mono" />
+              <input id="newM2" type="text" inputmode="decimal" placeholder="W, %" class="pk-inp w-14 px-2 py-1 border border-slate-300 rounded bg-white font-mono" />
+              <input id="newBulk" type="text" inputmode="decimal" placeholder="To‘kma" class="pk-inp w-16 px-2 py-1 border border-slate-300 rounded bg-white font-mono" />
+              <button type="button" id="btnAddPkRow" class="px-2.5 py-1 rounded bg-blue-700 hover:bg-blue-800 text-white font-semibold cursor-pointer">+ PK қўшиш</button>
+            </div>
+            <p id="pkPreview" class="text-[11px] font-mono text-slate-600"></p>
           </div>` : ''}
         </div>` : (canEdit ? `<div class="mb-4"><button type="button" id="btnCreateTemplate" class="px-3 py-1.5 rounded-lg border border-dashed border-blue-300 text-blue-800 text-xs font-semibold hover:bg-blue-50 cursor-pointer">+ Дала синови PK жадвали шаблонини қўшиш (MQN 29-2007)</button></div>` : '')}
 
@@ -2184,9 +2228,17 @@
 
       // --- PK qatori jonli hisobi ---
       const pkPrev = () => {
-        const c = pkCalc(val('newWet1'), val('newWet2'), val('newM1'), val('newM2'), val('newBulk'));
-        if ($('pkPreview')) $('pkPreview').textContent = c ? `ρd = ${c.dry[0].toFixed(2)} / ${c.dry[1].toFixed(2)} → K = ${c.coeff.toFixed(2)}` : '';
+        const a = pkMeas(val('newWet1'), val('newM1'), val('newBulk')), b = pkMeas(val('newWet2'), val('newM2'), val('newBulk'));
+        const f = m => m ? `ρd = ${fmtDec(m.dry)}, K = ${fmtDec(m.coeff)}` : '—';
+        if ($('pkPreview')) $('pkPreview').textContent = (a || b) ? `1-ўлчов: ${f(a)}   •   2-ўлчов: ${f(b)}` : '';
       };
+      const ncSel = $('rtNormCoeff');
+      if (ncSel && !ncSel.disabled) ncSel.addEventListener('change', () => {
+        order.reportTemplate.normCoeff = Number(ncSel.value);
+        order.reportTemplate.purpose = PK_LAYERS[ncSel.value].purpose;
+        addAudit(`${order.id}: PK шаблони меъёри ўзгартирилди → K ≥ ${ncSel.value}`, 'info', order.id);
+        persist(); renderLab();
+      });
       document.querySelectorAll('.pk-inp').forEach(el => el.addEventListener('input', pkPrev));
 
       // --- Tugmalar ---
@@ -2223,21 +2275,19 @@
           subcontractor: 'Jalb qilinmagan', condition: '', testDate: `${fmtDate(new Date())} y`,
           deviations: 'Yo‘q', opinions: 'Yo‘q', normCoeff: 1.22, rows: []
         };
+        order.reportTemplate.purpose = PK_LAYERS['1.22'].purpose;
         addAudit(`${order.id}: дала синови PK шаблони яратилди`, 'info', order.id);
         persist(); renderLab();
       });
       on('btnAddPkRow', () => {
         const pk = val('newPk');
-        const c = pkCalc(val('newWet1'), val('newWet2'), val('newM1'), val('newM2'), val('newBulk'));
-        if (!pk || !c) { showToast('PK, иккала ρ nam, иккала W ва то‘кма зичликни сон билан киритинг.', 'error'); return; }
-        const row = {
-          pk, wet: `${num(val('newWet1')).toFixed(2)} / ${num(val('newWet2')).toFixed(2)}`, dry: `${c.dry[0].toFixed(2)} / ${c.dry[1].toFixed(2)}`,
-          moisture: `${num(val('newM1'))} / ${num(val('newM2'))}`, bulk: num(val('newBulk')).toFixed(2), coeff: c.coeff, auto: true
-        };
+        const a = pkMeas(val('newWet1'), val('newM1'), val('newBulk')), b = pkMeas(val('newWet2'), val('newM2'), val('newBulk'));
+        if (!pk || !a || !b) { showToast('PK, иккала ўлчовнинг ρ nam ва W қийматлари ҳамда то‘кма зичликни сон билан киритинг.', 'error'); return; }
+        if ((order.reportTemplate.rows || []).some(r => r.pk === pk)) { showToast(`PK ${pk} аллақачон жадвалда бор.`, 'error'); return; }
         syncTemplateFields(order);
-        order.reportTemplate.rows.push(row);
-        addAudit(`${order.id}: PK ${row.pk} қатори қўшилди (ρd ${row.dry}, K = ${row.coeff}, автоматик ҳисоб)`, 'info', order.id);
-        persist(); renderLab(); showToast(`PK ${row.pk}: K = ${row.coeff}`);
+        order.reportTemplate.rows.push({ pk, m: [a, b], auto: true });
+        addAudit(`${order.id}: PK ${pk} қўшилди — ρ ${a.wet}/${b.wet}, W ${a.w}/${b.w}, ρтўкма ${a.bulk} → K ${a.coeff}/${b.coeff} (автоматик ҳисоб)`, 'info', order.id);
+        persist(); renderLab(); showToast(`PK ${pk}: K = ${fmtDec(a.coeff)} / ${fmtDec(b.coeff)}`);
       });
       document.querySelectorAll('.del-pk-btn').forEach(b => b.addEventListener('click', () => {
         const i = Number(b.dataset.delPk);
@@ -2459,6 +2509,7 @@
         const s = staffStatus(st);
         const badge = s.level === 'valid' ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Ваколатли</span>'
           : s.level === 'expiring' ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">${s.days} кун қолди</span>`
+          : s.missing ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">МАЪЛУМОТ ЙЎҚ</span>'
           : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">БЛОКЛАНГАН</span>';
         return `
           <div class="bg-white p-5 rounded-2xl border ${s.level === 'expired' ? 'border-rose-300 bg-rose-50/30' : s.level === 'expiring' ? 'border-amber-300' : 'border-slate-200'} shadow-sm flex flex-col justify-between">
@@ -2804,44 +2855,97 @@
               ['Qaror qoidasi', RULES[rule].label], ['Og‘ishlar / Fikrlar', `${rt.deviations} / ${rt.opinions}`]
             ].map(([k, v]) => `<tr><td class="${th} font-semibold w-1/3">${esc(k)}</td><td class="${th}">${esc(v)}</td></tr>`).join('')}
           </table>
-          <table class="w-full border-collapse border border-slate-400 text-[11px] text-center">
-            <thead class="bg-slate-100 font-bold"><tr>
-              <th class="${th}">№</th><th class="${th}">PK o‘rni</th><th class="${th}">ρ nam / ρd quruq, g/cm³</th><th class="${th}">Namlik, %</th><th class="${th}">To‘kma zichlik</th><th class="${th}">Zichlik koef. (≥${esc(rt.normCoeff)})</th>
-            </tr></thead>
-            <tbody>${rt.rows.map((row, i) => `<tr>
-              <td class="${th}">${i + 1}</td><td class="${th} font-mono font-semibold">${esc(row.pk)}</td>
-              <td class="${th} font-mono">${esc(row.wet)} / ${esc(row.dry)}</td><td class="${th} font-mono">${esc(row.moisture)}</td>
-              <td class="${th} font-mono">${esc(row.bulk)}</td>
-              <td class="${th} font-mono font-bold ${Number(row.coeff) >= Number(rt.normCoeff) ? 'text-emerald-700' : 'text-rose-700'}">${esc(row.coeff)}</td></tr>`).join('')}</tbody>
-          </table>
+          <p class="text-[11px] font-semibold text-slate-700">Sinov natijalari:</p>
+          ${pkTableHtml(rt, false, th)}
+          ${(() => { const all = pkAllMeas(rt); if (!all.length) return ''; const bad = all.filter(m => m.coeff < Number(rt.normCoeff)).length;
+            return `<p class="text-[11px] font-semibold ${bad ? 'text-rose-700' : 'text-emerald-700'}">Xulosa: ${bad ? `${all.length} ta o‘lchovdan ${bad} tasida zichlik koeffitsienti me’yordan (${fmtDec(rt.normCoeff)}) past` : `barcha ${all.length} ta o‘lchovda zichlik koeffitsienti me’yorga (≥ ${fmtDec(rt.normCoeff)}) mos`}.</p>`; })()}
           ${mainTable}
           ${footer}`;
       } else {
+        const pd = s => String(s || '').slice(0, 10);
+        const protoDate = pd(approvedAt) || pd(ld.signedAt) || fmtDate(new Date());
+        const testDate = pd(ld.env?.at) || pd(ld.updatedAt) || '—';
+        const st = state.staff.find(x => x.id === ld.staffId);
+        const headName = ld.signedBy ? ld.signedBy.replace(/\s*\(.*\)\s*$/, '') : '';
+        const tb = 'border border-slate-500 p-1.5';
+        const hd = 'bg-[#dbe7d3] font-bold text-center';
+        const rowsRes = [];
+        if (hasMain) rowsRes.push({ name: `${nObj ? nObj.parameter : (srv ? srv.name : 'Показатель')}${unit ? ', ' + unit : ''}`, x: [ld.raw1, ld.raw2, ld.raw3], avg: ld.calcAvg, u: U, method: ld.methodVer, comp: mainComp });
+        (ld.extraTests || []).forEach(et => { const en = state.normatives.find(n => n.id === et.normId); rowsRes.push({ name: `${et.param}${en && en.unit ? ', ' + en.unit : ''}`, x: [et.raw1, et.raw2, et.raw3], avg: et.avg, u: num(et.uncert), method: et.code, comp: checkNormCompliance(et.avg, en, { U: et.uncert, rule }) }); });
+        const compRows = rowsRes.filter(x => x.comp && x.comp.range && x.comp.range !== '—');
+        const check = '<span class="inline-block w-4 h-4 border border-slate-600 rounded-sm text-center leading-4 text-[11px]">✓</span>';
+        const sign = (label, who, pos) => `<div class="flex items-end gap-3"><span class="w-40 border-b border-slate-500 text-[11px]">${esc(pos || '—')}</span><span class="flex-1 border-b border-slate-400 text-center text-[10px] text-slate-400">подпись</span><span class="w-40 border-b border-slate-500 text-right text-[11px] font-semibold">${esc(who || '—')}</span></div>`;
         body = `
           ${watermark}
-          <div class="flex items-start justify-between border-b-2 border-slate-900 pb-4 gap-3">
-            <div>
-              <p class="text-[11px] uppercase tracking-widest text-slate-500 font-bold">Автомобиль йўллари илмий-тадқиқот институти ДМ • Синов лабораторияси</p>
-              <h2 class="text-lg font-extrabold text-slate-900 mt-1">СИНОВ БАЁННОМАСИ № ${esc(protoNo)}</h2>
-              <p class="text-xs text-slate-500">ISO/IEC 17025 талаблари асосида AYITI LIMS тизимида шакллантирилди</p>
+          <div class="text-right text-[11px] font-semibold bg-[#dbe7d3] px-2 py-1">Протокол испытаний № ${esc(protoNo)} от ${esc(protoDate)} г.</div>
+          <div class="border border-slate-500">
+            <div class="bg-[#dbe7d3] text-center font-extrabold text-[12px] leading-tight py-1">${LAB.committee}<br>${LAB.org}<br>${LAB.institute}</div>
+            <div class="text-center font-extrabold text-[13px] border-t border-slate-500 py-0.5">${LAB.lab}</div>
+            <div class="flex flex-wrap justify-between gap-2 border-t border-slate-500 px-2 py-1 text-[10px]">
+              <span>Телефон: ${LAB.phone}<br>Эл. почта: ${LAB.email}<br>веб-сайт: ${LAB.web}</span>
+              <span class="font-semibold self-center">${LAB.accreditation}</span>
+              <span class="self-center">${LAB.smk}</span>
             </div>
+            <div class="border-t border-slate-500 px-2 py-0.5 text-[10px] font-semibold">${LAB.address}</div>
+          </div>
+          <div class="flex justify-between items-start gap-3">
             ${qrSvg(verifyUrl(o.id), 'w-20 h-20')}
+            <div class="text-right text-xs">
+              <p class="font-bold">«УТВЕРЖДАЮ»</p>
+              <p>${LAB.headTitle}</p>
+              <p class="mt-1">_____________ <strong>${esc(headName || LAB.head)}</strong></p>
+              <p class="${ld.signedBy ? 'text-emerald-700 font-semibold' : 'text-amber-700'}">${ld.signedBy ? `✓ «${esc(pd(ld.signedAt))}»` : '⏳ подпись ожидается'}</p>
+            </div>
           </div>
-          ${approved ? approvalBlock : ''}
+          <h2 class="text-center font-extrabold text-slate-900">ПРОТОКОЛ ИСПЫТАНИЙ<br>№ ${esc(protoNo)} от ${esc(protoDate)} г.</h2>
           ${notes}
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-            <div><span class="text-slate-500">Буюртмачи:</span> <strong class="text-slate-900">${esc(o.orgName)}</strong></div>
-            <div><span class="text-slate-500">Шартнома:</span> <strong class="text-slate-900">${esc(o.contractNo || '—')}</strong></div>
-            <div><span class="text-slate-500">Намуна ID:</span> <strong class="font-mono text-slate-900">${esc(o.sampleQr)}</strong></div>
-            <div><span class="text-slate-500">Материал:</span> <strong class="text-slate-900">${esc(o.sampleName)}</strong></div>
-            <div><span class="text-slate-500">Синов усули:</span> <a href="${esc(ld.normUrl || 'https://avtoyulnorma.uz/')}" target="_blank" rel="noopener" class="font-bold text-blue-700 hover:underline">${esc(ld.methodVer || '—')}</a></div>
-            <div><span class="text-slate-500">Ускуна:</span> <strong class="text-slate-900">${esc(eq ? `${eq.name} (${eq.serial})` : '—')}</strong></div>
-            <div><span class="text-slate-500">Атроф-муҳит шароити:</span> <strong class="text-slate-900">${esc(envText)}</strong></div>
-            <div><span class="text-slate-500">Хизмат:</span> <strong class="text-slate-900">${esc(srv ? srv.name : '—')}</strong></div>
+          <table class="w-full border-collapse text-[11px]">
+            <tr class="${hd}"><td class="${tb}">Сведения о документе, подтверждающем отбор объекта испытаний</td><td class="${tb}">Дата получения объекта испытаний</td><td class="${tb}">Ссылка на план и метод отбора объектов испытаний</td><td class="${tb}">Наименование и контактные данные заказчика</td></tr>
+            <tr class="text-center"><td class="${tb}">${esc(o.samplingAct || String(o.chainCustody || '—').split('→')[0].trim())}</td><td class="${tb}">${esc(o.receivedAt || fmtDate(o.createdAt))}</td><td class="${tb}">${esc(o.samplingMethod || '—')}</td><td class="${tb}">${esc(o.orgName)}<br>${esc(o.contactPhone || '')}</td></tr>
+          </table>
+          <p class="text-center font-bold text-[12px]">УСЛОВИЯ ИСПЫТАНИЙ</p>
+          <table class="w-full border-collapse text-[11px]"><tr>
+            <td class="${tb} ${hd}">температура воздуха, °C</td><td class="${tb} text-center">${fmtDec(ld.env?.t, 1)}</td>
+            <td class="${tb} ${hd}">относительная влажность, %</td><td class="${tb} text-center">${fmtDec(ld.env?.h, 1)}</td></tr></table>
+          <p class="text-center font-bold text-[12px]">ИДЕНТИФИКАЦИЯ ОБЪЕКТА ИСПЫТАНИЙ</p>
+          <table class="w-full border-collapse text-[11px]">
+            <tr class="${hd}"><td class="${tb}">Наименование и адрес изготовителя (потребителя)</td><td class="${tb}">Наименование объекта испытаний (марка, тип, сорт и др.)</td><td class="${tb}">Обозначение нормативного документа на объект испытаний</td></tr>
+            <tr class="text-center"><td class="${tb}">${esc(o.manufacturer || '—')}</td><td class="${tb}">${esc(o.sampleName)} (${esc(o.sampleQr)})</td><td class="${tb}">${esc(o.objectNd || '—')}</td></tr>
+          </table>
+          <p class="text-center font-bold text-[12px]">РЕЗУЛЬТАТЫ ИСПЫТАНИЙ</p>
+          ${rowsRes.length ? `<table class="w-full border-collapse text-[11px]">
+            <tr class="${hd}"><td class="${tb}">Наименование параметра с единицами измерений</td><td class="${tb}" colspan="2">Фактические значения</td><td class="${tb}">Обозначение нормативных документов на методы испытаний</td></tr>
+            ${rowsRes.map(x => `<tr><td class="${tb} text-center font-semibold" rowspan="4">${esc(x.name)}</td><td class="${tb} italic text-center w-10">X<sub>1</sub></td><td class="${tb} text-center font-mono">${fmtDec(x.x[0])}</td><td class="${tb} text-center" rowspan="4">${esc(x.method || '—')}</td></tr>
+              <tr><td class="${tb} italic text-center">X<sub>2</sub></td><td class="${tb} text-center font-mono">${fmtDec(x.x[1])}</td></tr>
+              <tr><td class="${tb} italic text-center">X<sub>3</sub></td><td class="${tb} text-center font-mono">${fmtDec(x.x[2])}</td></tr>
+              <tr><td class="${tb} italic text-center">X<sub>ср</sub></td><td class="${tb} text-center font-mono font-bold">${fmtDec(x.avg, 3)}${x.u !== null && x.u !== undefined ? '±' + fmtDec(x.u, 3) : ''}</td></tr>`).join('')}
+          </table>` : `<p class="text-xs p-2 border border-slate-400">${esc(ld.conclusion || '—')}</p>`}
+          ${compRows.length ? `<table class="w-full border-collapse text-[11px]">
+            <tr class="${hd}"><td class="${tb}">Параметр</td><td class="${tb}">Требование</td><td class="${tb}">Заявление о соответствии</td></tr>
+            ${compRows.map(x => `<tr><td class="${tb}">${esc(x.name)}</td><td class="${tb} text-center">${esc(x.comp.range)}</td><td class="${tb} text-center font-semibold">${esc(x.comp.ok === true ? 'Соответствует' : x.comp.ok === false ? 'Не соответствует' : 'Решение не принято (зона неопределённости)')}</td></tr>`).join('')}
+            <tr><td class="${tb} text-[10px]" colspan="3">Правило принятия решения: ${rule === 'guarded' ? 'с защитной полосой w = U (результат ± U полностью в пределах требования)' : 'простое принятие (w = 0)'}; U — расширенная неопределённость, k = 2, P ≈ 95 %.</td></tr>
+          </table>` : ''}
+          <table class="w-full border-collapse text-[11px]">
+            <tr class="${hd}"><td class="${tb}">Дата осуществления лабораторной деятельности</td><td class="${tb}">Мнения и интерпретации</td><td class="${tb}">Дополнительная информация</td><td class="${tb}">Испытания, проведенные внешними поставщиками в лице субподрядчиков</td><td class="${tb}">Информация о дополнении, отклонении или исключении из метода испытаний</td></tr>
+            <tr class="text-center"><td class="${tb}">${esc(testDate)}г.</td><td class="${tb}">${esc(o.opinions || 'не имеется')}</td><td class="${tb}">${esc(o.addInfo || 'не имеется')}</td><td class="${tb}">не имеется</td><td class="${tb}">${esc(o.deviations || 'не имеется')}</td></tr>
+          </table>
+          <table class="w-full border-collapse text-[11px]">
+            <tr class="${hd}"><td class="${tb}" colspan="2">ответственность лаборатории</td></tr>
+            <tr><td class="${tb}">1 Лаборатория несет ответственность за всю информацию, представленную в данном протоколе испытаний</td><td class="${tb} text-center w-8">${check}</td></tr>
+            <tr><td class="${tb}">2 Лаборатория не производила отбор образцов и не несет ответственности за стадию отбора образцов. Образцы продукции предоставлены самим заказчиком. В связи с этим результаты испытаний относятся к предоставленному заказчиком образцу.</td><td class="${tb} text-center">${o.samplingByLab ? '' : check}</td></tr>
+            <tr class="${hd}"><td class="${tb}" colspan="2">Заявление лаборатории</td></tr>
+            <tr><td class="${tb}" colspan="2">Лаборатория заявляет о том, что протокол испытаний не может быть воспроизведен не в полном объеме без разрешения начальника лаборатории, в целях обеспечения уверенности в том, что части протокола испытаний не интерпретируются вне контекста.</td></tr>
+          </table>
+          <div class="space-y-2 text-xs">
+            <p class="font-bold">Испытания провел(и):</p>${sign('', ld.staff || (o.assignedTechs || []).join(', '), st ? st.position : '')}
+            <p class="font-bold">Технические записи, в том числе результаты испытаний рассмотрен(ы):</p>${sign('', headName || '', LAB.headTitle)}
+            <p class="font-bold">Проект протокола испытаний оформлен(ы):</p>${sign('', ld.staff || '', st ? st.position : '')}
+            ${approved ? `<p class="text-[10px] text-slate-600">Согласовано в AYITI LIMS: ${esc(deputy || '')}${approvedAt ? ', ' + esc(approvedAt) : ''}.</p>` : ''}
           </div>
-          ${primaryTable}
-          ${mainTable}
-          ${footer}`;
+          <div class="flex flex-wrap justify-between items-center gap-2 border border-slate-500 px-2 py-1 text-[10px]">
+            <span>Версия формы: ${LAB.formVersion}</span><span>Дата создания: ${LAB.formDate}</span>
+            <button id="btnPrintProto" class="no-print px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer">Чоп этиш / PDF</button>
+          </div>`;
       }
       $('protocolBody').innerHTML = body;
       $('btnPrintProto').addEventListener('click', () => printModal('protocolModal'));
