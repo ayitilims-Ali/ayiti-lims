@@ -65,6 +65,7 @@
             </div>
             <button id="btnLogout" class="ml-1 px-2 py-1 rounded bg-white border border-slate-300 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-[11px] font-semibold text-slate-700 transition cursor-pointer">Чиқиш</button>
           </div>
+          <button id="btnPresentTop" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer" title="Барча ролларни намунавий маълумотлар билан кўрсатиш">🎬 <span class="hidden sm:inline">Намойиш</span></button>
           <button id="btnOpenVerifyModal" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
             <svg class="w-4 h-4 text-blue-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
             <span class="hidden sm:inline">QR Текширув</span>
@@ -92,6 +93,22 @@
       </nav>
     </div>
   </header>
+
+  <!-- Namoyish paneli (faqat demo / namoyish rejimida) -->
+  <div id="presentBar" class="hidden bg-gradient-to-r from-amber-50 to-orange-50 border-b border-amber-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <p class="text-xs font-bold text-amber-900">🎬 НАМОЙИШ РЕЖИМИ — рол танланг, тизимни шу ходим кўзи билан кўринг <span class="font-normal text-amber-800">(намунавий маълумотлар; ҳақиқий базага ёзилмайди)</span></p>
+        <div class="flex items-center gap-1.5">
+          <button id="btnFlowGuide" type="button" class="px-2.5 py-1 rounded-md bg-white border border-amber-300 text-[11px] font-semibold text-amber-900 hover:bg-amber-100 cursor-pointer">Иш тартиби (ким нима қилади)</button>
+          <button id="btnPresentReset" type="button" class="px-2.5 py-1 rounded-md bg-white border border-amber-300 text-[11px] font-semibold text-amber-900 hover:bg-amber-100 cursor-pointer">Намунани янгилаш</button>
+          <button id="btnPresentExit" type="button" class="hidden px-2.5 py-1 rounded-md bg-amber-700 hover:bg-amber-800 text-white text-[11px] font-semibold cursor-pointer">Ҳақиқий тизимга қайтиш</button>
+        </div>
+      </div>
+      <div id="presentRoles" class="flex gap-1.5 overflow-x-auto custom-scroll pb-1"></div>
+      <div id="flowGuide" class="hidden bg-white rounded-lg border border-amber-200 p-3 text-[11px] text-slate-700"></div>
+    </div>
+  </div>
 
   <!-- Role Context Banner -->
   <div id="roleBanner" class="bg-blue-50 border-b border-blue-100">
@@ -629,6 +646,7 @@
         </div>
         <p id="loginError" class="hidden text-xs font-semibold text-rose-700"></p>
         <button type="submit" class="w-full py-2.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold cursor-pointer">Кириш</button>
+        <button type="button" id="btnStartPresent" class="hidden w-full py-2 rounded-lg border-2 border-dashed border-amber-400 bg-amber-50 hover:bg-amber-100 text-amber-900 font-semibold cursor-pointer">🎬 Намойиш режими — барча ролларни кўриш (раҳбарият учун)</button>
         <div id="demoLoginBox" class="pt-3 border-t border-slate-200">
           <p class="text-[11px] font-semibold text-slate-500 mb-2">Демо режим — тезкор синов учун ҳисоблар (пароль: <span class="font-mono">1234</span>):</p>
           <div class="grid grid-cols-2 gap-1.5 text-[11px]">
@@ -689,7 +707,10 @@
     const SUPABASE_URL = 'https://oiaidkrnlxbmxalwoojq.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_A1TK74sY55nUvsjgYampKA_sxFb0tll';   // ochiq kalit (service_role EMAS!)
     const PHONE_LOGIN_DOMAIN = 'tel.ayiti-lims.uz';   // telefon raqam shu domen bilan ichki login-emailga aylanadi
-    const CLOUD = !!(SUPABASE_URL && SUPABASE_KEY && window.supabase);
+    // NAMOYISH REJIMI: rahbariyatga barcha rollarni ko'rsatish uchun. Haqiqiy serverga HECH NARSA yozilmaydi,
+    // namunaviy ma'lumotlar faqat shu brauzerda alohida saqlanadi.
+    const PRESENT = (() => { try { if (/[?&]namoyish=1/.test(location.search)) sessionStorage.setItem('ayiti_present', '1'); return sessionStorage.getItem('ayiti_present') === '1'; } catch { return false; } })();
+    const CLOUD = !!(SUPABASE_URL && SUPABASE_KEY && window.supabase) && !PRESENT;
 
     // Laboratoriya rekvizitlari (rasmiy protokol shapkasi uchun — "Хулоса №2" shaklidan olingan)
     const LAB = {
@@ -709,7 +730,7 @@
     // =====================================================================
     // 1. YORDAMCHI FUNKSIYALAR
     // =====================================================================
-    const STORAGE_KEY = 'ayiti_lims_v2';
+    const STORAGE_KEY = PRESENT ? 'ayiti_lims_namoyish_v1' : 'ayiti_lims_v2';
     const $ = id => document.getElementById(id);
     const pad = n => String(n).padStart(2, '0');
     const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -799,9 +820,9 @@
     const CLOSED = ['S10','S11'];
 
     const ROLE_TITLES = {
-      guest: 'Тизимга кирилмаган', client: 'Ташқи буюртмачи', finance: 'AYITI Бухгалтерия', lab_head: 'Лаборатория бошлиғи',
-      lab_tech: 'Бажарувчи лаборант', deputy_director: 'Директорнинг 1-ўринбосари',
-      dispatcher: 'Диспетчер', legal: 'Шартнома / Юридик', admin: 'Раҳбарият / Админ'
+      guest: 'Тизимга кирилмаган', client: 'Буюртмачи (ташқи ташкилот)', finance: 'Бухгалтерия', lab_head: 'Лаборатория бўлими бошлиғи',
+      lab_tech: 'Лаборант-муҳандис', deputy_director: 'Директорнинг биринчи ўринбосари',
+      dispatcher: 'Қабул бўлими (диспетчер)', legal: 'Юридик бўлим (шартнома)', admin: 'Раҳбарият / Тизим админи'
     };
     const ROLE_PERMS = {
       guest: 'Ишни бошлаш учун тизимга киринг ёки буюртмачи сифатида рўйхатдан ўтинг.',
@@ -956,14 +977,26 @@
 
     const DEMO_USERS = [
       { username: 'client', pass: '1234', name: 'Махмуд Нурали', role: 'client', orgName: 'O‘zyo‘lko‘prik klasteri Toshkent viloyati filiali DM', stir: '201445890', phone: '+998 90 911-16-10' },
-      { username: 'finance', pass: '1234', name: 'Г. Раҳматова', role: 'finance', orgName: 'AYITI Бухгалтерия' },
-      { username: 'lab_head', pass: '1234', name: 'Ф. Ғаниев', role: 'lab_head', orgName: 'AYITI Лаборатория' },
-      { username: 'lab_tech', pass: '1234', name: 'Н. Ачилов', role: 'lab_tech', orgName: 'AYITI Лаборатория' },
+      { username: 'dispatcher', pass: '1234', name: 'Қабул бўлими ходими', role: 'dispatcher', orgName: 'AYITI Қабул бўлими' },
+      { username: 'lab_head', pass: '1234', name: 'Курбонов С.З.', role: 'lab_head', orgName: 'AYITI Синов лабораторияси' },
+      { username: 'lab_tech', pass: '1234', name: 'Ачилов Н.Н.', role: 'lab_tech', orgName: 'AYITI Синов лабораторияси' },
+      { username: 'legal', pass: '1234', name: 'Юрисконсульт', role: 'legal', orgName: 'AYITI Юридик бўлим' },
+      { username: 'finance', pass: '1234', name: 'Бош ҳисобчи', role: 'finance', orgName: 'AYITI Бухгалтерия' },
       { username: 'deputy_director', pass: '1234', name: 'О.Ш. Носиров', role: 'deputy_director', orgName: 'AYITI Раҳбарият' },
-      { username: 'dispatcher', pass: '1234', name: 'С. Каримова', role: 'dispatcher', orgName: 'AYITI Қабул' },
-      { username: 'legal', pass: '1234', name: 'Д. Усмонов', role: 'legal', orgName: 'AYITI Юридик' },
-      { username: 'admin', pass: '1234', name: 'Администратор', role: 'admin', orgName: 'AYITI ДМ' }
+      { username: 'admin', pass: '1234', name: 'Раҳбарият вакили', role: 'admin', orgName: 'AYITI ДМ' }
     ];
+    // Namoyish paneli: kim nima qiladi (rahbariyat uchun qisqa izoh)
+    const ROLE_GUIDE = [
+      { role: 'client', icon: '👤', short: 'Буюртмачи', does: 'Ариза беради, босқичларни кузатади, баённомани юклаб олади' },
+      { role: 'dispatcher', icon: '📋', short: 'Қабул бўлими', does: 'Аризани текширади, намунани қабул қилади, лабораторияга йўналтиради' },
+      { role: 'lab_head', icon: '🔬', short: 'Лаб. бўлим бошлиғи', does: 'Техник баҳо беради, лаборант тайинлайди, натижани текшириб имзолайди' },
+      { role: 'legal', icon: '⚖️', short: 'Юридик бўлим', does: 'Тижорат таклифи ва шартномани расмийлаштиради' },
+      { role: 'finance', icon: '💳', short: 'Бухгалтерия', does: '30% аванс ва якуний тўловни тасдиқлайди, солиштирма далолатнома' },
+      { role: 'lab_tech', icon: '🧪', short: 'Лаборант', does: 'Синов ўтказади, натижаларни киритади (ҳисоб автоматик)' },
+      { role: 'deputy_director', icon: '✍️', short: 'Дир. ўринбосари', does: '«ТАСДИҚЛАЙМАН» — баённомани тасдиқлайди ёки қайтаради' },
+      { role: 'admin', icon: '📊', short: 'Раҳбарият', does: 'Умумий KPI, тушумлар, ускуна ва ходимлар назорати' }
+    ];
+
 
     // =====================================================================
     // 4. HOLAT (STATE) VA SAQLASH
@@ -1584,8 +1617,11 @@
       $('btnAddService').classList.toggle('hidden', r !== 'admin');
       $('btnAddEquipment').classList.toggle('hidden', !CAN_METROLOGY.includes(r));
       $('btnResetDemo').classList.toggle('hidden', r !== 'admin' || CLOUD);
-      $('demoLoginBox').classList.toggle('hidden', CLOUD);
-      $('modeBadge').textContent = CLOUD ? 'Сервер: Supabase' : 'Демо режим';
+      $('demoLoginBox').classList.toggle('hidden', CLOUD || PRESENT);
+      $('btnStartPresent').classList.toggle('hidden', !CLOUD);
+      $('btnPresentTop').classList.toggle('hidden', !CLOUD || !u || r === 'client');
+      renderPresentBar(r);
+      $('modeBadge').textContent = CLOUD ? 'Сервер: Supabase' : PRESENT ? 'Намойиш режими' : 'Демо режим';
       $('modeBadge').className = `inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border ${CLOUD ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-amber-50 text-amber-800 border-amber-200'}`;
       $('modeBadge').title = CLOUD ? 'Маълумотлар Supabase серверида сақланади' : 'Маълумотлар фақат шу браузерда сақланади (синов учун)';
       $('btnNewOrderTop').classList.toggle('hidden', !CAN_CREATE_ORDER.includes(r));
@@ -3269,6 +3305,49 @@
     }
     function openAuth() { switchAuthTab('login'); $('loginError').classList.add('hidden'); openModal('authModal'); setTimeout(() => $('loginUsername').focus(), 50); }
 
+    function renderPresentBar(r) {
+      const bar = $('presentBar');
+      bar.classList.toggle('hidden', CLOUD);
+      if (CLOUD) return;
+      $('btnPresentExit').classList.toggle('hidden', !PRESENT);
+      $('presentRoles').innerHTML = ROLE_GUIDE.map(g => {
+        const act = r === g.role;
+        return `<button type="button" data-present-role="${g.role}" title="${esc(g.does)}" class="shrink-0 text-left px-3 py-1.5 rounded-lg border cursor-pointer transition ${act ? 'bg-blue-800 border-blue-800 text-white shadow' : 'bg-white border-amber-200 hover:border-blue-400 text-slate-800'}">
+          <span class="block text-xs font-bold whitespace-nowrap">${g.icon} ${esc(g.short)}</span>
+          <span class="block text-[10px] whitespace-nowrap ${act ? 'text-blue-100' : 'text-slate-500'}">${esc((state.users.find(x => x.username === g.role) || {}).name || '')}</span>
+        </button>`;
+      }).join('');
+      document.querySelectorAll('[data-present-role]').forEach(b => b.addEventListener('click', () => {
+        const u = state.users.find(x => x.username === b.dataset.presentRole);
+        if (u) loginAsUser(u);
+      }));
+      $('flowGuide').innerHTML = `
+        <p class="font-bold text-slate-900 mb-2">Буюртма йўли — аризадан баённомагача (ҳар бир қадамни ким бажаради):</p>
+        <ol class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-1 list-decimal list-inside">
+          <li><b>Буюртмачи</b> — ариза беради (S02)</li>
+          <li><b>Қабул бўлими</b> — ҳужжатларни текширади (S03–S05)</li>
+          <li><b>Лаб. бўлим бошлиғи</b> — техник баҳо, нарх (S05→S06)</li>
+          <li><b>Юридик бўлим</b> — шартнома (S06→S07)</li>
+          <li><b>Бухгалтерия</b> — 30% аванс тасдиғи (S07→S08)</li>
+          <li><b>Қабул бўлими / лаборатория</b> — намуна қабули (S08)</li>
+          <li><b>Лаборант</b> — синов, натижалар (S08→S08B)</li>
+          <li><b>Лаб. бўлим бошлиғи</b> — текширади ва имзолайди (S09A)</li>
+          <li><b>Директор ўринбосари</b> — «ТАСДИҚЛАЙМАН» (S09B)</li>
+          <li><b>Бухгалтерия</b> — якуний 70% тўлов (S09C→S10)</li>
+          <li><b>Буюртмачи</b> — QR-кодли баённомани юклаб олади (S10)</li>
+          <li><b>Раҳбарият</b> — бутун жараённи KPI ва аудит орқали кузатади</li>
+        </ol>
+        <p class="mt-2 text-slate-500">Маслаҳат: юқоридаги рол тугмасини босинг ва «Бугунги навбатим» бўлимида шу ходим бажариши керак бўлган ишларни кўринг.</p>`;
+    }
+    function startPresent() {
+      try { sessionStorage.setItem('ayiti_present', '1'); } catch {}
+      location.href = location.pathname + '?namoyish=1';
+    }
+    function exitPresent() {
+      try { sessionStorage.removeItem('ayiti_present'); } catch {}
+      location.href = location.pathname;
+    }
+
     function loginAsUser(u) {
       if (!CLOUD) state.currentUser = { username: u.username, name: u.name, role: u.role, orgName: u.orgName, stir: u.stir || '', phone: u.phone || '' };
       ui.onlyMyRoleOrders = false;
@@ -3430,6 +3509,16 @@
     });
 
     $('btnAddStaff').addEventListener('click', () => openStaffForm(null));
+    $('btnStartPresent').addEventListener('click', startPresent);
+    $('btnPresentTop').addEventListener('click', startPresent);
+    $('btnPresentExit').addEventListener('click', exitPresent);
+    $('btnFlowGuide').addEventListener('click', () => $('flowGuide').classList.toggle('hidden'));
+    $('btnPresentReset').addEventListener('click', () => {
+      if (!confirm('Намунавий маълумотлар бошланғич ҳолатига қайтарилади. Давом этасизми?')) return;
+      const cu = state.currentUser;
+      state = defaultState(); state.currentUser = cu;
+      persist(); renderAll(); switchTab(ui.activeTab); showToast('Намунавий маълумотлар янгиланди.');
+    });
 
     $('btnResetDemo').addEventListener('click', () => {
       if (!confirm('Барча маълумотлар бошланғич демо ҳолатига қайтарилади. Давом этасизми?')) return;
@@ -3482,7 +3571,10 @@
       }
       renderAll();
       switchTab('dashboard');
-      if (!state.currentUser) openAuth();
+      if (!state.currentUser) {
+        if (PRESENT) { const u = state.users.find(x => x.username === 'client'); if (u) loginAsUser(u); $('flowGuide').classList.remove('hidden'); }
+        else openAuth();
+      }
       handleHash();
     })();
   </script>
