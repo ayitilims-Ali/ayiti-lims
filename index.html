@@ -85,6 +85,11 @@
           <span id="navOrderCount" class="px-1.5 py-0.5 text-[11px] rounded-full bg-blue-100 text-blue-800 font-bold">0</span>
         </button>
         <button data-tab="lab" class="nav-btn text-slate-600 hover:bg-slate-100 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer">Синовлар ва LIMS</button>
+        <button data-tab="field" class="nav-btn text-slate-600 hover:bg-slate-100 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer">Дала ва архив</button>
+        <button data-tab="quality" class="nav-btn text-slate-600 hover:bg-slate-100 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer flex items-center gap-1.5">
+          <span>Сифат (ISO)</span>
+          <span id="navQualityAlert" class="px-1.5 py-0.5 text-[11px] rounded-full bg-rose-100 text-rose-700 font-bold hidden">!</span>
+        </button>
         <button data-tab="equipment" class="nav-btn text-slate-600 hover:bg-slate-100 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer flex items-center gap-1.5">
           <span>Ресурслар ва Метрология</span>
           <span id="navEquipAlert" class="px-1.5 py-0.5 text-[11px] rounded-full bg-rose-100 text-rose-700 font-bold hidden">!</span>
@@ -298,6 +303,71 @@
     </section>
 
     <!-- TAB 5: EQUIPMENT -->
+    <section id="tab-field" class="tab-panel hidden space-y-5 animate-fade">
+      <div class="grid grid-cols-1 xl:grid-cols-5 gap-5">
+        <div id="fieldEntryCard" class="xl:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3 h-fit">
+          <div>
+            <h3 class="font-bold text-slate-900">📱 Dala o‘lchovi — zichlik koeffitsienti (MQN 29-2007)</h3>
+            <p class="text-[11px] text-slate-500">Telefonda ochib, obyektda kiriting. Internet bo‘lmasa o‘lchov telefonda saqlanadi va aloqa tiklanganda yuboriladi.</p>
+          </div>
+          <div id="fieldNet" class="flex flex-wrap items-center gap-2"></div>
+          <div id="fieldQueue" class="space-y-1.5"></div>
+          <label class="block"><span class="block text-[11px] font-semibold text-slate-600 mb-0.5">Hisobot / buyurtma</span>
+            <select id="fdOrder" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl bg-white text-sm"></select></label>
+          <p id="fdInfo" class="text-xs text-slate-600"></p>
+          <label class="block"><span class="block text-[11px] font-semibold text-slate-600 mb-0.5">Bajaruvchi (vakolatli xodim)</span>
+            <select id="fdStaff" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl bg-white text-sm"></select></label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="block"><span class="block text-[11px] font-semibold text-slate-600 mb-0.5">PK</span>
+              <input id="fdPk" type="text" placeholder="10+50" autocomplete="off" class="w-full px-3 py-3 border border-slate-300 rounded-xl text-lg font-mono font-bold" /></label>
+            <label class="block"><span class="block text-[11px] font-semibold text-slate-600 mb-0.5">To‘kma zichlik, g/cm³</span>
+              <input id="fdBulk" type="text" inputmode="decimal" placeholder="1,79" class="fd-inp w-full px-3 py-3 border border-slate-300 rounded-xl text-lg font-mono" /></label>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="p-2 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5"><p class="text-[11px] font-bold text-slate-700">1-o‘lchov</p>
+              <input id="fdWet1" type="text" inputmode="decimal" placeholder="ρ nam, g/cm³" class="fd-inp w-full px-3 py-2.5 border border-slate-300 rounded-lg font-mono text-base" />
+              <input id="fdW1" type="text" inputmode="decimal" placeholder="Namlik W, %" class="fd-inp w-full px-3 py-2.5 border border-slate-300 rounded-lg font-mono text-base" /></div>
+            <div class="p-2 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5"><p class="text-[11px] font-bold text-slate-700">2-o‘lchov</p>
+              <input id="fdWet2" type="text" inputmode="decimal" placeholder="ρ nam, g/cm³" class="fd-inp w-full px-3 py-2.5 border border-slate-300 rounded-lg font-mono text-base" />
+              <input id="fdW2" type="text" inputmode="decimal" placeholder="Namlik W, %" class="fd-inp w-full px-3 py-2.5 border border-slate-300 rounded-lg font-mono text-base" /></div>
+          </div>
+          <div id="fdResult" class="flex gap-2"></div>
+          <div class="flex items-center justify-between gap-2 p-2 rounded-xl border border-slate-200 text-xs">
+            <span id="fdGps"></span>
+            <button type="button" id="fdGpsBtn" class="shrink-0 px-2.5 py-1.5 rounded-lg border border-slate-300 font-semibold cursor-pointer">📍 Joylashuv</button>
+          </div>
+          <label class="flex items-center justify-between gap-2 p-2 rounded-xl border border-slate-200 text-xs cursor-pointer">
+            <span>📷 Joy rasmi (ixtiyoriy)</span>
+            <input id="fdPhoto" type="file" accept="image/*" capture="environment" class="text-[11px] max-w-[55%]" />
+          </label>
+          <div id="fdPhotoPrev"></div>
+          <button type="button" id="fdSave" class="w-full py-3.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-base font-bold cursor-pointer">Saqlash</button>
+          <div id="fdTodayList"></div>
+        </div>
+        <div class="xl:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div><h3 class="font-bold text-slate-900">Zichlik o‘lchovlari arxivi va statistika</h3>
+              <p class="text-[11px] text-slate-500">Qog‘oz hisobotlar (A/15–A/31) va LIMS dagi PK shablonlari birga. «K (qayta hisob)» — ρ / (1 + 0,01·W) / ρto‘kma formulasi bilan tekshiruv: hujjatdagi qiymatdan 0,01 farq qilsa ⚠ bilan belgilanadi.</p></div>
+            <button type="button" id="archExport" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold cursor-pointer">Excel</button>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <input id="archQ" type="search" placeholder="Qidirish: PK 13+60, A/20, chap tomon…" class="flex-1 min-w-[180px] px-3 py-2 border border-slate-300 rounded-lg" />
+            <select id="archLayer" class="px-2.5 py-2 border border-slate-300 rounded-lg bg-white"><option value="">Barcha qatlamlar</option><option value="1.22">Yo‘l poyi (≥ 1,22)</option><option value="1.25">Yo‘l asosi (≥ 1,25)</option></select>
+            <label class="flex items-center gap-1.5"><input id="archBad" type="checkbox" /> Faqat me’yordan past</label>
+            <label class="flex items-center gap-1.5"><input id="archDiff" type="checkbox" /> Faqat qayta hisobda farq</label>
+          </div>
+          <div id="archStats" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+          <div class="h-60"><canvas id="archChart"></canvas></div>
+          <div id="archBody" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-quality" class="tab-panel hidden space-y-4 animate-fade">
+      <div id="qualitySubnav" class="flex gap-1.5 overflow-x-auto custom-scroll pb-1"></div>
+      <div id="qualityBody"></div>
+    </section>
+
     <section id="tab-equipment" class="tab-panel hidden space-y-5 animate-fade">
       <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -569,6 +639,16 @@
   </div>
 
   <!-- MODAL: CONTRACT / ACT -->
+  <div id="qModal" class="modal fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="print-area bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-300">
+      <div class="no-print px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <span id="qModalTitle" class="text-xs font-bold uppercase tracking-wider text-slate-600"></span>
+        <button data-close="qModal" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer">✕</button>
+      </div>
+      <div id="qModalBody" class="p-6 space-y-3 text-sm"></div>
+    </div>
+  </div>
+
   <div id="contractModal" class="modal fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="print-area bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-300">
       <div class="no-print px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
@@ -961,6 +1041,9 @@
       { id: 'ST-04', name: 'Алимов М. (Тоифа I)', position: 'Муҳандис', methods: ['GOST 10180-2012'], certNo: 'ATT-2023/077', authorizedUntil: '2026-11-15' },
       { id: 'ST-05', name: 'Ғаниев Ф.', position: 'Лаборатория бошлиғи', username: 'lab_head', methods: ['*'], certNo: 'ATT-2025/001', authorizedUntil: '2028-01-31' }
     ];
+    const INITIAL_ARCHIVE = [{"id": "FR-A15", "no": "A/15", "source": "paper", "contract": "Shartnoma №8/1", "orderRef": "Buyurtma №1", "customer": "O'zyo'lko'prik klasteri Toshkent viloyati filiali DM", "contractor": "\"Traffis serviz\" MCHJ", "object": "D012 \"Bektemir-Chirchiq-G'azalkent-Chorvoq\" avtomobil yo'lining 31-33 km oralig'idagi ko'prikni va avtomobil yo'lini kengaytirish hamda Toshkent viloyati Bo'stonliq tumani mol bozoriga kirish chiqish yo'lini D014 avtomobil yo'li orqali tashkil etish obyekti", "actNo": "A/15", "actDate": "2026-07-30", "testDate": "2026-07-31", "place": "PK 5+60 dan PK 10+00 gacha yo'l poyini qurish, shag'al-qum aralashmasi, o'ng tomon", "purpose": "Yo'l poyi zichlanganlik koeffitsientini hajm egallash usuli bilan aniqlash", "method": "MQN 29-2007", "norm": 1.22, "conditions": "Harorat 22±5 °C, nisbiy namlik 55±20 %", "performers": ["Achilov N.N.", "Mirahmedov M.N."], "rows": [{"pk": "6+30", "m": [{"wet": 2.28, "w": 3.3, "bulk": 1.79, "dry": 2.21, "coeff": 1.23}, {"wet": 2.29, "w": 3.1, "bulk": 1.79, "dry": 2.22, "coeff": 1.24}]}, {"pk": "8+00", "m": [{"wet": 2.25, "w": 2.9, "bulk": 1.79, "dry": 2.18, "coeff": 1.22}, {"wet": 2.25, "w": 3.1, "bulk": 1.79, "dry": 2.18, "coeff": 1.22}]}, {"pk": "9+50", "m": [{"wet": 2.27, "w": 3.3, "bulk": 1.79, "dry": 2.2, "coeff": 1.23}, {"wet": 2.29, "w": 3.3, "bulk": 1.79, "dry": 2.21, "coeff": 1.24}]}]}, {"id": "FR-A16", "no": "A/16", "source": "paper", "contract": "Shartnoma №8/1", "orderRef": "Buyurtma №1", "customer": "O'zyo'lko'prik klasteri Toshkent viloyati filiali DM", "contractor": "\"Traffis serviz\" MCHJ", "object": "D012 \"Bektemir-Chirchiq-G'azalkent-Chorvoq\" avtomobil yo'lining 31-33 km oralig'idagi ko'prikni va avtomobil yo'lini kengaytirish hamda Toshkent viloyati Bo'stonliq tumani mol bozoriga kirish chiqish yo'lini D014 avtomobil yo'li orqali tashkil etish obyekti", "actNo": "A/16", "actDate": "2026-08-06", "testDate": "2026-08-07", "place": "PK 10+00 dan PK 13+80 gacha yo'l poyini qurish, shag'al-qum aralashmasi, o'ng tomon", "purpose": "Yo'l poyi zichlanganlik koeffitsientini hajm egallash usuli bilan aniqlash", "method": "MQN 29-2007", "norm": 1.22, "conditions": "Harorat 22±5 °C, nisbiy namlik 55±20 %", "performers": ["Achilov N.N.", "Mirahmedov M.N."], "rows": [{"pk": "10+50", "m": [{"wet": 2.25, "w": 2.5, "bulk": 1.79, "dry": 2.2, "coeff": 1.23}, {"wet": 2.26, "w": 2.4, "bulk": 1.79, "dry": 2.21, "coeff": 1.23}]}, {"pk": "11+80", "m": [{"wet": 2.27, "w": 2.8, "bulk": 1.79, "dry": 2.21, "coeff": 1.23}, {"wet": 2.25, "w": 2.9, "bulk": 1.79, "dry": 2.19, "coeff": 1.22}]}, {"pk": "13+50", "m": [{"wet": 2.28, "w": 3.1, "bulk": 1.79, "dry": 2.21, "coeff": 1.23}, {"wet": 2.25, "w": 3.1, "bulk": 1.79, "dry": 2.19, "coeff": 1.22}]}]}, {"id": "FR-A17", "no": "A/17", "source": "paper", "contract": "Shartnoma №8/1", "orderRef": "Buyurtma №1", "customer": "O'zyo'lko'prik klasteri Toshkent viloyati filiali DM", "contractor": "\"Traffis serviz\" MCHJ", "object": "D012 \"Bektemir-Chirchiq-G'azalkent-Chorvoq\" avtomobil yo'lining 31-33 km oralig'idagi ko'prikni va avtomobil yo'lini kengaytirish hamda Toshkent viloyati Bo'stonliq tumani mol bozoriga kirish chiqish yo'lini D014 avtomobil yo'li orqali tashkil etish obyekti", "actNo": "A/17", "actDate": "2026-08-10", "testDate": "2026-08-11", "place": "PK 5+60 dan PK 10+00 gacha shag'al-qum aralashmasidan 1-qatlam yo'l asosini qurish, o'ng tomon", "purpose": "Yo'l asosi zichlanganlik koeffitsientini hajm egallash usuli bilan aniqlash", "method": "MQN 29-2007", "norm": 1.25, "conditions": "Harorat 22±5 °C, nisbiy namlik 55±20 %", "performers": ["Achilov N.N.", "Mirahmedov M.N."], "rows": [{"pk": "6+10", "m": [{"wet": 2.31, "w": 2.5, "bulk": 1.79, "dry": 2.26, "coeff": 1.26}, {"wet": 2.3, "w": 2.4, "bulk": 1.79, "dry": 2.25, "coeff": 1.25}]}, {"pk": "7+80", "m": [{"wet": 2.29, "w": 2.6, "bulk": 1.79, "dry": 2.23, "coeff": 1.25}, {"wet": 2.3, "w": 2.7, "bulk": 1.79, "dry": 2.24, "coeff": 1.25}]}, {"pk": "9+60", "m": [{"wet": 2.34, "w": 2.7, "bulk": 1.79, "dry": 2.28, "coeff": 1.27}, {"wet": 2.32, "w": 2.8, "bulk": 1.79, "dry": 2.25, "coeff": 1.26}]}]}, {"id": "FR-A18", "no": "A/18", "source": "paper", "contract": "Shartnoma №8/1", "orderRef": "Buyurtma №1", "customer": "O'zyo'lko'prik klasteri Toshkent viloyati filiali DM", "contractor": "\"Traffis serviz\" MCHJ", "object": "D012 \"Bektemir-Chirchiq-G'azalkent-Chorvoq\" avtomobil yo'lining 31-33 km oralig'idagi ko'prikni va avtomobil yo'lini kengaytirish hamda Toshkent viloyati Bo'stonliq tumani mol bozoriga kirish chiqish yo'lini D014 avtomobil yo'li orqali tashkil etish obyekti", "actNo": "A/18", "actDate": "2026-08-13", "testDate": "2026-08-14", "place": "PK 10+00 dan PK 13+80 gacha shag'al-qum aralashmasidan 1-qatlam yo'l asosini qurish, o'ng tomon", "purpose": "Yo'l asosi zichlanganlik koeffitsientini hajm egallash usuli bilan aniqlash", "method": "MQN 29-2007", "norm": 1.25, "conditions": "Harorat 22±5 °C, nisbiy namlik 55±20 %", "performers": ["Achilov N.N.", "Mirahmedov M.N."], "rows": [{"pk": "10+45", "m": [{"wet": 2.31, "w": 2.6, "bulk": 1.79, "dry": 2.25, "coeff": 1.26}, {"wet": 2.32, "w": 2.7, "bulk": 1.79, "dry": 2.26, "coeff": 1.26}]}, {"pk": "11+75", "m": [{"wet": 2.3, "w": 2.9, "bulk": 1.79, "dry": 2.23, "coeff": 1.25}, {"wet": 2.3, "w": 2.8, "bulk": 1.79, "dry": 2.23, "coeff": 1.25}]}, {"pk": "13+45", "m": [{"wet": 2.31, "w": 2.4, "bulk": 1.79, "dry": 2.26, "coeff": 1.26}, {"wet": 2.32, "w": 2.4, "bulk": 1.79, "dry": 2.26, "coeff": 1.26}]}]}, {"id": "FR-A19", "no": "A/19", "source": "paper", "contract": "Shartnoma №8/1", "orderRef": "Buyurtma №1", "customer": "O'zyo'lko'prik klasteri Toshkent viloyati filiali DM", "contractor": "\"Traffis serviz\" MCHJ", "object": "D012 \"Bektemir-Chirchiq-G'azalkent-Chorvoq\" avtomobil yo'lining 31-33 km oralig'idagi ko'prikni va avtomobil yo'lini kengaytirish hamda Toshkent viloyati Bo'stonliq tumani mol bozoriga kirish chiqish yo'lini D014 avtomobil yo'li orqali tashkil etish obyekti", "actNo": "A/19", "actDate": "2026-09-02", "testDate": "2026-09-03", "place": "PK 5+60 dan PK 10+00 gacha shag'al-qum aralashmasidan 2-qatlam yo'l asosini qurish, o'ng tomon", "purpose": "Yo'l asosi zichlanganlik koeffitsientini hajm egallash usuli bilan aniqlash", "method": "MQN 29-2007", "norm": 1.25, "conditions": "Harorat 22±5 °C, nisbiy namlik 55±20 %", "performers": ["Achilov N.N.", "Mirahmedov M.N."], "rows": [{"pk": "6+00", "m": [{"wet": 2.33, "w": 2.8, "bulk": 1.79, "dry": 2.26, "coeff": 1.26}, {"wet": 2.31, "w": 2.7, "bulk": 1.79, "dry": 2.25, "coeff": 1.26}]}, {"pk": "7+50", "m": [{"wet": 2.33, "w": 3.2, "bulk": 1.79, "dry": 2.26, "coeff": 1.26}, {"wet": 2.33, "w": 3.3, "bulk": 1.79, "dry": 2.26, "coeff": 1.26}]}, {"pk": "9+40", "m": [{"wet": 2.31, "w": 2.5, "bulk": 1.79, "dry": 2.25, "coeff": 1.26}, {"wet": 2.3, "w": 2.5, "bulk": 1.79, "dry": 2.24, "coeff": 1.25}]}]}, {"id": "FR-A20", "no": "A/20", "source": "paper", "contract": "Shartnoma №8/1", "orderRef": "Buyurtma №1", "customer": "O'zyo'lko'prik klasteri Toshkent viloyati filiali DM", "contractor": "\"Traffis serviz\" MCHJ", "object": "D012 \"Bektemir-Chirchiq-G'azalkent-Chorvoq\" avtomobil yo'lining 31-33 km oralig'idagi ko'prikni va avtomobil yo'lini kengaytirish hamda Toshkent viloyati Bo'stonliq tumani mol bozoriga kirish chiqish yo'lini D014 avtomobil yo'li orqali tashkil etish obyekti", "actNo": "A/20", "actDate": "2026-09-06", "testDate": "2026-09-07", "place": "PK 10+00 dan PK 13+80 gacha shag'al-qum aralashmasidan 2-qatlam yo'l asosini qurish, o'ng tomon", "purpose": "Yo'l asosi zichlanganlik koeffitsientini hajm egallash usuli bilan aniqlash", "method": "MQN 29-2007", "norm": 1.25, "conditions": "Harorat 22±5 °C, nisbiy namlik 55±20 %", "performers": ["Achilov N.N.", "Mirahmedov M.N."], "rows": [{"pk": "10+70", "m": [{"wet": 2.31, "w": 3.3, "bulk": 1.79, "dry": 2.24, "coeff": 1.25}, {"wet": 2.31, "w": 3.4, "bulk": 1.79, "dry": 2.24, "coeff": 1.25}]}, {"pk": "11+50", "m": [{"wet": 2.31, "w": 3.6, "bulk": 1.79, "dry": 2.23, "coeff": 1.25}, {"wet": 2.33, "w": 3.6, "bulk": 1.79, "dry": 2.25, "coeff": 1.26}]}, {"pk": "13+60", "m": [{"wet": 2.31, "w": 3.8, "bulk": 1.79, "dry": 2.23, "coeff": 1.25}, {"wet": 2.32, "w": 3.7, "bulk": 1.79, "dry": 2.24, "coeff": 1.25}]}]}, {"id": "FR-A21", "no": "A/21", "source": "paper", "contract": "Shartnoma №8/1", "orderRef": "Buyurtma №1", "customer": "O'zyo'lko'prik klasteri Toshkent viloyati filiali DM", "contractor": "\"Traffis serviz\" MCHJ", "object": "D012 \"Bektemir-Chirchiq-G'azalkent-Chorvoq\" avtomobil yo'lining 31-33 km oralig'idagi ko'prikni va avtomobil yo'lini kengaytirish hamda Toshkent viloyati Bo'stonliq tumani mol bozoriga kirish chiqish yo'lini D014 avtomobil yo'li orqali tashkil etish obyekti", "actNo": "A/21", "actDate": "2026-09-08", "testDate": "2026-09-09", "place": "PK 5+20 dan PK 8+70 gacha yo'l poyini qurish, shag'al-qum aralashmasi, chap tomon", "purpose": "Yo'l poyi zichlanganlik koeffitsientini hajm egallash usuli bilan aniqlash", "method": "MQN 29-2007", "norm": 1.22, "conditions": "Harorat 22±5 °C, nisbiy namlik 55±20 %", "performers": ["Achilov N.N.", "Mirahmedov M.N."], "rows": [{"pk": "5+70", "m": [{"wet": 2.26, "w": 2.9, "bulk": 1.79, "dry": 2.19, "coeff": 1.23}, {"wet": 2.26, "w": 3.1, "bulk": 1.79, "dry": 2.19, "coeff": 1.23}]}, {"pk": "6+90", "m": [{"wet": 2.25, "w": 2.9, "bulk": 1.79, "dry": 2.19, "coeff": 1.22}, {"wet": 2.27, "w": 3.1, "bulk": 1.79, "dry": 2.2, "coeff": 1.23}]}, {"pk": "8+30", "m": [{"wet": 2.3, "w": 3.3, "bulk": 1.79, "dry": 2.22, "coeff": 1.24}, {"wet": 2.27, "w": 3.3, "bulk": 1.79, "dry": 2.2, "coeff": 1.23}]}]}, {"id": "FR-A22", "no": "A/22", "source": "paper", "contract": "Shartnoma №8/1", "orderRef": "Buyurtma №1", "customer": "O'zyo'lko'prik klasteri Toshkent viloyati filiali DM", "contractor": "\"Traffis serviz\" MCHJ", "object": "D012 \"Bektemir-Chirchiq-G'azalkent-Chorvoq\" avtomobil yo'lining 31-33 km oralig'idagi ko'prikni va avtomobil yo'lini kengaytirish hamda Toshkent viloyati Bo'stonliq tumani mol bozoriga kirish chiqish yo'lini D014 avtomobil yo'li orqali tashkil etish obyekti", "actNo": "A/22", "actDate": "2026-09-10", "testDate": "2026-09-11", "place": "PK 0+00 dan PK 1+00 gacha yo'l poyini qurish, yirik bo'lakli grunt (mol bozor orqa tomoni)", "purpose": "Yo'l poyi zichlanganlik koeffitsientini hajm egallash usuli bilan aniqlash", "method": "MQN 29-2007", "norm": 1.22, "conditions": "Harorat 22±5 °C, nisbiy namlik 55±20 %", "performers": ["Achilov N.N.", "Mirahmedov M.N."], "rows": [{"pk": "0+20", "m": [{"wet": 1.97, "w": 3.4, "bulk": 1.55, "dry": 1.9, "coeff": 1.23}, {"wet": 1.97, "w": 3.2, "bulk": 1.55, "dry": 1.91, "coeff": 1.23}]}, {"pk": "0+80", "m": [{"wet": 1.96, "w": 3.6, "bulk": 1.55, "dry": 1.89, "coeff": 1.22}, {"wet": 1.96, "w": 3.5, "bulk": 1.55, "dry": 1.89, "coeff": 1.22}]}]}, {"id": "FR-A23", "no": "A/23", "source": "paper", "contract": "Shartnoma №8/1", "orderRef": "Buyurtma №1", "customer": "O'zyo'lko'prik klasteri Toshkent viloyati filiali DM", "contractor": "\"Traffis serviz\" MCHJ", "object": "D012 \"Bektemir-Chirchiq-G'azalkent-Chorvoq\" avtomobil yo'lining 31-33 km oralig'idagi ko'prikni va avtomobil yo'lini kengaytirish hamda Toshkent viloyati Bo'stonliq tumani mol bozoriga kirish chiqish yo'lini D014 avtomobil yo'li orqali tashkil etish obyekti", "actNo": "A/23", "actDate": "2026-09-11", "testDate": "2026-09-12", "place": "PK 0+00 dan PK 1+00 gacha shag'al-qum aralashmasidan yo'l asosini qurish (mol bozor orqa tomoni)", "purpose": "Yo'l asosi zichlanganlik koeffitsientini hajm egallash usuli bilan aniqlash", "method": "MQN 29-2007", "norm": 1.25, "conditions": "Harorat 22±5 °C, nisbiy namlik 55±20 %", "performers": ["Achilov N.N.", "Mirahmedov M.N."], "rows": [{"pk": "0+30", "m": [{"wet": 2.3, "w": 2.7, "bulk": 1.79, "dry": 2.23, "coeff": 1.25}, {"wet": 2.3, "w": 2.8, "bulk": 1.79, "dry": 2.23, "coeff": 1.25}]}, {"pk": "0+75", "m": [{"wet": 2.31, "w": 2.5, "bulk": 1.79, "dry": 2.25, "coeff": 1.26}, {"wet": 2.3, "w": 2.5, "bulk": 1.79, "dry": 2.24, "coeff": 1.25}]}]}, {"id": "FR-A24", "no": "A/24", "source": "paper", "contract": "Shartnoma №8/1", "orderRef": "Buyurtma №1", "customer": "O'zyo'lko'prik klasteri Toshkent viloyati filiali DM", "contractor": "\"Traffis serviz\" MCHJ", "object": "D012 \"Bektemir-Chirchiq-G'azalkent-Chorvoq\" avtomobil yo'lining 31-33 km oralig'idagi ko'prikni va avtomobil yo'lini kengaytirish hamda Toshkent viloyati Bo'stonliq tumani mol bozoriga kirish chiqish yo'lini D014 avtomobil yo'li orqali tashkil etish obyekti", "actNo": "A/24", "actDate": "2026-09-15", "testDate": "2026-09-16", "place": "PK 5+20 dan PK 8+70 gacha shag'al-qum aralashmasidan 1-qatlam yo'l asosini qurish, chap tomon", "purpose": "Yo'l asosi zichlanganlik koeffitsientini hajm egallash usuli bilan aniqlash", "method": "MQN 29-2007", "norm": 1.25, "conditions": "Harorat 22±5 °C, nisbiy namlik 55±20 %", "performers": ["Achilov N.N.", "Mirahmedov M.N."], "rows": [{"pk": "5+80", "m": [{"wet": 2.31, "w": 3.3, "bulk": 1.79, "dry": 2.24, "coeff": 1.25}, {"wet": 2.33, "w": 3.4, "bulk": 1.79, "dry": 2.25, "coeff": 1.26}]}, {"pk": "6+75", "m": [{"wet": 2.34, "w": 3.5, "bulk": 1.79, "dry": 2.26, "coeff": 1.26}, {"wet": 2.33, "w": 3.6, "bulk": 1.79, "dry": 2.25, "coeff": 1.25}]}, {"pk": "8+20", "m": [{"wet": 2.31, "w": 2.9, "bulk": 1.79, "dry": 2.24, "coeff": 1.25}, {"wet": 2.31, "w": 3.1, "bulk": 1.79, "dry": 2.24, "coeff": 1.25}]}]}, {"id": "FR-A25", "no": "A/25", "source": "paper", "contract": "Shartnoma №8/1", "orderRef": "Buyurtma №1", "customer": "O'zyo'lko'prik klasteri Toshkent viloyati filiali DM", "contractor": "\"Traffis serviz\" MCHJ", "object": "D012 \"Bektemir-Chirchiq-G'azalkent-Chorvoq\" avtomobil yo'lining 31-33 km oralig'idagi ko'prikni va avtomobil yo'lini kengaytirish hamda Toshkent viloyati Bo'stonliq tumani mol bozoriga kirish chiqish yo'lini D014 avtomobil yo'li orqali tashkil etish obyekti", "actNo": "A/25", "actDate": "2026-09-17", "testDate": "2026-09-18", "place": "PK 9+40 dan PK 14+40 gacha yo'l poyini qurish, shag'al-qum aralashmasi, chap tomon", "purpose": "Yo'l poyi zichlanganlik koeffitsientini hajm egallash usuli bilan aniqlash", "method": "MQN 29-2007", "norm": 1.22, "conditions": "Harorat 22±5 °C, nisbiy namlik 55±20 %", "performers": ["Achilov N.N.", "Mirahmedov M.N."], "rows": [{"pk": "10+10", "m": [{"wet": 2.26, "w": 2.9, "bulk": 1.79, "dry": 2.19, "coeff": 1.23}, {"wet": 2.26, "w": 3.1, "bulk": 1.79, "dry": 2.19, "coeff": 1.23}]}, {"pk": "11+25", "m": [{"wet": 2.25, "w": 2.9, "bulk": 1.79, "dry": 2.19, "coeff": 1.22}, {"wet": 2.27, "w": 3.1, "bulk": 1.79, "dry": 2.2, "coeff": 1.23}]}, {"pk": "12+40", "m": [{"wet": 2.3, "w": 3.3, "bulk": 1.79, "dry": 2.22, "coeff": 1.24}, {"wet": 2.27, "w": 3.3, "bulk": 1.79, "dry": 2.2, "coeff": 1.23}]}, {"pk": "13+60", "m": [{"wet": 2.25, "w": 2.9, "bulk": 1.79, "dry": 2.19, "coeff": 1.22}, {"wet": 2.25, "w": 3.1, "bulk": 1.79, "dry": 2.18, "coeff": 1.22}]}]}, {"id": "FR-A26", "no": "A/26", "source": "paper", "contract": "Shartnoma №8/1", "orderRef": "Buyurtma №1", "customer": "O'zyo'lko'prik klasteri Toshkent viloyati filiali DM", "contractor": "\"Traffis serviz\" MCHJ", "object": "D012 \"Bektemir-Chirchiq-G'azalkent-Chorvoq\" avtomobil yo'lining 31-33 km oralig'idagi ko'prikni va avtomobil yo'lini kengaytirish hamda Toshkent viloyati Bo'stonliq tumani mol bozoriga kirish chiqish yo'lini D014 avtomobil yo'li orqali tashkil etish obyekti", "actNo": "A/26", "actDate": "2026-09-23", "testDate": "2026-09-24", "place": "PK 5+20 dan PK 8+70 gacha shag'al-qum aralashmasidan 2-qatlam yo'l asosini qurish", "purpose": "Yo'l asosi zichlanganlik koeffitsientini hajm egallash usuli bilan aniqlash", "method": "MQN 29-2007", "norm": 1.25, "conditions": "Harorat 22±5 °C, nisbiy namlik 55±20 %", "performers": ["Achilov N.N.", "Mirahmedov M.N."], "rows": [{"pk": "5+50", "m": [{"wet": 2.29, "w": 2.5, "bulk": 1.79, "dry": 2.23, "coeff": 1.25}, {"wet": 2.29, "w": 2.6, "bulk": 1.79, "dry": 2.23, "coeff": 1.25}]}, {"pk": "6+45", "m": [{"wet": 2.31, "w": 2.4, "bulk": 1.79, "dry": 2.26, "coeff": 1.26}, {"wet": 2.31, "w": 2.4, "bulk": 1.79, "dry": 2.25, "coeff": 1.26}]}, {"pk": "7+40", "m": [{"wet": 2.32, "w": 2.7, "bulk": 1.79, "dry": 2.26, "coeff": 1.26}, {"wet": 2.29, "w": 2.6, "bulk": 1.79, "dry": 2.23, "coeff": 1.25}]}, {"pk": "8+45", "m": [{"wet": 2.31, "w": 2.3, "bulk": 1.79, "dry": 2.26, "coeff": 1.26}, {"wet": 2.29, "w": 2.3, "bulk": 1.79, "dry": 2.23, "coeff": 1.25}]}]}, {"id": "FR-A27", "no": "A/27", "source": "paper", "contract": "Shartnoma №8/1", "orderRef": "Buyurtma №1", "customer": "O'zyo'lko'prik klasteri Toshkent viloyati filiali DM", "contractor": "\"Traffis serviz\" MCHJ", "object": "D012 \"Bektemir-Chirchiq-G'azalkent-Chorvoq\" avtomobil yo'lining 31-33 km oralig'idagi ko'prikni va avtomobil yo'lini kengaytirish hamda Toshkent viloyati Bo'stonliq tumani mol bozoriga kirish chiqish yo'lini D014 avtomobil yo'li orqali tashkil etish obyekti", "actNo": "A/27", "actDate": "2026-09-25", "testDate": "2026-09-26", "place": "PK 9+40 dan PK 14+40 gacha shag'al-qum aralashmasidan 1-qatlam yo'l asosini qurish", "purpose": "Yo'l asosi zichlanganlik koeffitsientini hajm egallash usuli bilan aniqlash", "method": "MQN 29-2007", "norm": 1.25, "conditions": "Harorat 22±5 °C, nisbiy namlik 55±20 %", "performers": ["Achilov N.N.", "Mirahmedov M.N."], "rows": [{"pk": "10+30", "m": [{"wet": 2.34, "w": 4.2, "bulk": 1.79, "dry": 2.25, "coeff": 1.25}, {"wet": 2.33, "w": 4.3, "bulk": 1.79, "dry": 2.23, "coeff": 1.25}]}, {"pk": "11+45", "m": [{"wet": 2.35, "w": 3.5, "bulk": 1.79, "dry": 2.27, "coeff": 1.27}, {"wet": 2.33, "w": 3.6, "bulk": 1.79, "dry": 2.25, "coeff": 1.26}]}, {"pk": "12+65", "m": [{"wet": 2.31, "w": 2.9, "bulk": 1.79, "dry": 2.24, "coeff": 1.25}, {"wet": 2.32, "w": 3.1, "bulk": 1.79, "dry": 2.25, "coeff": 1.26}]}, {"pk": "13+90", "m": [{"wet": 2.33, "w": 4.4, "bulk": 1.79, "dry": 2.23, "coeff": 1.25}, {"wet": 2.33, "w": 4.4, "bulk": 1.79, "dry": 2.23, "coeff": 1.25}]}]}, {"id": "FR-A28", "no": "A/28", "source": "paper", "contract": "Shartnoma №8/1", "orderRef": "Buyurtma №1", "customer": "O'zyo'lko'prik klasteri Toshkent viloyati filiali DM", "contractor": "\"Traffis serviz\" MCHJ", "object": "D012 \"Bektemir-Chirchiq-G'azalkent-Chorvoq\" avtomobil yo'lining 31-33 km oralig'idagi ko'prikni va avtomobil yo'lini kengaytirish hamda Toshkent viloyati Bo'stonliq tumani mol bozoriga kirish chiqish yo'lini D014 avtomobil yo'li orqali tashkil etish obyekti", "actNo": "A/28", "actDate": "2026-10-05", "testDate": "2026-10-06", "place": "PK 8+70 dan PK 9+40 gacha yo'l poyini qurish, shag'al-qum aralashmasi, chap tomon", "purpose": "Yo'l poyi zichlanganlik koeffitsientini hajm egallash usuli bilan aniqlash", "method": "MQN 29-2007", "norm": 1.22, "conditions": "Harorat 22±5 °C, nisbiy namlik 55±20 %", "performers": ["Achilov N.N.", "Mirahmedov M.N."], "rows": [{"pk": "8+80", "m": [{"wet": 2.29, "w": 4.5, "bulk": 1.79, "dry": 2.19, "coeff": 1.23}, {"wet": 2.29, "w": 4.6, "bulk": 1.79, "dry": 2.19, "coeff": 1.22}]}, {"pk": "9+20", "m": [{"wet": 2.28, "w": 4.4, "bulk": 1.79, "dry": 2.18, "coeff": 1.22}, {"wet": 2.28, "w": 4.4, "bulk": 1.79, "dry": 2.18, "coeff": 1.22}]}]}, {"id": "FR-A29", "no": "A/29", "source": "paper", "contract": "Shartnoma №8/1", "orderRef": "Buyurtma №1", "customer": "O'zyo'lko'prik klasteri Toshkent viloyati filiali DM", "contractor": "\"Traffis serviz\" MCHJ", "object": "D012 \"Bektemir-Chirchiq-G'azalkent-Chorvoq\" avtomobil yo'lining 31-33 km oralig'idagi ko'prikni va avtomobil yo'lini kengaytirish hamda Toshkent viloyati Bo'stonliq tumani mol bozoriga kirish chiqish yo'lini D014 avtomobil yo'li orqali tashkil etish obyekti", "actNo": "A/29", "actDate": "2026-10-06", "testDate": "2026-10-07", "place": "PK 9+40 dan PK 14+40 gacha shag'al-qum aralashmasidan 2-qatlam yo'l asosini qurish, chap tomon", "purpose": "Yo'l asosi zichlanganlik koeffitsientini hajm egallash usuli bilan aniqlash", "method": "MQN 29-2007", "norm": 1.25, "conditions": "Harorat 22±5 °C, nisbiy namlik 55±20 %", "performers": ["Achilov N.N.", "Mirahmedov M.N."], "rows": [{"pk": "10+10", "m": [{"wet": 2.29, "w": 2.5, "bulk": 1.79, "dry": 2.23, "coeff": 1.25}, {"wet": 2.29, "w": 2.6, "bulk": 1.79, "dry": 2.23, "coeff": 1.25}]}, {"pk": "11+35", "m": [{"wet": 2.31, "w": 2.4, "bulk": 1.79, "dry": 2.26, "coeff": 1.26}, {"wet": 2.31, "w": 2.4, "bulk": 1.79, "dry": 2.25, "coeff": 1.26}]}, {"pk": "12+70", "m": [{"wet": 2.32, "w": 2.7, "bulk": 1.79, "dry": 2.26, "coeff": 1.26}, {"wet": 2.29, "w": 2.6, "bulk": 1.79, "dry": 2.23, "coeff": 1.25}]}, {"pk": "13+80", "m": [{"wet": 2.31, "w": 2.3, "bulk": 1.79, "dry": 2.26, "coeff": 1.26}, {"wet": 2.29, "w": 2.3, "bulk": 1.79, "dry": 2.23, "coeff": 1.25}]}]}, {"id": "FR-A30", "no": "A/30", "source": "paper", "contract": "Shartnoma №8/1", "orderRef": "Buyurtma №1", "customer": "O'zyo'lko'prik klasteri Toshkent viloyati filiali DM", "contractor": "\"Traffis serviz\" MCHJ", "object": "D012 \"Bektemir-Chirchiq-G'azalkent-Chorvoq\" avtomobil yo'lining 31-33 km oralig'idagi ko'prikni va avtomobil yo'lini kengaytirish hamda Toshkent viloyati Bo'stonliq tumani mol bozoriga kirish chiqish yo'lini D014 avtomobil yo'li orqali tashkil etish obyekti", "actNo": "A/30", "actDate": "2026-10-07", "testDate": "2026-10-07", "place": "PK 8+70 dan PK 9+40 gacha shag'al-qum aralashmasidan 1-qatlam yo'l asosini qurish, chap tomon", "purpose": "Yo'l asosi zichlanganlik koeffitsientini hajm egallash usuli bilan aniqlash", "method": "MQN 29-2007", "norm": 1.25, "conditions": "Harorat 22±5 °C, nisbiy namlik 55±20 %", "performers": ["Achilov N.N.", "Mirahmedov M.N."], "rows": [{"pk": "8+90", "m": [{"wet": 2.33, "w": 4.1, "bulk": 1.79, "dry": 2.24, "coeff": 1.25}, {"wet": 2.33, "w": 3.9, "bulk": 1.79, "dry": 2.25, "coeff": 1.25}]}, {"pk": "9+30", "m": [{"wet": 2.33, "w": 3.8, "bulk": 1.79, "dry": 2.24, "coeff": 1.25}, {"wet": 2.33, "w": 3.9, "bulk": 1.79, "dry": 2.24, "coeff": 1.25}]}]}, {"id": "FR-A31", "no": "A/31", "source": "paper", "contract": "Shartnoma №8/1", "orderRef": "Buyurtma №1", "customer": "O'zyo'lko'prik klasteri Toshkent viloyati filiali DM", "contractor": "\"Traffis serviz\" MCHJ", "object": "D012 \"Bektemir-Chirchiq-G'azalkent-Chorvoq\" avtomobil yo'lining 31-33 km oralig'idagi ko'prikni va avtomobil yo'lini kengaytirish hamda Toshkent viloyati Bo'stonliq tumani mol bozoriga kirish chiqish yo'lini D014 avtomobil yo'li orqali tashkil etish obyekti", "actNo": "A/31", "actDate": "2026-10-09", "testDate": "2026-10-10", "place": "PK 8+70 dan PK 9+40 gacha shag'al-qum aralashmasidan 2-qatlam yo'l asosini qurish, chap tomon", "purpose": "Yo'l asosi zichlanganlik koeffitsientini hajm egallash usuli bilan aniqlash", "method": "MQN 29-2007", "norm": 1.25, "conditions": "Harorat 22±5 °C, nisbiy namlik 55±20 %", "performers": ["Achilov N.N.", "Mirahmedov M.N."], "rows": [{"pk": "8+95", "m": [{"wet": 2.32, "w": 3.5, "bulk": 1.79, "dry": 2.24, "coeff": 1.25}, {"wet": 2.34, "w": 3.6, "bulk": 1.79, "dry": 2.26, "coeff": 1.26}]}, {"pk": "9+25", "m": [{"wet": 2.31, "w": 3.4, "bulk": 1.79, "dry": 2.24, "coeff": 1.25}, {"wet": 2.32, "w": 3.4, "bulk": 1.79, "dry": 2.24, "coeff": 1.25}]}]}];
+    const INITIAL_QUALITY = [{"id": "ILC-2026-02", "kind": "ilc", "date": "2026-02-16", "protocolNo": "Протокол испытаний по ПМК № 02 от 20.02.2026", "provider": "ПМК, образец ТНЦ/ILC-TMSITI-10-2025 (V)", "sampleCode": "ТНЦ/ILC-TMSITI-10-2025 (V)", "param": "Средняя плотность, g/cm³", "method": "GOST 12730.1-2020, р. 7", "results": ["2,31", "2,30", "2,31"], "value": 2.307, "uLab": 0.041, "assigned": null, "sigma": null, "uRef": null, "providerVerdict": "", "staff": "Холиков У.К., Хамраев Ш.Х.", "note": "Natija provayderning belgilangan qiymati va z-bahosi kelgach kiritiladi.", "by": "Тизим", "updatedAt": "22.12.2026"}];
+    const INITIAL_SETTINGS = [{ id: 'org', orgName: '«Avtomobil yo‘llari ilmiy-tadqiqot instituti» davlat muassasasi', address: 'Toshkent sh., Mirzo Ulug‘bek tumani, Mustaqillik ko‘chasi, 68a-uy', phone: '90 989 29 39', email: 'ayiti@mail.ru', vatRate: 12, retentionDays: 30, offerValidDays: 30, priceInclVat: true, normFeedUrl: '' }];
     const INITIAL_ROOMS = [
       { id: 'R-01', name: 'Асфальт ва битум синов хонаси', tMin: 18, tMax: 25, hMin: 30, hMax: 70 },
       { id: 'R-02', name: 'Бетон синов хонаси', tMin: 15, tMax: 25, hMin: 40, hMax: 80 },
@@ -1006,12 +1089,15 @@
         services: deepClone(INITIAL_SERVICES), equipment: deepClone(INITIAL_EQUIPMENT), orders: deepClone(INITIAL_ORDERS),
         normatives: deepClone(INITIAL_NORMATIVES), audit: deepClone(INITIAL_AUDIT), users: deepClone(DEMO_USERS),
         staff: deepClone(INITIAL_STAFF), rooms: deepClone(INITIAL_ROOMS), envLog: seedEnvLog(),
+        archive: deepClone(INITIAL_ARCHIVE), quality: deepClone(INITIAL_QUALITY), settings: deepClone(INITIAL_SETTINGS), photos: {},
         currentUser: null, selectedLabOrderId: 'AYITI-SRV-2027-0001'
       };
     }
     const ui = { activeTab: 'dashboard', onlyMyRoleOrders: false };
 
     function migrate(st) {
+      [['archive', INITIAL_ARCHIVE], ['quality', INITIAL_QUALITY], ['settings', INITIAL_SETTINGS]].forEach(([k, d]) => { if (!Array.isArray(st[k])) st[k] = deepClone(d); });
+      if (!st.photos || typeof st.photos !== 'object') st.photos = {};
       ['staff', 'rooms', 'envLog'].forEach(k => { if (!Array.isArray(st[k])) st[k] = k === 'envLog' ? seedEnvLog() : deepClone(k === 'staff' ? INITIAL_STAFF : INITIAL_ROOMS); });
       st.normatives.forEach(n => { if (n.uncert === undefined) { const i = INITIAL_NORMATIVES.find(x => x.id === n.id && x.code === n.code); n.uncert = i ? i.uncert : null; } });
       st.orders.forEach(o => { if (!o.decisionRule) o.decisionRule = 'simple'; if (!o.assignedStaffIds) o.assignedStaffIds = []; });
@@ -1039,7 +1125,8 @@
     }
     function cloudEmptyState() {
       const st = defaultState();
-      ['services', 'equipment', 'orders', 'normatives', 'audit', 'users', 'staff', 'rooms', 'envLog'].forEach(k => { st[k] = []; });
+      ['services', 'equipment', 'orders', 'normatives', 'audit', 'users', 'staff', 'rooms', 'envLog', 'archive', 'quality', 'settings'].forEach(k => { st[k] = []; });
+      st.photos = {};
       st.selectedLabOrderId = '';
       return st;
     }
@@ -1052,7 +1139,7 @@
     }
 
     // ---------------- SUPABASE SINXRONIZATSIYA ----------------
-    const CLOUD_TABLES = { services: 'services', normatives: 'normatives', equipment: 'equipment', staff: 'lab_staff', rooms: 'rooms', envLog: 'env_log', orders: 'orders' };
+    const CLOUD_TABLES = { services: 'services', normatives: 'normatives', equipment: 'equipment', staff: 'lab_staff', rooms: 'rooms', envLog: 'env_log', orders: 'orders', archive: 'field_reports', quality: 'quality_records', settings: 'settings' };
     const INSERT_ONLY = new Set(['envLog']);
     let synced = {}, syncedAudit = new Set(), lastOwnWrite = 0, syncChain = Promise.resolve(), rtChannel = null;
 
@@ -1072,6 +1159,7 @@
       if (error) throw error;
       state.audit = (au || []).map(r => r.data);
       syncedAudit = new Set((au || []).map(r => String(r.id)));
+      saveCloudCache();
     }
 
     async function cloudSync() {
@@ -1107,6 +1195,10 @@
     function queueSync() {
       syncChain = syncChain.then(cloudSync).catch(async err => {
         console.error(err);
+        if (!navigator.onLine || /Failed to fetch|NetworkError|Load failed|network/i.test(String(err && (err.message || err)))) {
+          showToast('Internet yo‘q — o‘zgarishlar aloqa tiklanganda serverga yuboriladi.', 'error');
+          return;
+        }
         showToast('Сервер ўзгаришни қабул қилмади: ' + (err.message || err) + ' Маълумотлар сервердан қайта юкланди.', 'error');
         try { await cloudLoad(); } catch (e) { console.error(e); }
         renderAll();
@@ -1117,7 +1209,7 @@
     function cloudSubscribe() {
       if (rtChannel) sb.removeChannel(rtChannel);
       rtChannel = sb.channel('ayiti-lims');
-      ['orders', 'audit_log', 'services', 'normatives', 'equipment', 'lab_staff', 'env_log'].forEach(t =>
+      ['orders', 'audit_log', 'services', 'normatives', 'equipment', 'lab_staff', 'env_log', 'field_reports', 'quality_records', 'settings'].forEach(t =>
         rtChannel.on('postgres_changes', { event: '*', schema: 'public', table: t }, onRemoteChange));
       rtChannel.subscribe();
     }
@@ -1126,7 +1218,7 @@
       if (Date.now() - lastOwnWrite < 3000) return;
       clearTimeout(remoteTimer);
       remoteTimer = setTimeout(async () => {
-        if (ui.activeTab === 'lab' || modalStack.length) { $('refreshPill').classList.remove('hidden'); return; }
+        if (['lab', 'field', 'quality'].includes(ui.activeTab) || modalStack.length) { $('refreshPill').classList.remove('hidden'); return; }
         await refreshFromServer();
       }, 700);
     }
@@ -1139,6 +1231,10 @@
     const loginToEmail = v => { const x = String(v || '').trim(); return x.includes('@') ? x.toLowerCase() : (phoneDigits(x) ? `${phoneDigits(x)}@${PHONE_LOGIN_DOMAIN}` : ''); };
 
     async function afterCloudAuth(user) {
+      if (!navigator.onLine) {
+        const c = loadCloudCache(user.id);
+        if (c && c.currentUser) { state.currentUser = c.currentUser; showToast(`Oflayn rejim: ${c.at} holatidagi nusxa. Dala o‘lchovlari telefonda saqlanadi.`, 'error'); return; }
+      }
       const { data: p, error } = await sb.from('profiles').select('*').eq('id', user.id).single();
       if (error || !p) throw new Error('Профиль топилмади. Администраторга мурожаат қилинг.');
       if (!p.active) { await sb.auth.signOut(); throw new Error('Ҳисобингиз фаол эмас — администраторга мурожаат қилинг.'); }
@@ -1310,7 +1406,7 @@
       '1.22': { label: 'Yo‘l poyi (≥ 1,22)', purpose: 'Yo‘l poyi zichlanganlik koeffitsientini hajm egallash usuli bilan aniqlash' },
       '1.25': { label: 'Yo‘l asosi (≥ 1,25)', purpose: 'Yo‘l asosi zichlanganlik koeffitsientini hajm egallash usuli bilan aniqlash' }
     };
-    function pkTableHtml(rt, canEdit, th) {
+    function pkTableHtml(rt, canEdit, th, meta = false) {
       const norm = Number(rt.normCoeff);
       const head = `
         <thead class="bg-slate-100 font-bold text-center"><tr>
@@ -1322,7 +1418,7 @@
       const body = rows.length ? rows.map((row, i) => {
         const ms = pkMeasList(row);
         return ms.map((m, j) => `<tr>
-          ${j === 0 ? `<td class="${th} text-center" rowspan="${ms.length}">${i + 1}</td><td class="${th} text-center font-mono font-semibold" rowspan="${ms.length}">${esc(row.pk)}</td>` : ''}
+          ${j === 0 ? `<td class="${th} text-center" rowspan="${ms.length}">${i + 1}</td><td class="${th} text-center font-mono font-semibold" rowspan="${ms.length}">${esc(row.pk)}${meta && row.field ? `<div class="font-sans text-[10px] font-normal">${row.field.gps ? `<a class="text-blue-700" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${row.field.gps.lat}&mlon=${row.field.gps.lng}#map=18/${row.field.gps.lat}/${row.field.gps.lng}">📍</a>` : ''}${row.field.photo ? ` <button type="button" data-photo="${esc(row.field.photo)}" class="cursor-pointer">📷</button>` : ''} <span class="text-slate-400">${esc(row.field.by || '')}</span></div>` : ''}</td>` : ''}
           <td class="${th} text-center font-mono">${fmtDec(m.wet)}</td><td class="${th} text-center font-mono">${fmtDec(m.dry)}</td>
           <td class="${th} text-center font-mono">${fmtDec(m.w, 1)}</td><td class="${th} text-center font-mono">${fmtDec(m.bulk)}</td>
           <td class="${th} text-center font-mono font-bold ${m.coeff === null ? '' : Number(m.coeff) >= norm ? 'text-emerald-700' : 'text-rose-700'}">${fmtDec(m.coeff)}</td>
@@ -1637,6 +1733,8 @@
       renderLab();
       renderResources();
       renderAudit();
+      renderField();
+      renderQuality();
       renderStatusLegend();
       renderUsersPanel();
     }
@@ -1965,7 +2063,7 @@
             <input id="labNormFilter" type="text" placeholder="Код ёки сўз ёзинг..." ${dis} class="w-full px-2.5 py-1 text-[11px] border border-slate-300 rounded-lg bg-white mb-1" />
             <select id="labNormSelect" ${dis} class="w-full px-3 py-1.5 border border-slate-300 rounded-lg bg-white mb-1">
               <option value="">— Меъёрни танланг —</option>
-              ${state.normatives.map(n => `<option value="${esc(n.id)}" ${matchedNorm && n.id === matchedNorm.id ? 'selected' : ''}>${esc(n.code)} — ${esc(n.parameter)} (${esc(n.unit)})</option>`).join('')}
+              ${state.normatives.map(n => `<option value="${esc(n.id)}" ${matchedNorm && n.id === matchedNorm.id ? 'selected' : ''}>${esc(n.code)} — ${esc(n.parameter)} (${esc(n.unit)})${normStatusLabel(n) ? ' ⚠ ' + esc(n.docStatus) : ''}</option>`).join('')}
             </select>
             <input id="labMethod" type="text" value="${esc(ld.methodVer || (matchedNorm ? matchedNorm.code : ''))}" ${dis} placeholder="Усул версияси (мас: GOST 12801-98 v2.1)" class="w-full px-2.5 py-1 text-[11px] border border-slate-200 rounded-lg bg-slate-50" />
           </div>
@@ -2014,7 +2112,7 @@
             <input id="rtLocation" type="text" value="${esc(rt.location)}" ${dis} placeholder="Синов ўтказилган жой (PK)" class="px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white" />
             <input id="rtContractor" type="text" value="${esc(rt.contractor)}" ${dis} placeholder="Қурилиш ташкилоти" class="px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white" />
           </div>
-          <div class="overflow-x-auto bg-white rounded-lg">${pkTableHtml(rt, canEdit, 'border border-slate-300 p-1.5')}</div>
+          <div class="overflow-x-auto bg-white rounded-lg">${pkTableHtml(rt, canEdit, 'border border-slate-300 p-1.5', true)}</div>
           ${(() => { const all = pkAllMeas(rt); if (!all.length) return ''; const mn = Math.min(...all.map(m => m.coeff)); const bad = all.filter(m => m.coeff < Number(rt.normCoeff)).length;
             return `<p class="text-[11px] ${bad ? 'text-rose-700 font-semibold' : 'text-emerald-700 font-semibold'}">${all.length} та ўлчов • энг кичик K = ${fmtDec(mn)} • ${bad ? `${bad} та ўлчов меъёрдан паст` : 'барча ўлчовлар меъёрга мос'}</p>`; })()}
           ${canEdit ? `
@@ -2083,7 +2181,7 @@
             ${canEdit ? `
             <div class="flex flex-wrap items-center gap-2 p-2 rounded-lg bg-white border border-dashed border-slate-300 text-xs">
               <select id="extraNormSelect" class="flex-1 min-w-[180px] px-2 py-1 border border-slate-300 rounded bg-white">
-                ${state.normatives.map(n => `<option value="${esc(n.id)}">${esc(n.code)} — ${esc(n.parameter)} (${esc(n.unit)})</option>`).join('')}
+                ${state.normatives.map(n => `<option value="${esc(n.id)}">${esc(n.code)} — ${esc(n.parameter)} (${esc(n.unit)})${normStatusLabel(n) ? ' ⚠ ' + esc(n.docStatus) : ''}</option>`).join('')}
               </select>
               <input id="ex1" type="text" inputmode="decimal" placeholder="№1" class="w-16 px-2 py-1 border border-slate-300 rounded font-mono" />
               <input id="ex2" type="text" inputmode="decimal" placeholder="№2" class="w-16 px-2 py-1 border border-slate-300 rounded font-mono" />
@@ -2740,7 +2838,7 @@
       let extra = '';
       const internal = r !== 'client';
       if (['S05', 'S07', 'S08', 'S08B', 'S09A'].includes(o.status) && ['lab_head', 'lab_tech'].includes(r)) extra += '<button id="odGoLab" class="px-3.5 py-2 rounded-lg bg-white border border-blue-300 hover:bg-blue-50 text-blue-800 font-semibold cursor-pointer">LIMS иш жойига ўтиш →</button>';
-      if (!['S01', 'S02', 'S03', 'S04', 'S05', 'S11'].includes(o.status) && ['legal', 'finance', 'admin', 'client', 'dispatcher'].includes(r)) extra += '<button id="odViewContract" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold cursor-pointer">Шартнома / АКТ сверка</button>';
+      if (!['S01', 'S02', 'S03', 'S04', 'S05', 'S11'].includes(o.status) && ['legal', 'finance', 'admin', 'client', 'dispatcher'].includes(r)) extra += '<button id="odViewContract" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold cursor-pointer">Ҳужжатлар: таклиф, шартнома, ҳисоб-фактура</button>';
       if (o.labData && (APPROVED.includes(o.status) || (internal && ['S08B', 'S09A'].includes(o.status)))) extra += `<button id="odViewProto" class="px-3.5 py-2 rounded-lg ${APPROVED.includes(o.status) ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-white border border-slate-300 text-slate-800 hover:bg-slate-50'} font-semibold cursor-pointer">${APPROVED.includes(o.status) ? 'Тасдиқланган протокол' : 'Протокол лойиҳасини кўриш'}</button>`;
 
       const history = state.audit.filter(a => a.orderId === o.id || a.action.includes(o.id)).slice(0, 12);
@@ -2988,7 +3086,7 @@
       openModal('protocolModal');
     }
 
-    function openContractModal(orderId) {
+    function openActDoc(orderId) {
       const o = state.orders.find(x => x.id === orderId);
       if (!o) return;
       const srv = state.services.find(s => s.id === o.serviceId);
@@ -3119,6 +3217,7 @@
         catch (err) { showToast('Расмни ўқиб бўлмади.', 'error'); return; }
       }
       o.storageLoc = storage;
+      if (!o.receivedAt) o.receivedAt = toIso(new Date());
       o.chainCustody = `${o.chainCustody ? o.chainCustody + ' → ' : ''}${fmtDate(new Date())}: ${custody} (${state.currentUser.name})`;
       addAudit(`${o.id}: намуна қабули — ${storage}; ${custody}${file ? ' (расм бириктирилди)' : ''}`, 'info', o.id);
       persist();
@@ -3289,6 +3388,8 @@
       if (!silent) {
         if (tabId === 'dashboard') renderCharts();
         if (tabId === 'lab') renderLab();
+        if (tabId === 'field') { renderField(); if (['lab_tech', 'lab_head'].includes(role()) && !fieldUi.gps) getGps(); flushFieldQueue(); }
+        if (tabId === 'quality') renderQuality();
       }
     }
     document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
@@ -3555,6 +3656,1007 @@
     window.addEventListener('storage', e => { if (!CLOUD && e.key === STORAGE_KEY) { state = loadState(); renderAll(); } });
     $('refreshPill').addEventListener('click', refreshFromServer);
     $('btnReloadUsers').addEventListener('click', () => renderUsersPanel(true));
+
+    // =====================================================================
+    // 18. DALA REJIMI (telefon), ARXIV VA STATISTIKA
+    // =====================================================================
+    const charts7 = {};
+    const killChart = k => { if (charts7[k]) { charts7[k].destroy(); charts7[k] = null; } };
+    const newId = p => `${p}-${Date.now().toString(36).toUpperCase()}${Math.random().toString(36).slice(2, 5).toUpperCase()}`;
+    const settingsDoc = () => state.settings.find(s => s.id === 'org') || { id: 'org' };
+    const isInternalRole = () => !['guest', 'client'].includes(role());
+    const normNo = s => String(s || '').replace(/[№\s]/g, '').toUpperCase();
+    const qrec = kind => state.quality.filter(q => q.kind === kind);
+    const bindClick = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', fn); };
+    const kRaw = m => (num(m.wet) !== null && num(m.w) !== null && num(m.bulk)) ? (m.wet / (1 + m.w / 100)) / m.bulk : null;
+
+    // ---- oflayn navbat (telefon xotirasida) ----
+    const FIELD_Q_KEY = 'ayiti_field_queue_v1';
+    function fqLoad() { try { return JSON.parse(localStorage.getItem(FIELD_Q_KEY) || '[]'); } catch { return []; } }
+    function fqSave(q) {
+      try { localStorage.setItem(FIELD_Q_KEY, JSON.stringify(q)); return true; }
+      catch { showToast('Telefon xotirasi to‘ldi: navbatdagi rasmlarni kamaytiring.', 'error'); return false; }
+    }
+    const fieldUi = { orderId: '', staffId: '', gps: null, gpsMsg: '', photo: '', flushing: false };
+    const canFieldEdit = o => !!o && !!o.reportTemplate && ((role() === 'lab_tech' && o.status === 'S08') || (role() === 'lab_head' && ['S08', 'S08B'].includes(o.status)));
+    const fieldOrders = () => state.orders.filter(canFieldEdit);
+
+    function dataUrlToBlob(d) {
+      const [h, b] = d.split(','); const bin = atob(b); const a = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+      return new Blob([a], { type: (h.match(/data:([^;]+)/) || [])[1] || 'image/jpeg' });
+    }
+
+    // Navbatdagi o'lchovlarni buyurtmaga yozish (internet bo'lsa)
+    async function flushFieldQueue(manual = false) {
+      if (fieldUi.flushing) return;
+      let q = fqLoad();
+      if (!q.length) { if (manual) showToast('Navbat bo‘sh.'); renderFieldStatus(); return; }
+      if (CLOUD && !navigator.onLine) { if (manual) showToast('Internet yo‘q — o‘lchovlar telefonda saqlanib turibdi.', 'error'); renderFieldStatus(); return; }
+      if (!state.currentUser) return;
+      fieldUi.flushing = true;
+      try {
+        // sahifa qayta ochilgan bo'lsa, serverga yetmagan yozuvlarni qayta qo'llash
+        q.forEach(it => { if (it.applied && !state.orders.some(o => o.id === it.orderId && JSON.stringify(o).includes(it.id))) it.applied = false; });
+        for (const it of q.filter(x => !x.applied)) {
+          const o = state.orders.find(x => x.id === it.orderId);
+          if (!o) { it.error = 'Buyurtma topilmadi'; continue; }
+          if (!canFieldEdit(o)) { it.error = `Buyurtma holati (${o.status}) yoki rolingiz kiritishga ruxsat bermaydi`; continue; }
+          if ((o.reportTemplate.rows || []).some(r => r.pk === it.pk)) { it.error = `PK ${it.pk} jadvalda allaqachon bor`; continue; }
+          let photo = '';
+          if (it.photo) {
+            if (CLOUD && sb.storage) {
+              const path = `${o.id}/${it.id}.jpg`;
+              const { error } = await sb.storage.from('field-photos').upload(path, dataUrlToBlob(it.photo), { contentType: 'image/jpeg', upsert: true });
+              if (error) { it.error = 'Rasm yuklanmadi: ' + error.message; continue; }
+              photo = 'sb:' + path;
+            } else { state.photos = state.photos || {}; state.photos[it.id] = it.photo; photo = 'local:' + it.id; }
+          }
+          const meta = { at: it.at, by: it.by, staffId: it.staffId, gps: it.gps || null, photo, fieldId: it.id };
+          o.reportTemplate.rows = o.reportTemplate.rows || [];
+          o.reportTemplate.rows.push({ pk: it.pk, m: it.m.map(m => ({ ...m })), auto: true, field: meta });
+          addAudit(`${o.id}: dala o‘lchovi PK ${it.pk} — K ${it.m.map(m => fmtDec(m.coeff)).join(' / ')}${it.gps ? `, GPS ${it.gps.lat.toFixed(5)}, ${it.gps.lng.toFixed(5)}` : ''}${photo ? ', rasm' : ''} (${it.by}, telefon)`, 'info', o.id);
+          it.applied = true; it.error = '';
+        }
+        fqSave(q);
+        persist();
+        if (CLOUD) await syncChain;
+        const left = fqLoad().map(it => q.find(x => x.id === it.id) || it).filter(it => {
+          if (!it.applied) return true;
+          if (!CLOUD) return false;
+          return !((synced.orders && synced.orders.get(String(it.orderId))) || '').includes(it.id);   // server tasdiqlaguncha qoladi
+        });
+        fqSave(left);
+        if (manual || !left.length) showToast(left.length ? `${left.length} ta yozuv hali yuborilmadi — navbatda sababini ko‘ring.` : 'Dala o‘lchovlari saqlandi.', left.length ? 'error' : 'success');
+      } finally { fieldUi.flushing = false; renderAll(); }
+    }
+
+    function renderFieldStatus() {
+      const q = fqLoad();
+      const on = navigator.onLine;
+      if (!$('fieldNet')) return;
+      $('fieldNet').innerHTML = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold ${on ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${on ? '● Onlayn' : '● Oflayn — o‘lchovlar telefonda saqlanadi'}</span>
+        <span class="text-xs text-slate-600">Navbatda: <b>${q.length}</b> ta</span>
+        ${q.length ? '<button type="button" id="btnFieldFlush" class="px-2.5 py-1 rounded-lg bg-blue-700 text-white text-xs font-semibold cursor-pointer">Hozir yuborish</button>' : ''}`;
+      $('fieldQueue').innerHTML = q.map(it => `<div class="flex items-start justify-between gap-2 p-2 rounded-lg border ${it.error ? 'border-rose-300 bg-rose-50' : 'border-amber-200 bg-amber-50'} text-xs">
+          <div><b>PK ${esc(it.pk)}</b> • ${esc(it.orderId)} • K ${it.m.map(m => fmtDec(m.coeff)).join(' / ')} • ${esc(it.at)}
+          ${it.error ? `<div class="text-rose-700 font-semibold">${esc(it.error)}</div>` : `<div class="text-amber-800">${it.applied ? 'Serverga yuborilmoqda…' : 'Internet kutilmoqda'}</div>`}</div>
+          <button type="button" data-fq-del="${esc(it.id)}" class="text-rose-600 font-semibold cursor-pointer shrink-0">O‘chirish</button></div>`).join('');
+      bindClick('btnFieldFlush', () => flushFieldQueue(true));
+      document.querySelectorAll('[data-fq-del]').forEach(b => b.addEventListener('click', () => {
+        if (!confirm('Bu o‘lchov navbatdan o‘chirilsinmi? Qaytarib bo‘lmaydi.')) return;
+        fqSave(fqLoad().filter(x => x.id !== b.dataset.fqDel)); renderFieldStatus();
+      }));
+    }
+
+    function fieldPreview() {
+      const bulk = val('fdBulk');
+      const a = pkMeas(val('fdWet1'), val('fdW1'), bulk), b = pkMeas(val('fdWet2'), val('fdW2'), bulk);
+      const o = state.orders.find(x => x.id === fieldUi.orderId);
+      const norm = o ? Number(o.reportTemplate.normCoeff) : null;
+      const card = (m, i) => !m ? `<div class="flex-1 p-3 rounded-xl bg-slate-100 text-center text-slate-400 text-sm">${i}-o‘lchov<br>—</div>`
+        : `<div class="flex-1 p-3 rounded-xl text-center ${m.coeff >= norm ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900'}">
+             <div class="text-[11px] font-semibold">${i}-o‘lchov • ρd ${fmtDec(m.dry)}</div>
+             <div class="text-3xl font-extrabold font-mono">${fmtDec(m.coeff)}</div>
+             <div class="text-xs font-bold">${m.coeff >= norm ? '✓ me’yorga mos' : `✗ me’yordan past (${fmtDec(norm)})`}</div></div>`;
+      $('fdResult').innerHTML = card(a, 1) + card(b, 2);
+    }
+
+    function getGps() {
+      if (!navigator.geolocation) { fieldUi.gpsMsg = 'Bu qurilmada GPS yo‘q'; renderFieldGps(); return; }
+      fieldUi.gpsMsg = 'Joylashuv aniqlanmoqda…'; renderFieldGps();
+      navigator.geolocation.getCurrentPosition(p => {
+        fieldUi.gps = { lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy) };
+        fieldUi.gpsMsg = ''; renderFieldGps();
+      }, err => { fieldUi.gpsMsg = 'GPS olinmadi: ' + (err.code === 1 ? 'ruxsat berilmagan' : 'signal yo‘q'); renderFieldGps(); },
+      { enableHighAccuracy: true, timeout: 20000, maximumAge: 30000 });
+    }
+    function renderFieldGps() {
+      if (!$('fdGps')) return;
+      const g = fieldUi.gps;
+      $('fdGps').innerHTML = g ? `📍 <b>${g.lat.toFixed(5)}, ${g.lng.toFixed(5)}</b> <span class="text-slate-500">(±${g.acc} m)</span>` : `<span class="text-slate-500">${esc(fieldUi.gpsMsg || 'Joylashuv olinmagan')}</span>`;
+    }
+
+    function renderField() {
+      if (!$('tab-field')) return;
+      const r = role();
+      const editable = ['lab_tech', 'lab_head'].includes(r);
+      $('fieldEntryCard').classList.toggle('hidden', !editable);
+      renderFieldStatus();
+      if (editable) {
+        const list = fieldOrders();
+        if (!list.some(o => o.id === fieldUi.orderId)) fieldUi.orderId = list[0]?.id || '';
+        $('fdOrder').innerHTML = list.length ? list.map(o => `<option value="${esc(o.id)}" ${o.id === fieldUi.orderId ? 'selected' : ''}>${esc(o.reportTemplate.reportNo || o.id)} — ${esc(o.reportTemplate.location || o.sampleName)}</option>`).join('')
+          : '<option value="">Dala o‘lchovi kiritiladigan buyurtma yo‘q (S08 holatidagi PK shablonli buyurtmalar)</option>';
+        const o = state.orders.find(x => x.id === fieldUi.orderId);
+        const staffOk = state.staff.filter(s => isAuthorized(s, 'MQN 29-2007'));
+        if (!fieldUi.staffId || !staffOk.some(s => s.id === fieldUi.staffId)) {
+          const mine = staffOk.find(s => s.username && s.username === state.currentUser?.username) || staffOk.find(s => s.name.split(' ')[0] && (state.currentUser?.name || '').includes(s.name.split(' ')[0]));
+          fieldUi.staffId = (mine || staffOk[0] || {}).id || '';
+        }
+        $('fdStaff').innerHTML = staffOk.map(s => `<option value="${esc(s.id)}" ${s.id === fieldUi.staffId ? 'selected' : ''}>${esc(s.name)}</option>`).join('') || '<option value="">MQN 29-2007 ga vakolatli xodim yo‘q</option>';
+        $('fdInfo').innerHTML = o ? `<b>${esc(o.reportTemplate.reportNo)}</b> • ${esc(o.reportTemplate.location || '')}<br>Me’yor: <b>K ≥ ${fmtDec(o.reportTemplate.normCoeff)}</b> (${esc((PK_LAYERS[String(o.reportTemplate.normCoeff)] || {}).label || '')}) • Jadvalda: ${(o.reportTemplate.rows || []).length} ta PK` : '';
+        if (o && !val('fdBulk')) { const last = (o.reportTemplate.rows || []).slice(-1)[0]; const lm = last ? pkMeasList(last)[0] : null; if (lm && lm.bulk) $('fdBulk').value = String(lm.bulk).replace('.', ','); }
+        $('fdTodayList').innerHTML = o ? (o.reportTemplate.rows || []).slice(-6).reverse().map(row => `<div class="flex justify-between text-xs py-1 border-b border-slate-100"><span class="font-mono font-bold">PK ${esc(row.pk)}</span><span>${pkMeasList(row).map(m => fmtDec(m.coeff)).join(' / ')}</span><span>${row.field?.gps ? '📍' : ''}${row.field?.photo ? '📷' : ''}</span></div>`).join('') : '';
+        renderFieldGps();
+        fieldPreview();
+      }
+      renderArchive();
+    }
+
+    async function saveFieldEntry() {
+      const o = state.orders.find(x => x.id === val('fdOrder'));
+      if (!o) { showToast('Buyurtmani tanlang.', 'error'); return; }
+      const chk = staffCheck(val('fdStaff'), ['MQN 29-2007']);
+      if (!chk.ok) { showToast(chk.text, 'error'); return; }
+      const pk = val('fdPk').replace(/\s+/g, '');
+      if (!/^\d+\+\d{1,3}$/.test(pk)) { showToast('PK ni 10+50 ko‘rinishida kiriting.', 'error'); $('fdPk').focus(); return; }
+      const bulk = val('fdBulk');
+      const a = pkMeas(val('fdWet1'), val('fdW1'), bulk), b = pkMeas(val('fdWet2'), val('fdW2'), bulk);
+      if (!a || !b) { showToast('Ikkala o‘lchovning ρ va W qiymatlari hamda to‘kma zichlikni kiriting.', 'error'); return; }
+      if ((o.reportTemplate.rows || []).some(r => r.pk === pk) || fqLoad().some(x => x.orderId === o.id && x.pk === pk)) { showToast(`PK ${pk} allaqachon kiritilgan.`, 'error'); return; }
+      const it = { id: newId('FLD'), orderId: o.id, pk, m: [a, b], gps: fieldUi.gps, photo: fieldUi.photo || '', staffId: chk.st.id, by: chk.st.name, at: nowStamp() };
+      const q = fqLoad(); q.push(it);
+      if (!fqSave(q)) return;
+      ['fdPk', 'fdWet1', 'fdW1', 'fdWet2', 'fdW2'].forEach(id => { $(id).value = ''; });
+      $('fdPhoto').value = ''; fieldUi.photo = ''; $('fdPhotoPrev').innerHTML = '';
+      fieldUi.gps = null; fieldUi.gpsMsg = '';
+      showToast(`PK ${pk} saqlandi${CLOUD && !navigator.onLine ? ' (telefonda — internet chiqqanda yuboriladi)' : ''}.`, 'success');
+      await flushFieldQueue();
+      getGps();
+      $('fdPk').focus();
+    }
+
+    async function openFieldPhoto(ref) {
+      let url = '';
+      if (ref.startsWith('local:')) url = (state.photos || {})[ref.slice(6)] || '';
+      else if (ref.startsWith('sb:') && CLOUD) {
+        const { data, error } = await sb.storage.from('field-photos').createSignedUrl(ref.slice(3), 600);
+        if (error) { showToast('Rasm ochilmadi: ' + error.message, 'error'); return; }
+        url = data.signedUrl;
+      }
+      if (!url) { showToast('Rasm topilmadi.', 'error'); return; }
+      $('qModalTitle').textContent = 'Dala rasmi';
+      $('qModalBody').innerHTML = `<img src="${esc(url)}" alt="Dala o‘lchovi rasmi" class="w-full rounded-xl border border-slate-200" />`;
+      openModal('qModal');
+    }
+
+    // ---- ARXIV: qog'oz hisobotlar + LIMS dagi PK shablonlari ----
+    const archUi = { q: '', layer: '', bad: false, diff: false, open: {} };
+    function archiveRecords() {
+      const recs = state.archive.map(a => ({ key: a.id, no: a.no, source: 'paper', object: a.object, place: a.place, norm: Number(a.norm), testDate: a.testDate, customer: a.customer, rows: a.rows || [], performers: a.performers || [] }));
+      const have = new Set(recs.map(r => normNo(r.no)));
+      state.orders.filter(o => o.reportTemplate && (o.reportTemplate.rows || []).length && o.status !== 'S11').forEach(o => {
+        const no = normNo(o.reportTemplate.reportNo);
+        const rec = { key: o.id, no: o.reportTemplate.reportNo || o.id, source: 'lims', orderId: o.id, status: o.status, object: o.reportTemplate.objectName, place: o.reportTemplate.location, norm: Number(o.reportTemplate.normCoeff), testDate: (o.labData?.env?.at || o.createdAt || '').slice(0, 10), customer: o.orgName, rows: o.reportTemplate.rows, performers: o.assignedTechs || [] };
+        if (have.has(no)) { const i = recs.findIndex(r => normNo(r.no) === no); recs[i] = rec; } else recs.push(rec);
+      });
+      return recs.sort((a, b) => String(a.testDate).localeCompare(String(b.testDate)) || String(a.no).localeCompare(String(b.no), 'en', { numeric: true }));
+    }
+    function archiveFiltered() {
+      const q = archUi.q.trim().toLowerCase().replace(/^pk\s*/, '');
+      return archiveRecords().filter(r => !archUi.layer || String(r.norm) === archUi.layer).map(r => {
+        const textHit = !q || [r.no, r.place, r.object, r.customer].some(x => String(x || '').toLowerCase().includes(q));
+        let rows = r.rows.map(row => ({ ...row, ms: pkMeasList(row).map(m => { const kr = kRaw(m); return { ...m, kr, diff: kr !== null && m.coeff !== null && Math.abs(round2(kr + 1e-9) - m.coeff) >= 0.005 }; }) }));
+        if (q && !textHit) rows = rows.filter(row => String(row.pk).toLowerCase().includes(q));
+        if (archUi.bad) rows = rows.filter(row => row.ms.some(m => m.coeff < r.norm || (m.kr !== null && round2(m.kr + 1e-9) < r.norm)));
+        if (archUi.diff) rows = rows.filter(row => row.ms.some(m => m.diff));
+        return { ...r, rows };
+      }).filter(r => r.rows.length);
+    }
+
+    function renderArchive() {
+      if (!$('archBody')) return;
+      const recs = archiveFiltered();
+      const ms = recs.flatMap(r => r.rows.flatMap(row => row.ms.map(m => ({ ...m, norm: r.norm }))));
+      const ok = ms.filter(m => m.coeff >= m.norm).length;
+      const diffs = ms.filter(m => m.diff);
+      const diffFail = diffs.filter(m => round2(m.kr + 1e-9) < m.norm);
+      const minK = ms.length ? Math.min(...ms.map(m => m.coeff)) : null;
+      $('archStats').innerHTML = [
+        ['Hisobotlar', recs.length], ['PK nuqtalar', recs.reduce((s, r) => s + r.rows.length, 0)], ['O‘lchovlar', ms.length],
+        ['Me’yorga mos (hujjat bo‘yicha)', ms.length ? `${Math.round(ok * 100 / ms.length)} %` : '—'],
+        ['Eng kichik K', minK === null ? '—' : fmtDec(minK)],
+        ['Qayta hisobda farq', `${diffs.length}${diffFail.length ? ` <span class="text-rose-700">(${diffFail.length} tasi me’yordan past)</span>` : ''}`]
+      ].map(([l, v]) => `<div class="bg-white p-3 rounded-xl border border-slate-200"><p class="text-[11px] text-slate-500">${l}</p><p class="text-lg font-extrabold text-slate-900">${v}</p></div>`).join('');
+      $('archBody').innerHTML = recs.map(r => {
+        const open = archUi.open[r.key] || !!archUi.q || archUi.bad || archUi.diff;
+        const rms = r.rows.flatMap(row => row.ms);
+        const mn = rms.length ? Math.min(...rms.map(m => m.coeff)) : null;
+        const fails = rms.filter(m => m.coeff < r.norm).length;
+        return `<div class="border border-slate-200 rounded-xl bg-white">
+          <button type="button" data-arch="${esc(r.key)}" class="w-full flex flex-wrap items-center justify-between gap-2 p-3 text-left cursor-pointer hover:bg-slate-50">
+            <span class="text-sm"><b>${esc(r.no)}</b> <span class="text-slate-500">• ${fmtDate(r.testDate)} • ${r.norm === 1.22 ? 'Yo‘l poyi' : r.norm === 1.25 ? 'Yo‘l asosi' : 'K ≥ ' + fmtDec(r.norm)}</span>
+              ${r.source === 'lims' ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-bold">LIMS ${esc(r.status)}</span>` : '<span class="ml-1 px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-bold">qog‘oz arxiv</span>'}
+              <br><span class="text-xs text-slate-600">${esc(r.place || '')}</span></span>
+            <span class="text-xs text-right">${r.rows.length} PK • min K <b class="${fails ? 'text-rose-700' : 'text-emerald-700'}">${fmtDec(mn)}</b>${fails ? ` • <b class="text-rose-700">${fails} ta past</b>` : ''}</span>
+          </button>
+          ${open ? `<div class="overflow-x-auto border-t border-slate-100"><table class="w-full text-xs">
+            <thead class="bg-slate-50 text-slate-500"><tr><th class="p-2 text-left">PK</th><th class="p-2">ρ nam</th><th class="p-2">W, %</th><th class="p-2">ρd</th><th class="p-2">To‘kma</th><th class="p-2">K (hujjat)</th><th class="p-2">K (qayta hisob)</th><th class="p-2"></th></tr></thead>
+            <tbody>${r.rows.map(row => row.ms.map((m, j) => `<tr class="border-t border-slate-100 ${m.diff ? 'bg-amber-50' : ''}">
+              ${j === 0 ? `<td class="p-2 font-mono font-bold" rowspan="${row.ms.length}">${esc(row.pk)}</td>` : ''}
+              <td class="p-2 text-center font-mono">${fmtDec(m.wet)}</td><td class="p-2 text-center font-mono">${fmtDec(m.w, 1)}</td><td class="p-2 text-center font-mono">${fmtDec(m.dry)}</td><td class="p-2 text-center font-mono">${fmtDec(m.bulk)}</td>
+              <td class="p-2 text-center font-mono font-bold ${m.coeff >= r.norm ? 'text-emerald-700' : 'text-rose-700'}">${fmtDec(m.coeff)}</td>
+              <td class="p-2 text-center font-mono ${m.diff ? 'font-bold text-amber-800' : 'text-slate-500'}">${m.kr === null ? '—' : m.kr.toFixed(3).replace('.', ',')}${m.diff ? ' ⚠' : ''}</td>
+              ${j === 0 ? `<td class="p-2 text-center whitespace-nowrap" rowspan="${row.ms.length}">${row.field?.gps ? `<a class="text-blue-700" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${row.field.gps.lat}&mlon=${row.field.gps.lng}#map=18/${row.field.gps.lat}/${row.field.gps.lng}">📍</a>` : ''} ${row.field?.photo ? `<button type="button" data-photo="${esc(row.field.photo)}" class="cursor-pointer">📷</button>` : ''}</td>` : ''}
+            </tr>`).join('')).join('')}</tbody></table>
+            <p class="text-[11px] text-slate-500 p-2">${esc(r.customer || '')}${r.performers.length ? ' • Bajaruvchilar: ' + esc(r.performers.join(', ')) : ''}</p></div>` : ''}
+        </div>`;
+      }).join('') || '<p class="text-sm text-slate-400 p-4 text-center">Mos yozuv topilmadi.</p>';
+      document.querySelectorAll('[data-arch]').forEach(b => b.addEventListener('click', () => { archUi.open[b.dataset.arch] = !archUi.open[b.dataset.arch]; renderArchive(); }));
+      document.querySelectorAll('[data-photo]').forEach(b => b.addEventListener('click', () => openFieldPhoto(b.dataset.photo)));
+      renderArchiveChart(recs);
+    }
+    function renderArchiveChart(recs) {
+      killChart('arch');
+      if (typeof Chart === 'undefined' || ui.activeTab !== 'field' || !$('archChart')) return;
+      const lbl = recs.map(r => r.no);
+      const stat = recs.map(r => { const k = r.rows.flatMap(row => row.ms.map(m => m.coeff)); return { mn: Math.min(...k), avg: k.reduce((s, x) => s + x, 0) / k.length }; });
+      charts7.arch = new Chart($('archChart'), {
+        type: 'bar',
+        data: { labels: lbl, datasets: [
+          { type: 'bar', label: 'O‘rtacha K', data: stat.map(s => round2(s.avg + 1e-9)), backgroundColor: recs.map(r => r.norm === 1.25 ? '#3b82f6' : '#10b981') },
+          { type: 'line', label: 'Eng kichik K', data: stat.map(s => s.mn), borderColor: '#0f172a', backgroundColor: '#0f172a', pointRadius: 3, showLine: false },
+          { type: 'line', label: 'Me’yor', data: recs.map(r => r.norm), borderColor: '#e11d48', backgroundColor: '#e11d48', pointStyle: 'line', pointRadius: 8, borderWidth: 2, showLine: false }
+        ] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { font: { size: 11 } } } }, scales: { y: { min: 1.15, max: 1.30 } } }
+      });
+    }
+    function exportArchive() {
+      if (typeof XLSX === 'undefined') { showToast('Excel kutubxonasi yuklanmadi.', 'error'); return; }
+      const rows = [];
+      archiveFiltered().forEach(r => r.rows.forEach(row => row.ms.forEach((m, j) => rows.push({
+        'Hisobot': r.no, 'Sinov sanasi': fmtDate(r.testDate), 'Joy': r.place, 'Me’yor K': r.norm, 'PK': row.pk, 'O‘lchov': j + 1,
+        'ρ nam, g/cm³': m.wet, 'Namlik W, %': m.w, 'ρd, g/cm³': m.dry, 'To‘kma, g/cm³': m.bulk, 'K (hujjat)': m.coeff,
+        'K (qayta hisob)': m.kr === null ? '' : Number(m.kr.toFixed(4)), 'Me’yorga mos': m.coeff >= r.norm ? 'ha' : 'yo‘q',
+        'GPS': row.field?.gps ? `${row.field.gps.lat}, ${row.field.gps.lng}` : '', 'Manba': r.source === 'lims' ? 'LIMS' : 'qog‘oz arxiv'
+      }))));
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Zichlik arxivi');
+      XLSX.writeFile(wb, `AYITI_zichlik_arxivi_${toIso(new Date())}.xlsx`);
+    }
+
+    // ---- Kesh: oflayn ochilganda oxirgi ma'lumotlar ----
+    const CLOUD_CACHE_KEY = 'ayiti_cloud_cache_v1';
+    function saveCloudCache() {
+      if (!CLOUD || !isInternalRole()) return;
+      try {
+        const keep = ['orders', 'staff', 'normatives', 'rooms', 'equipment', 'services', 'settings', 'archive'];
+        const snap = { at: nowStamp(), user: state.currentUser?.id, currentUser: state.currentUser };
+        keep.forEach(k => { snap[k] = state[k]; });
+        localStorage.setItem(CLOUD_CACHE_KEY, JSON.stringify(snap));
+      } catch { /* xotira to'lsa kesh yozilmaydi */ }
+    }
+    function loadCloudCache(userId) {
+      try {
+        const s = JSON.parse(localStorage.getItem(CLOUD_CACHE_KEY) || 'null');
+        if (!s || s.user !== userId) return null;
+        Object.keys(s).forEach(k => { if (Array.isArray(s[k])) state[k] = s[k]; });
+        // keshdagi holat «serverdagi» deb belgilanadi — aloqa tiklanganda faqat yangi o'zgarishlar yuboriladi
+        Object.keys(CLOUD_TABLES).forEach(k => { synced[k] = new Map((state[k] || []).map(x => [String(x.id), JSON.stringify(x)])); });
+        ui.fromCache = true;
+        return s;
+      } catch { return null; }
+    }
+    // =====================================================================
+    // 19. SIFAT TIZIMI (ISO/IEC 17025): 7.7, 7.9, 7.10, 8.7, 8.8, 8.9, 7.6, 7.4
+    // =====================================================================
+    const QSUBS = [
+      ['qc', 'Natijalar nazorati (7.7)'], ['ilc', 'Solishtirma sinovlar (ILC)'], ['ncr', 'Nomuvofiqlik va shikoyatlar'],
+      ['audit', 'Ichki audit va rahbariyat tahlili'], ['uncert', 'Noaniqlik kalkulyatori'], ['samples', 'Namunalarni saqlash'],
+      ['norms', 'Me’yoriy hujjatlar (Avtoyulnorma)'], ['settings', 'Sozlamalar']
+    ];
+    const qUi = { sub: 'qc', chartId: '', ncrFilter: 'open', uncertNorm: '', comps: null };
+    const CAN_QMANAGE = ['lab_head', 'admin'];
+    const canQ = () => CAN_QMANAGE.includes(role());
+
+    function upsertQ(rec) {
+      const i = state.quality.findIndex(x => x.id === rec.id);
+      if (i >= 0) state.quality[i] = rec; else state.quality.unshift(rec);
+    }
+    function qInput(id, label, value = '', type = 'text', extra = '') {
+      return `<label class="block"><span class="block text-[11px] font-semibold text-slate-600 mb-0.5">${label}</span>
+        <input id="${id}" type="${type}" value="${esc(value)}" ${extra} class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white text-sm" /></label>`;
+    }
+    function qArea(id, label, value = '', rows = 2) {
+      return `<label class="block"><span class="block text-[11px] font-semibold text-slate-600 mb-0.5">${label}</span>
+        <textarea id="${id}" rows="${rows}" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white text-sm">${esc(value)}</textarea></label>`;
+    }
+    function qSelect(id, label, opts, value) {
+      return `<label class="block"><span class="block text-[11px] font-semibold text-slate-600 mb-0.5">${label}</span>
+        <select id="${id}" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white text-sm">${opts.map(([v, t]) => `<option value="${esc(v)}" ${String(v) === String(value) ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
+    }
+    function openQModal(title, html, onSave, saveLabel = 'Saqlash') {
+      $('qModalTitle').textContent = title;
+      $('qModalBody').innerHTML = html + (onSave ? `<div class="flex justify-end gap-2 pt-3 border-t border-slate-200 mt-3"><button type="button" data-close="qModal" class="px-3.5 py-2 rounded-lg border border-slate-300 text-sm cursor-pointer">Bekor qilish</button><button type="button" id="qModalSave" class="px-3.5 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold cursor-pointer">${saveLabel}</button></div>` : '');
+      if (onSave) bindClick('qModalSave', () => { if (onSave() !== false) { closeModal('qModal'); persist(); renderAll(); } });
+      openModal('qModal');
+    }
+
+    function renderQuality() {
+      if (!$('tab-quality')) return;
+      const subs = QSUBS.filter(([k]) => k !== 'settings' || role() === 'admin');
+      if (!subs.some(([k]) => k === qUi.sub)) qUi.sub = 'qc';
+      const counts = qualityCounts();
+      $('qualitySubnav').innerHTML = subs.map(([k, t]) => `<button type="button" data-qsub="${k}" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${qUi.sub === k ? 'bg-blue-800 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:border-blue-300'}">${t}${counts[k] ? ` <span class="ml-1 px-1.5 rounded-full ${qUi.sub === k ? 'bg-white/20' : 'bg-rose-100 text-rose-700'}">${counts[k]}</span>` : ''}</button>`).join('');
+      document.querySelectorAll('[data-qsub]').forEach(b => b.addEventListener('click', () => { qUi.sub = b.dataset.qsub; renderQuality(); }));
+      const fn = { qc: renderQC, ilc: renderILC, ncr: renderNCR, audit: renderAuditQ, uncert: renderUncert, samples: renderSamples, norms: renderNormFeed, settings: renderSettings }[qUi.sub];
+      fn($('qualityBody'));
+      const total = (counts.ncr || 0) + (counts.samples || 0) + (counts.qc || 0);
+      const badge = $('navQualityAlert');
+      if (badge) { badge.textContent = total; badge.classList.toggle('hidden', !total); }
+    }
+    function qualityCounts() {
+      const t = today();
+      return {
+        ncr: qrec('ncr').filter(n => n.status !== 'closed' && n.due && parseIso(n.due) < t).length,
+        samples: sampleRows().filter(s => s.level === 'overdue').length,
+        qc: qrec('qcChart').filter(c => qcEval(c).viol.some(v => v.recent)).length
+      };
+    }
+
+    // ---------------- 7.7 Shewhart nazorat grafiklari ----------------
+    function qcEval(chart) {
+      const pts = qrec('qcPoint').filter(p => p.chartId === chart.id).sort((a, b) => String(a.date).localeCompare(String(b.date)) || String(a.id).localeCompare(String(b.id)));
+      const vals = pts.map(p => Number(p.value));
+      let cl = num(chart.center), sd = num(chart.sd), est = false;
+      if ((cl === null || sd === null) && vals.length >= 2) {
+        const m = vals.reduce((s, v) => s + v, 0) / vals.length;
+        const s = Math.sqrt(vals.reduce((a, v) => a + (v - m) ** 2, 0) / (vals.length - 1));
+        if (cl === null) cl = m; if (sd === null) sd = s; est = true;
+      }
+      const viol = [];
+      if (cl !== null && sd) {
+        const z = vals.map(v => (v - cl) / sd);
+        const recentFrom = Math.max(0, vals.length - 5);
+        z.forEach((zi, i) => {
+          const add = (rule, text) => viol.push({ i, rule, text, date: pts[i].date, recent: i >= recentFrom });
+          if (Math.abs(zi) > 3) add(1, '±3s harakat chegarasidan tashqarida');
+          if (i >= 2) { const w = z.slice(i - 2, i + 1); if (w.filter(x => x > 2).length >= 2 || w.filter(x => x < -2).length >= 2) add(2, 'ketma-ket 3 nuqtadan 2 tasi ±2s ogohlantirish chegarasidan tashqarida'); }
+          if (i >= 6) { const w = z.slice(i - 6, i + 1); if (w.every(x => x > 0) || w.every(x => x < 0)) add(3, '7 nuqta ketma-ket o‘rta chiziqning bir tomonida (siljish)'); }
+          if (i >= 5) { const w = vals.slice(i - 5, i + 1); if (w.every((x, j) => !j || x > w[j - 1]) || w.every((x, j) => !j || x < w[j - 1])) add(4, '6 nuqta ketma-ket o‘sib yoki kamayib bormoqda (trend)'); }
+        });
+      }
+      return { pts, vals, cl, sd, est, viol };
+    }
+    function renderQC(box) {
+      const charts = qrec('qcChart');
+      if (!charts.some(c => c.id === qUi.chartId)) qUi.chartId = charts[0]?.id || '';
+      const ch = charts.find(c => c.id === qUi.chartId);
+      const ev = ch ? qcEval(ch) : null;
+      const canPoint = ['lab_head', 'lab_tech', 'admin'].includes(role());
+      box.innerHTML = `
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-4">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div><h3 class="font-bold text-slate-900">Shewhart nazorat grafiklari</h3>
+              <p class="text-xs text-slate-500">Nazorat namunasi (standart namuna yoki ichki nazorat namunasi) ni muntazam o‘lchab, natijalar barqarorligini kuzatish — ISO/IEC 17025, 7.7.1.</p></div>
+            <div class="flex gap-2">
+              <select id="qcSel" class="px-2.5 py-1.5 border border-slate-300 rounded-lg text-sm bg-white">${charts.map(c => `<option value="${esc(c.id)}" ${c.id === qUi.chartId ? 'selected' : ''}>${esc(c.name)}</option>`).join('') || '<option>Grafik yo‘q</option>'}</select>
+              ${canQ() ? '<button type="button" id="qcNew" class="px-3 py-1.5 rounded-lg bg-blue-700 text-white text-xs font-semibold cursor-pointer">+ Yangi grafik</button>' : ''}
+            </div>
+          </div>
+          ${ch ? `
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+            ${[['Usul', ch.method], ['Nazorat namunasi', ch.material || '—'], ['O‘rta chiziq (CL)', ev.cl === null ? '—' : ev.cl.toFixed(3)], ['s', ev.sd ? ev.sd.toFixed(4) : '—'], ['Nuqtalar', ev.pts.length]].map(([l, v]) => `<div class="p-2 rounded-lg bg-slate-50 border border-slate-200"><p class="text-slate-500">${l}</p><p class="font-bold text-slate-900">${esc(v)}</p></div>`).join('')}
+          </div>
+          ${ev.est ? `<p class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2">CL va s mavjud nuqtalardan hisoblandi (dastlabki baholash). Ishonchli chegaralar uchun kamida 20 ta nuqta to‘plang, so‘ng ularni grafik sozlamasida qayd eting.</p>` : ''}
+          <div class="h-72"><canvas id="qcChartCv"></canvas></div>
+          ${ev.viol.length ? `<div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 space-y-1"><b>Qoida buzilishlari (Western Electric):</b>${ev.viol.map(v => `<div>• ${fmtDate(v.date)}: ${esc(v.text)}${v.recent ? ' <b>(yaqinda)</b>' : ''}</div>`).join('')}
+            <button type="button" id="qcToNcr" class="mt-1 px-2.5 py-1 rounded bg-rose-700 text-white font-semibold cursor-pointer">Nomuvofiqlik ochish</button></div>` : (ev.pts.length >= 2 ? '<p class="text-xs text-emerald-700 font-semibold">✓ Qoida buzilishi aniqlanmadi — jarayon statistik nazoratda.</p>' : '')}
+          ${canPoint ? `<div class="flex flex-wrap items-end gap-2 p-3 rounded-xl border border-dashed border-blue-300">
+            ${qInput('qcDate', 'Sana', toIso(new Date()), 'date')}${qInput('qcVal', `Natija${ch.unit ? ', ' + esc(ch.unit) : ''}`, '', 'text', 'inputmode="decimal"')}${qInput('qcNote', 'Izoh', '')}
+            <button type="button" id="qcAdd" class="px-3 py-2 rounded-lg bg-blue-700 text-white text-xs font-semibold cursor-pointer">+ Nuqta qo‘shish</button></div>` : ''}
+          <details class="text-xs"><summary class="cursor-pointer text-slate-600 font-semibold">Barcha nuqtalar (${ev.pts.length})</summary>
+            <table class="w-full mt-2"><tbody>${ev.pts.slice().reverse().map(p => `<tr class="border-t border-slate-100"><td class="p-1.5">${fmtDate(p.date)}</td><td class="p-1.5 font-mono">${esc(p.value)}</td><td class="p-1.5">${esc(p.by || '')}</td><td class="p-1.5 text-slate-500">${esc(p.note || '')}</td></tr>`).join('')}</tbody></table></details>`
+          : '<p class="text-sm text-slate-500">Hali nazorat grafigi yaratilmagan. Har bir asosiy usul uchun (masalan, ρ zichlik, Marshall barqarorligi, beton mustahkamligi) nazorat namunasi bilan grafik oching.</p>'}
+        </div>`;
+      $('qcSel') && $('qcSel').addEventListener('change', e => { qUi.chartId = e.target.value; renderQuality(); });
+      bindClick('qcNew', () => openQModal('Yangi nazorat grafigi', `<div class="grid sm:grid-cols-2 gap-3">
+          ${qInput('qcnName', 'Nomi *', '')}${qInput('qcnMethod', 'Usul (me’yoriy hujjat) *', '')}${qInput('qcnUnit', 'O‘lchov birligi', '')}${qInput('qcnMat', 'Nazorat namunasi / standart namuna', '')}
+          ${qInput('qcnCl', 'O‘rta chiziq CL (ixtiyoriy)', '', 'text', 'inputmode="decimal"')}${qInput('qcnSd', 'Standart chetlanish s (ixtiyoriy)', '', 'text', 'inputmode="decimal"')}</div>
+          <p class="text-[11px] text-slate-500 mt-2">CL va s ni bo‘sh qoldirsangiz, ular kiritilgan nuqtalardan hisoblanadi.</p>`, () => {
+        const name = val('qcnName'), method = val('qcnMethod');
+        if (!name || !method) { showToast('Nomi va usulni kiriting.', 'error'); return false; }
+        const rec = { id: newId('QCC'), kind: 'qcChart', name, method, unit: val('qcnUnit'), material: val('qcnMat'), center: num(val('qcnCl')), sd: num(val('qcnSd')), createdAt: nowStamp(), by: state.currentUser.name };
+        upsertQ(rec); qUi.chartId = rec.id; addAudit(`Sifat: nazorat grafigi ochildi — ${name} (${method})`, 'info');
+      }));
+      bindClick('qcAdd', () => {
+        const v = num(val('qcVal'));
+        if (v === null) { showToast('Natijani son bilan kiriting.', 'error'); return; }
+        upsertQ({ id: newId('QCP'), kind: 'qcPoint', chartId: ch.id, date: val('qcDate') || toIso(new Date()), value: v, note: val('qcNote'), by: state.currentUser.name, at: nowStamp() });
+        addAudit(`Sifat: ${ch.name} — nazorat nuqtasi ${v}`, 'info');
+        persist(); renderQuality();
+        const e2 = qcEval(ch); const last = e2.viol.filter(x => x.i === e2.pts.length - 1);
+        showToast(last.length ? `Diqqat: ${last[0].text}` : 'Nuqta qo‘shildi.', last.length ? 'error' : 'success');
+      });
+      bindClick('qcToNcr', () => openNcrForm({ type: 'nc', source: `Nazorat grafigi: ${ch.name}`, description: ev.viol.map(v => `${fmtDate(v.date)}: ${v.text}`).join('\n') }));
+      killChart('qc');
+      if (ch && ev.pts.length && typeof Chart !== 'undefined' && ui.activeTab === 'quality') {
+        const lbl = ev.pts.map(p => fmtDate(p.date));
+        const line = (v, color, label, dash) => ({ type: 'line', label, data: lbl.map(() => v), borderColor: color, borderWidth: 1.5, borderDash: dash, pointRadius: 0, fill: false });
+        const ds = [{ type: 'line', label: ch.name, data: ev.vals, borderColor: '#1e3a8a', backgroundColor: ev.vals.map((_, i) => ev.viol.some(v => v.i === i) ? '#e11d48' : '#1e3a8a'), pointRadius: 4, tension: 0 }];
+        if (ev.cl !== null && ev.sd) ds.push(line(ev.cl, '#059669', 'CL'), line(ev.cl + 2 * ev.sd, '#f59e0b', '+2s', [6, 4]), line(ev.cl - 2 * ev.sd, '#f59e0b', '−2s', [6, 4]), line(ev.cl + 3 * ev.sd, '#e11d48', '+3s', [3, 3]), line(ev.cl - 3 * ev.sd, '#e11d48', '−3s', [3, 3]));
+        charts7.qc = new Chart($('qcChartCv'), { data: { labels: lbl, datasets: ds }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { font: { size: 10 } } } } } });
+      }
+    }
+
+    // ---------------- ILC / malaka sinovlari ----------------
+    function ilcEval(r) {
+      const x = num(r.value), X = num(r.assigned), sg = num(r.sigma), ul = num(r.uLab), ur = num(r.uRef);
+      let z = null, en = null, verdict = 'Provayder xulosasi kutilmoqda', lvl = 'wait';
+      if (x !== null && X !== null && sg) { z = (x - X) / sg; const a = Math.abs(z); verdict = a <= 2 ? 'Qoniqarli (|z| ≤ 2)' : a < 3 ? 'Shubhali (2 < |z| < 3)' : 'Qoniqarsiz (|z| ≥ 3)'; lvl = a <= 2 ? 'ok' : a < 3 ? 'warn' : 'bad'; }
+      else if (x !== null && X !== null && ul !== null && ur !== null && (ul || ur)) { en = (x - X) / Math.sqrt(ul * ul + ur * ur); verdict = Math.abs(en) <= 1 ? 'Qoniqarli (|En| ≤ 1)' : 'Qoniqarsiz (|En| > 1)'; lvl = Math.abs(en) <= 1 ? 'ok' : 'bad'; }
+      if (r.providerVerdict) { verdict = r.providerVerdict + ' (provayder)'; lvl = /qoniqarsiz|неудов/i.test(r.providerVerdict) ? 'bad' : /shubhali|сомнит/i.test(r.providerVerdict) ? 'warn' : 'ok'; }
+      return { z, en, verdict, lvl };
+    }
+    function renderILC(box) {
+      const list = qrec('ilc').sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      const cls = { ok: 'bg-emerald-100 text-emerald-800', warn: 'bg-amber-100 text-amber-800', bad: 'bg-rose-100 text-rose-800', wait: 'bg-slate-100 text-slate-600' };
+      box.innerHTML = `<div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3">
+        <div class="flex flex-wrap justify-between gap-2"><div><h3 class="font-bold text-slate-900">Laboratoriyalararo solishtirma va malaka sinovlari reyestri</h3>
+          <p class="text-xs text-slate-500">z = (x − X) / σ<sub>pt</sub>; |z| ≤ 2 qoniqarli, 2 &lt; |z| &lt; 3 shubhali, |z| ≥ 3 qoniqarsiz. Yoki E<sub>n</sub> = (x − X) / √(U<sub>lab</sub>² + U<sub>ref</sub>²), |E<sub>n</sub>| ≤ 1 qoniqarli (ISO/IEC 17043).</p></div>
+          ${canQ() ? '<button type="button" id="ilcNew" class="h-fit px-3 py-1.5 rounded-lg bg-blue-700 text-white text-xs font-semibold cursor-pointer">+ Yangi ishtirok</button>' : ''}</div>
+        <div class="overflow-x-auto"><table class="w-full text-xs"><thead class="bg-slate-50 text-slate-500"><tr><th class="p-2 text-left">Sana / protokol</th><th class="p-2 text-left">Namuna, ko‘rsatkich</th><th class="p-2">Natijamiz</th><th class="p-2">Belgilangan X</th><th class="p-2">z / En</th><th class="p-2">Xulosa</th><th class="p-2"></th></tr></thead>
+        <tbody>${list.map(r => { const e = ilcEval(r); return `<tr class="border-t border-slate-100 align-top">
+          <td class="p-2">${fmtDate(r.date)}<div class="text-slate-500">${esc(r.protocolNo || '')}</div></td>
+          <td class="p-2"><b>${esc(r.sampleCode || '')}</b><div>${esc(r.param)} (${esc(r.method)})</div><div class="text-slate-500">${esc(r.provider || '')}</div></td>
+          <td class="p-2 text-center font-mono">${esc((r.results || []).join('; '))}<div class="font-bold">${fmtDec(num(r.value), 3)}${num(r.uLab) !== null ? ' ± ' + fmtDec(num(r.uLab), 3) : ''}</div></td>
+          <td class="p-2 text-center font-mono">${num(r.assigned) === null ? '—' : fmtDec(num(r.assigned), 3)}</td>
+          <td class="p-2 text-center font-mono">${e.z !== null ? 'z = ' + e.z.toFixed(2) : e.en !== null ? 'En = ' + e.en.toFixed(2) : '—'}</td>
+          <td class="p-2"><span class="px-2 py-0.5 rounded-full font-semibold ${cls[e.lvl]}">${esc(e.verdict)}</span></td>
+          <td class="p-2 whitespace-nowrap">${canQ() ? `<button type="button" data-ilc-edit="${esc(r.id)}" class="text-blue-700 font-semibold cursor-pointer">Tahrirlash</button>` : ''}${e.lvl === 'bad' ? ` <button type="button" data-ilc-ncr="${esc(r.id)}" class="text-rose-700 font-semibold cursor-pointer">NC ochish</button>` : ''}</td></tr>`; }).join('') || '<tr><td colspan="7" class="p-3 text-center text-slate-400">Yozuv yo‘q</td></tr>'}</tbody></table></div></div>`;
+      const form = (r = {}) => openQModal(r.id ? 'Solishtirma sinov — tahrirlash' : 'Yangi solishtirma sinov', `<div class="grid sm:grid-cols-2 gap-3">
+          ${qInput('ilDate', 'Sinov sanasi *', r.date || toIso(new Date()), 'date')}${qInput('ilProto', 'Protokol / xulosa raqami', r.protocolNo || '')}
+          ${qInput('ilProv', 'Provayder / sxema', r.provider || '')}${qInput('ilCode', 'Namuna kodi', r.sampleCode || '')}
+          ${qInput('ilParam', 'Ko‘rsatkich *', r.param || '')}${qInput('ilMethod', 'Usul *', r.method || '')}
+          ${qInput('ilRes', 'Natijalar (; bilan)', (r.results || []).join('; '))}${qInput('ilVal', 'O‘rtacha x *', r.value ?? '', 'text', 'inputmode="decimal"')}
+          ${qInput('ilUl', 'U laboratoriya (k=2)', r.uLab ?? '', 'text', 'inputmode="decimal"')}${qInput('ilX', 'Belgilangan qiymat X', r.assigned ?? '', 'text', 'inputmode="decimal"')}
+          ${qInput('ilSg', 'σpt (z uchun)', r.sigma ?? '', 'text', 'inputmode="decimal"')}${qInput('ilUr', 'U ref (En uchun)', r.uRef ?? '', 'text', 'inputmode="decimal"')}
+          ${qInput('ilPv', 'Provayder xulosasi (matn, ixtiyoriy)', r.providerVerdict || '')}${qInput('ilStaff', 'Bajaruvchilar', r.staff || '')}</div>
+          ${qArea('ilNote', 'Izoh', r.note || '')}`, () => {
+        if (!val('ilParam') || !val('ilMethod') || num(val('ilVal')) === null) { showToast('Ko‘rsatkich, usul va o‘rtacha qiymatni kiriting.', 'error'); return false; }
+        const rec = { ...r, id: r.id || newId('ILC'), kind: 'ilc', date: val('ilDate'), protocolNo: val('ilProto'), provider: val('ilProv'), sampleCode: val('ilCode'), param: val('ilParam'), method: val('ilMethod'),
+          results: val('ilRes').split(';').map(s => s.trim()).filter(Boolean), value: num(val('ilVal')), uLab: num(val('ilUl')), assigned: num(val('ilX')), sigma: num(val('ilSg')), uRef: num(val('ilUr')),
+          providerVerdict: val('ilPv'), staff: val('ilStaff'), note: val('ilNote'), updatedAt: nowStamp(), by: state.currentUser.name };
+        upsertQ(rec); addAudit(`Sifat: solishtirma sinov ${r.id ? 'yangilandi' : 'qayd etildi'} — ${rec.param}, ${ilcEval(rec).verdict}`, 'info');
+      });
+      bindClick('ilcNew', () => form());
+      document.querySelectorAll('[data-ilc-edit]').forEach(b => b.addEventListener('click', () => form(qrec('ilc').find(x => x.id === b.dataset.ilcEdit))));
+      document.querySelectorAll('[data-ilc-ncr]').forEach(b => b.addEventListener('click', () => { const r = qrec('ilc').find(x => x.id === b.dataset.ilcNcr); openNcrForm({ type: 'nc', source: `Solishtirma sinov ${r.protocolNo || ''}`, description: `${r.param}: natija ${r.value}, X = ${r.assigned}. ${ilcEval(r).verdict}` }); }));
+    }
+
+    // ---------------- 7.9 / 7.10 / 8.7 Nomuvofiqlik, shikoyat, CAPA ----------------
+    const NCR_TYPES = { nc: 'Nomuvofiq ish (7.10)', complaint: 'Shikoyat (7.9)', audit_int: 'Ichki audit topilmasi (8.8)', audit_ext: 'Tashqi audit topilmasi' };
+    const NCR_ST = { open: 'Ochiq', analysis: 'Sabab tahlili', action: 'Tuzatuvchi chora bajarilmoqda', verify: 'Samaradorlik tekshiruvi', closed: 'Yopildi' };
+    function nextNcrNo() {
+      const y = new Date().getFullYear();
+      const n = qrec('ncr').filter(x => String(x.no || '').includes(`-${y}-`)).length + 1;
+      return `NC-${y}-${String(n).padStart(3, '0')}`;
+    }
+    function openNcrForm(pre = {}) {
+      const r = { status: 'open', type: 'nc', date: toIso(new Date()), ...pre };
+      const isNew = !r.id;
+      const canClose = canQ();
+      openQModal(isNew ? 'Yangi yozuv: nomuvofiqlik / shikoyat' : `${r.no} — ${NCR_TYPES[r.type]}`, `
+        <div class="grid sm:grid-cols-3 gap-3">
+          ${qSelect('ncType', 'Turi', Object.entries(NCR_TYPES), r.type)}${qInput('ncDate', 'Aniqlangan sana', r.date, 'date')}
+          ${qSelect('ncOrder', 'Bog‘liq buyurtma', [['', '—'], ...state.orders.map(o => [o.id, `${o.id} — ${o.orgName}`])], r.orderId || '')}</div>
+        <div class="grid sm:grid-cols-2 gap-3 mt-3">${qInput('ncSource', 'Manba (kim aniqladi / shikoyatchi)', r.source || '')}${qInput('ncClause', 'Standart bandi', r.clause || '')}</div>
+        <div class="space-y-3 mt-3">
+          ${qArea('ncDesc', 'Tavsif *', r.description || '', 3)}
+          ${qArea('ncCorr', 'Darhol tuzatish (correction)', r.correction || '')}
+          ${qArea('ncImpact', 'Natijalarga ta’sirini baholash (oldingi natijalar, mijozni xabardor qilish, ishni to‘xtatish)', r.impact || '')}
+          <label class="flex items-center gap-2 text-xs"><input id="ncRecall" type="checkbox" ${r.recall ? 'checked' : ''} /> Berilgan natijalarni qayta ko‘rib chiqish / chaqirib olish kerak</label>
+          ${qArea('ncRoot', 'Ildiz sabab tahlili', r.rootCause || '')}
+          ${qArea('ncAction', 'Tuzatuvchi chora (corrective action)', r.action || '')}</div>
+        <div class="grid sm:grid-cols-3 gap-3 mt-3">${qInput('ncResp', 'Mas’ul', r.responsible || '')}${qInput('ncDue', 'Muddat', r.due || '', 'date')}
+          ${qSelect('ncStatus', 'Holati', Object.entries(NCR_ST).filter(([k]) => k !== 'closed' || canClose || r.status === 'closed'), r.status)}</div>
+        ${r.type === 'complaint' || isNew ? `<div class="grid sm:grid-cols-2 gap-3 mt-3">${qInput('ncAck', 'Shikoyat qabul qilinganligi ma’lum qilingan sana', r.ackAt || '', 'date')}${qInput('ncReply', 'Shikoyatchiga yakuniy javob sanasi', r.replyAt || '', 'date')}</div>` : ''}
+        ${qArea('ncEff', 'Samaradorlik tekshiruvi natijasi (yopish uchun majburiy)', r.effectiveness || '')}
+        ${(r.history || []).length ? `<details class="mt-2 text-xs"><summary class="cursor-pointer font-semibold text-slate-600">Tarix</summary>${r.history.map(h => `<div class="py-1 border-t border-slate-100">${esc(h.at)} — ${esc(h.by)}: ${esc(h.text)}</div>`).join('')}</details>` : ''}`, () => {
+        if (!val('ncDesc')) { showToast('Tavsifni kiriting.', 'error'); return false; }
+        const st = val('ncStatus');
+        if (st === 'closed' && !val('ncEff')) { showToast('Yopish uchun samaradorlik tekshiruvi natijasini yozing (8.7).', 'error'); return false; }
+        if (st === 'closed' && !val('ncAction') && val('ncType') !== 'complaint') { showToast('Yopishdan oldin tuzatuvchi chorani yozing.', 'error'); return false; }
+        if (st === 'closed' && val('ncType') === 'complaint' && !val('ncReply')) { showToast('Shikoyatni yopish uchun shikoyatchiga javob sanasini kiriting (7.9.7).', 'error'); return false; }
+        const rec = { ...r, id: r.id || newId('NCR'), kind: 'ncr', no: r.no || nextNcrNo(), type: val('ncType'), date: val('ncDate'), orderId: val('ncOrder'), source: val('ncSource'), clause: val('ncClause'),
+          description: val('ncDesc'), correction: val('ncCorr'), impact: val('ncImpact'), recall: $('ncRecall').checked, rootCause: val('ncRoot'), action: val('ncAction'),
+          responsible: val('ncResp'), due: val('ncDue'), status: st, ackAt: $('ncAck') ? val('ncAck') : r.ackAt || '', replyAt: $('ncReply') ? val('ncReply') : r.replyAt || '', effectiveness: val('ncEff'),
+          createdBy: r.createdBy || state.currentUser.name, closedAt: st === 'closed' ? (r.closedAt || nowStamp()) : '' };
+        rec.history = [...(r.history || []), { at: nowStamp(), by: state.currentUser.name, text: isNew ? 'Yozuv ochildi' : (r.status !== st ? `Holat: ${NCR_ST[r.status]} → ${NCR_ST[st]}` : 'Tahrirlandi') }];
+        upsertQ(rec);
+        addAudit(`Sifat: ${rec.no} (${NCR_TYPES[rec.type]}) — ${isNew ? 'ochildi' : NCR_ST[st]}`, st === 'closed' ? 'info' : 'warn', rec.orderId || null);
+      });
+    }
+    function renderNCR(box) {
+      const all = qrec('ncr').sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      const f = qUi.ncrFilter;
+      const list = all.filter(n => f === 'all' || (f === 'open' ? n.status !== 'closed' : n.type === f));
+      const t = today();
+      box.innerHTML = `<div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3">
+        <div class="flex flex-wrap justify-between gap-2"><div><h3 class="font-bold text-slate-900">Nomuvofiq ishlar, shikoyatlar va tuzatuvchi choralar</h3>
+          <p class="text-xs text-slate-500">ISO/IEC 17025: 7.9 (shikoyatlar), 7.10 (nomuvofiq ish), 8.7 (tuzatuvchi choralar). Har bir yozuv yopilishidan oldin samaradorligi tekshiriladi.</p></div>
+          <button type="button" id="ncNew" class="h-fit px-3 py-1.5 rounded-lg bg-blue-700 text-white text-xs font-semibold cursor-pointer">+ Yangi yozuv</button></div>
+        <div class="flex flex-wrap gap-1.5 text-xs">${[['open', 'Ochiqlar'], ['all', 'Barchasi'], ...Object.entries(NCR_TYPES)].map(([k, l]) => `<button type="button" data-ncf="${k}" class="px-2.5 py-1 rounded-full cursor-pointer ${f === k ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700'}">${l} (${k === 'open' ? all.filter(n => n.status !== 'closed').length : k === 'all' ? all.length : all.filter(n => n.type === k).length})</button>`).join('')}</div>
+        <div class="space-y-2">${list.map(n => { const over = n.status !== 'closed' && n.due && parseIso(n.due) < t; return `<button type="button" data-ncr="${esc(n.id)}" class="w-full text-left p-3 rounded-xl border ${over ? 'border-rose-300 bg-rose-50' : 'border-slate-200 bg-white hover:bg-slate-50'} cursor-pointer">
+          <div class="flex flex-wrap justify-between gap-2 text-xs"><span><b>${esc(n.no)}</b> • ${esc(NCR_TYPES[n.type])} • ${fmtDate(n.date)}${n.orderId ? ' • ' + esc(n.orderId) : ''}</span>
+          <span class="px-2 py-0.5 rounded-full font-semibold ${n.status === 'closed' ? 'bg-emerald-100 text-emerald-800' : over ? 'bg-rose-200 text-rose-900' : 'bg-amber-100 text-amber-800'}">${esc(NCR_ST[n.status])}${over ? ` • muddat o‘tdi (${fmtDate(n.due)})` : n.due && n.status !== 'closed' ? ` • ${fmtDate(n.due)} gacha` : ''}</span></div>
+          <p class="text-sm text-slate-800 mt-1">${esc(n.description).slice(0, 220)}</p>${n.responsible ? `<p class="text-[11px] text-slate-500 mt-0.5">Mas’ul: ${esc(n.responsible)}</p>` : ''}</button>`; }).join('') || '<p class="text-sm text-slate-400 text-center p-4">Yozuv yo‘q.</p>'}</div></div>`;
+      bindClick('ncNew', () => openNcrForm());
+      document.querySelectorAll('[data-ncf]').forEach(b => b.addEventListener('click', () => { qUi.ncrFilter = b.dataset.ncf; renderQuality(); }));
+      document.querySelectorAll('[data-ncr]').forEach(b => b.addEventListener('click', () => openNcrForm(qrec('ncr').find(x => x.id === b.dataset.ncr))));
+    }
+
+    // ---------------- 8.8 Ichki audit, 8.9 Rahbariyat tahlili ----------------
+    const ISO_CLAUSES = [
+      ['4.1', 'Xolislik'], ['4.2', 'Maxfiylik'], ['5', 'Tuzilmaviy talablar'], ['6.2', 'Xodimlar'], ['6.3', 'Binolar va atrof-muhit sharoitlari'], ['6.4', 'Uskunalar'],
+      ['6.5', 'Metrologik kuzatuvchanlik'], ['6.6', 'Tashqaridan olinadigan mahsulot va xizmatlar'], ['7.1', 'So‘rovlar, takliflar va shartnomalarni tahlil qilish'],
+      ['7.2', 'Usullarni tanlash, verifikatsiya va validatsiya'], ['7.3', 'Namuna olish'], ['7.4', 'Sinov obyektlari bilan ishlash'], ['7.5', 'Texnik yozuvlar'],
+      ['7.6', 'O‘lchov noaniqligini baholash'], ['7.7', 'Natijalar ishonchliligini ta’minlash'], ['7.8', 'Natijalar haqida hisobot'], ['7.9', 'Shikoyatlar'],
+      ['7.10', 'Nomuvofiq ish'], ['7.11', 'Ma’lumotlar va axborotni boshqarish'], ['8.2', 'Boshqaruv tizimi hujjatlari'], ['8.3', 'Hujjatlarni boshqarish'],
+      ['8.4', 'Yozuvlarni boshqarish'], ['8.5', 'Risk va imkoniyatlar'], ['8.6', 'Takomillashtirish'], ['8.7', 'Tuzatuvchi choralar'], ['8.8', 'Ichki audit'], ['8.9', 'Rahbariyat tahlili']
+    ];
+    const AUD_ST = { '': '—', ok: 'Mos', obs: 'Kuzatuv', nc: 'Nomuvofiq', na: 'Tekshirilmadi' };
+    function renderAuditQ(box) {
+      const audits = qrec('audit').sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      const reviews = qrec('review').sort((a, b) => String(b.year).localeCompare(String(a.year)));
+      box.innerHTML = `<div class="grid lg:grid-cols-2 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3">
+          <div class="flex justify-between gap-2"><div><h3 class="font-bold text-slate-900">Ichki auditlar (8.8)</h3><p class="text-xs text-slate-500">Har bir band bo‘yicha natija; «Nomuvofiq» deb belgilangan band uchun nomuvofiqlik yozuvi avtomatik ochiladi.</p></div>
+          ${canQ() ? '<button type="button" id="audNew" class="h-fit px-3 py-1.5 rounded-lg bg-blue-700 text-white text-xs font-semibold cursor-pointer">+ Audit</button>' : ''}</div>
+          ${audits.map(a => { const c = Object.values(a.checklist || {}); return `<button type="button" data-aud="${esc(a.id)}" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs">
+            <b>${fmtDate(a.date)}</b> • Auditor: ${esc(a.auditor)} • ${esc(a.scope || '')}<br>
+            <span class="text-emerald-700">Mos: ${c.filter(x => x === 'ok').length}</span> • <span class="text-amber-700">Kuzatuv: ${c.filter(x => x === 'obs').length}</span> • <span class="text-rose-700">Nomuvofiq: ${c.filter(x => x === 'nc').length}</span></button>`; }).join('') || '<p class="text-sm text-slate-400">Ichki audit qayd etilmagan.</p>'}
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3">
+          <div><h3 class="font-bold text-slate-900">Rahbariyat tahlili (8.9)</h3><p class="text-xs text-slate-500">8.9.2-banddagi kirish ma’lumotlarining aksariyati tizimdan avtomatik yig‘iladi; qolganini rahbariyat to‘ldiradi.</p></div>
+          <div class="flex gap-2 items-end">${qSelect('mrYear', 'Yil', [...new Set([new Date().getFullYear(), new Date().getFullYear() - 1])].map(y => [y, y]), new Date().getFullYear())}
+            <button type="button" id="mrOpen" class="px-3 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold cursor-pointer">Hisobotni tuzish</button></div>
+          ${reviews.map(r => `<div class="text-xs p-2 rounded-lg bg-slate-50 border border-slate-200">${esc(r.year)}-yil tahlili • saqlangan: ${esc(r.savedAt || '')} (${esc(r.by || '')})</div>`).join('')}
+        </div></div>`;
+      const form = (a = {}) => {
+        const ck = a.checklist || {};
+        openQModal(a.id ? 'Ichki audit' : 'Yangi ichki audit', `<div class="grid sm:grid-cols-3 gap-3">${qInput('auDate', 'Sana', a.date || toIso(new Date()), 'date')}${qInput('auAud', 'Auditor *', a.auditor || '')}${qInput('auScope', 'Qamrov', a.scope || 'To‘liq tizim')}</div>
+          <div class="mt-3 max-h-[45vh] overflow-y-auto border border-slate-200 rounded-lg"><table class="w-full text-xs">${ISO_CLAUSES.map(([c, t]) => `<tr class="border-t border-slate-100"><td class="p-1.5 font-mono font-bold w-12">${c}</td><td class="p-1.5">${t}</td>
+            <td class="p-1.5 w-36"><select data-ck="${c}" class="w-full px-1.5 py-1 border border-slate-300 rounded">${Object.entries(AUD_ST).map(([k, l]) => `<option value="${k}" ${ck[c] === k ? 'selected' : ''}>${l}</option>`).join('')}</select></td></tr>`).join('')}</table></div>
+          ${qArea('auNotes', 'Topilmalar va izohlar', a.notes || '', 3)}`, () => {
+          if (!val('auAud')) { showToast('Auditorni kiriting.', 'error'); return false; }
+          const checklist = {}; document.querySelectorAll('[data-ck]').forEach(s => { if (s.value) checklist[s.dataset.ck] = s.value; });
+          const rec = { ...a, id: a.id || newId('AUD'), kind: 'audit', date: val('auDate'), auditor: val('auAud'), scope: val('auScope'), checklist, notes: val('auNotes'), by: state.currentUser.name, at: nowStamp() };
+          const prevNc = new Set(Object.entries(a.checklist || {}).filter(([, v]) => v === 'nc').map(([k]) => k));
+          Object.entries(checklist).filter(([k, v]) => v === 'nc' && !prevNc.has(k)).forEach(([k]) => {
+            upsertQ({ id: newId('NCR'), kind: 'ncr', no: nextNcrNo(), type: 'audit_int', date: rec.date, source: `Ichki audit ${fmtDate(rec.date)} (${rec.auditor})`, clause: k,
+              description: `${k} ${(ISO_CLAUSES.find(x => x[0] === k) || [])[1] || ''}: ichki auditda nomuvofiqlik aniqlandi. ${rec.notes || ''}`.trim(), status: 'open', createdBy: state.currentUser.name, history: [{ at: nowStamp(), by: state.currentUser.name, text: 'Ichki auditdan ochildi' }] });
+          });
+          upsertQ(rec); addAudit(`Sifat: ichki audit ${fmtDate(rec.date)} qayd etildi`, 'info');
+        });
+      };
+      bindClick('audNew', () => form());
+      document.querySelectorAll('[data-aud]').forEach(b => b.addEventListener('click', () => form(qrec('audit').find(x => x.id === b.dataset.aud))));
+      bindClick('mrOpen', () => openMgmtReview(Number(val('mrYear'))));
+    }
+    function mgmtData(year) {
+      const inY = d => String(d || '').includes(String(year));
+      const yr = o => { const c = String(o.createdAt || ''); return c.startsWith(String(year)) || c.includes('.' + year); };
+      const orders = state.orders.filter(yr);
+      const ncr = qrec('ncr').filter(n => inY(n.date));
+      const ilc = qrec('ilc').filter(n => inY(n.date));
+      const qcv = qrec('qcChart').map(c => ({ c, v: qcEval(c).viol.filter(x => inY(x.date)) }));
+      const arch = archiveRecords().filter(r => inY(r.testDate));
+      const ms = arch.flatMap(r => r.rows.flatMap(row => pkMeasList(row).map(m => m.coeff >= r.norm)));
+      return {
+        orders: orders.length, done: orders.filter(o => o.status === 'S10').length, cancelled: orders.filter(o => o.status === 'S11').length,
+        overdue: orders.filter(o => getSlaInfo(o).level === 'overdue').length, revenue: orders.reduce((s, o) => s + paidSum(o), 0),
+        ncr: { total: ncr.length, open: ncr.filter(n => n.status !== 'closed').length, complaints: ncr.filter(n => n.type === 'complaint').length, audit: ncr.filter(n => n.type === 'audit_int').length },
+        ilc: ilc.map(r => `${r.param} (${fmtDate(r.date)}): ${ilcEval(r).verdict}`),
+        qc: qcv.map(x => `${x.c.name}: ${x.v.length ? x.v.length + ' ta qoida buzilishi' : 'buzilish yo‘q'}`),
+        audits: qrec('audit').filter(a => inY(a.date)).map(a => `${fmtDate(a.date)} — ${a.auditor}: ${Object.values(a.checklist || {}).filter(v => v === 'nc').length} nomuvofiq, ${Object.values(a.checklist || {}).filter(v => v === 'obs').length} kuzatuv`),
+        equip: { total: state.equipment.length, expired: state.equipment.filter(e => eqStatus(e).level === 'expired').length },
+        staff: { total: state.staff.length, ok: state.staff.filter(s => staffStatus(s).level !== 'expired').length, missing: state.staff.filter(s => staffStatus(s).missing).length },
+        field: { reports: arch.length, ms: ms.length, ok: ms.filter(Boolean).length }
+      };
+    }
+    function openMgmtReview(year) {
+      const d = mgmtData(year);
+      const saved = qrec('review').find(r => String(r.year) === String(year)) || { manual: {} };
+      const M = saved.manual || {};
+      const auto = (t, v) => `<tr><td class="border border-slate-300 p-2 align-top w-1/3 font-semibold">${t}</td><td class="border border-slate-300 p-2">${v}</td></tr>`;
+      const man = (k, t) => `<tr><td class="border border-slate-300 p-2 align-top w-1/3 font-semibold">${t}</td><td class="border border-slate-300 p-1"><textarea data-mr="${k}" rows="2" class="w-full p-1.5 text-xs border-0 focus:ring-1 focus:ring-blue-400 rounded">${esc(M[k] || '')}</textarea></td></tr>`;
+      $('qModalTitle').textContent = `Rahbariyat tahlili — ${year}`;
+      $('qModalBody').innerHTML = `<div class="space-y-3 text-xs">
+        <div class="text-center"><p class="font-bold">${esc(LAB.institute)} — ${esc(LAB.lab)}</p><h2 class="text-base font-extrabold mt-1">RAHBARIYAT TAHLILI BAYONNOMASI (ISO/IEC 17025, 8.9) — ${year}-YIL</h2></div>
+        <table class="w-full border-collapse text-xs">
+          ${man('a', 'a) Laboratoriyaga oid ichki va tashqi masalalardagi o‘zgarishlar')}
+          ${auto('b) Maqsadlarning bajarilishi', `Buyurtmalar: <b>${d.orders}</b>, yakunlangan: <b>${d.done}</b>, bekor: ${d.cancelled}, muddati o‘tgan: <b>${d.overdue}</b>. Tushum: ${fmtMoney(d.revenue)}.`)}
+          ${man('c', 'c) Siyosat va tartiblarning muvofiqligi')}
+          ${man('d', 'd) Oldingi rahbariyat tahlili choralarining holati')}
+          ${auto('e) Yaqindagi ichki auditlar natijalari', d.audits.join('<br>') || 'Ichki audit qayd etilmagan')}
+          ${auto('f) Tuzatuvchi choralar', `Yozuvlar: <b>${d.ncr.total}</b>, ochiq: <b>${d.ncr.open}</b>, ichki audit topilmalari: ${d.ncr.audit}`)}
+          ${man('g', 'g) Tashqi tashkilotlar baholashlari (akkreditatsiya organi va b.)')}
+          ${auto('h) Ish hajmi va turidagi o‘zgarishlar', `Yil davomida ${d.orders} ta buyurtma; dala zichlik o‘lchovlari: ${d.field.reports} hisobot, ${d.field.ms} o‘lchov (${d.field.ms ? Math.round(d.field.ok * 100 / d.field.ms) : 0}% me’yorga mos)`)}
+          ${auto('i) Mijozlar va xodimlardan fikrlar, shikoyatlar', `Shikoyatlar: <b>${d.ncr.complaints}</b>`)}
+          ${man('j', 'j) Joriy etilgan takomillashtirishlar samaradorligi')}
+          ${auto('k) Resurslarning yetarliligi', `Xodimlar: ${d.staff.total} (vakolat hujjati kiritilmagan: <b>${d.staff.missing}</b>); uskunalar: ${d.equip.total} (kalibrlash muddati o‘tgan: <b>${d.equip.expired}</b>)`)}
+          ${man('l', 'l) Risklarni aniqlash natijalari')}
+          ${auto('m) Natijalar ishonchliligini ta’minlash (7.7)', [...d.qc, ...d.ilc].join('<br>') || 'Nazorat grafigi va solishtirma sinov qayd etilmagan')}
+          ${man('n', 'n) Boshqa omillar (monitoring, o‘qitish)')}
+          ${man('out', 'Chiqish: qarorlar, harakatlar, resurs ehtiyojlari (8.9.3)')}
+        </table>
+        <div class="grid grid-cols-2 gap-6 pt-4"><div><p class="text-slate-500">Laboratoriya boshlig‘i:</p><p class="mt-6 border-t border-slate-400 pt-1">${esc(LAB.head)}</p></div><div><p class="text-slate-500">Rahbariyat vakili:</p><p class="mt-6 border-t border-slate-400 pt-1">imzo</p></div></div>
+        <div class="no-print flex justify-end gap-2 pt-3 border-t border-slate-200">
+          ${canQ() ? '<button type="button" id="mrSave" class="px-3.5 py-2 rounded-lg bg-blue-700 text-white text-xs font-semibold cursor-pointer">Qo‘lda yozilganlarni saqlash</button>' : ''}
+          <button type="button" id="mrPrint" class="px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold cursor-pointer">Chop etish / PDF</button></div></div>`;
+      bindClick('mrPrint', () => printModal('qModal'));
+      bindClick('mrSave', () => {
+        const manual = {}; document.querySelectorAll('[data-mr]').forEach(t => { manual[t.dataset.mr] = t.value; });
+        upsertQ({ ...saved, id: saved.id || newId('MRV'), kind: 'review', year: String(year), manual, savedAt: nowStamp(), by: state.currentUser.name });
+        addAudit(`Sifat: ${year}-yil rahbariyat tahlili saqlandi`, 'info'); persist(); showToast('Saqlandi.', 'success'); renderQuality();
+      });
+      openModal('qModal');
+    }
+
+    // ---------------- 7.6 Noaniqlik kalkulyatori ----------------
+    const DISTS = { typeA: ['A tur: s / √n', c => c.n ? Math.sqrt(c.n) : 1], normal: ['B tur, normal: U / k', c => c.k || 2], rect: ['B tur, to‘g‘ri burchakli: a / √3', () => Math.sqrt(3)], tri: ['B tur, uchburchak: a / √6', () => Math.sqrt(6)] };
+    const uOf = c => { const v = num(c.value); if (v === null) return null; return Math.abs(v) / DISTS[c.dist][1](c); };
+    function archivePairsSr() {
+      const pairs = archiveRecords().flatMap(r => r.rows.map(row => pkMeasList(row).map(kRaw)).filter(p => p.length === 2 && p.every(x => x !== null)));
+      if (!pairs.length) return null;
+      const ss = pairs.reduce((s, [a, b]) => s + (a - b) ** 2, 0);
+      return { sr: Math.sqrt(ss / (2 * pairs.length)), n: pairs.length };
+    }
+    function renderUncert(box) {
+      if (!state.normatives.some(n => n.id === qUi.uncertNorm)) qUi.uncertNorm = state.normatives[0]?.id || '';
+      const n = state.normatives.find(x => x.id === qUi.uncertNorm);
+      const saved = qrec('uncert').filter(u => u.normId === qUi.uncertNorm).sort((a, b) => String(b.at).localeCompare(String(a.at)))[0];
+      if (!qUi.comps || qUi.comps.normId !== qUi.uncertNorm) qUi.comps = { normId: qUi.uncertNorm, k: saved?.k || 2, list: deepClone(saved?.comps || [{ name: 'Takroriylik', dist: 'typeA', value: '', n: 1, c: 1 }, { name: 'Uskuna (kalibrlash sertifikati)', dist: 'normal', value: '', k: 2, c: 1 }, { name: 'Shkala ajratish qobiliyati', dist: 'rect', value: '', c: 1 }]) };
+      const C = qUi.comps;
+      const us = C.list.map(c => { const u = uOf(c); const cu = u === null ? null : u * (num(c.c) ?? 1); return { u, cu }; });
+      const uc = Math.sqrt(us.reduce((s, x) => s + (x.cu || 0) ** 2, 0));
+      const U = uc * (num(C.k) || 2);
+      const sig = v => v ? Number(v.toPrecision(2)) : 0;
+      const pairs = /29-2007/.test(n?.code || '') ? archivePairsSr() : null;
+      box.innerHTML = `<div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3">
+        <div><h3 class="font-bold text-slate-900">O‘lchov noaniqligi byudjeti (7.6, GUM)</h3>
+          <p class="text-xs text-slate-500">u<sub>c</sub> = √Σ(c<sub>i</sub>·u<sub>i</sub>)², U = k·u<sub>c</sub>. Har bir tarkibiy qism uchun manba hujjatdagi qiymatni kiriting: kalibrlash sertifikati, takroriylik tajribasi, shkala bo‘limi.</p></div>
+        <div class="grid sm:grid-cols-3 gap-3">${qSelect('ucNorm', 'Me’yoriy hujjat / ko‘rsatkich', state.normatives.map(x => [x.id, `${x.code} — ${x.parameter}`]), qUi.uncertNorm)}
+          ${qInput('ucK', 'Qamrov koeffitsienti k', C.k, 'text', 'inputmode="decimal"')}
+          <div class="p-2 rounded-lg bg-slate-50 border border-slate-200 text-xs">Hozir yozilgan U: <b>${n && n.uncert !== null && n.uncert !== undefined ? esc(n.uncert) + ' ' + esc(n.unit) : 'yo‘q'}</b></div></div>
+        ${pairs ? `<div class="p-2.5 rounded-lg bg-blue-50 border border-blue-200 text-xs text-blue-900">Arxivdagi <b>${pairs.n}</b> juft parallel o‘lchovdan takroriylik: s<sub>r</sub> = <b>${pairs.sr.toFixed(4)}</b> (K birligida). <button type="button" id="ucPairs" class="ml-1 px-2 py-0.5 rounded bg-blue-700 text-white font-semibold cursor-pointer">Takroriylik qatoriga qo‘yish</button></div>` : ''}
+        <div class="overflow-x-auto"><table class="w-full text-xs"><thead class="bg-slate-50 text-slate-500"><tr><th class="p-2 text-left">Tarkibiy qism</th><th class="p-2">Taqsimot</th><th class="p-2">Qiymat (s, U yoki a)</th><th class="p-2">n / k</th><th class="p-2">c<sub>i</sub></th><th class="p-2">u<sub>i</sub></th><th class="p-2">Hissa</th><th></th></tr></thead>
+        <tbody>${C.list.map((c, i) => `<tr class="border-t border-slate-100">
+          <td class="p-1"><input data-uc="${i}" data-f="name" value="${esc(c.name)}" class="w-full px-1.5 py-1 border border-slate-300 rounded" /></td>
+          <td class="p-1"><select data-uc="${i}" data-f="dist" class="px-1.5 py-1 border border-slate-300 rounded">${Object.entries(DISTS).map(([k, [l]]) => `<option value="${k}" ${c.dist === k ? 'selected' : ''}>${l}</option>`).join('')}</select></td>
+          <td class="p-1"><input data-uc="${i}" data-f="value" value="${esc(c.value)}" inputmode="decimal" class="w-24 px-1.5 py-1 border border-slate-300 rounded font-mono" /></td>
+          <td class="p-1">${c.dist === 'typeA' ? `<input data-uc="${i}" data-f="n" value="${esc(c.n ?? 1)}" class="w-14 px-1.5 py-1 border border-slate-300 rounded font-mono" />` : c.dist === 'normal' ? `<input data-uc="${i}" data-f="k" value="${esc(c.k ?? 2)}" class="w-14 px-1.5 py-1 border border-slate-300 rounded font-mono" />` : '—'}</td>
+          <td class="p-1"><input data-uc="${i}" data-f="c" value="${esc(c.c ?? 1)}" class="w-14 px-1.5 py-1 border border-slate-300 rounded font-mono" /></td>
+          <td class="p-1 text-center font-mono">${us[i].u === null ? '—' : us[i].u.toPrecision(3)}</td>
+          <td class="p-1 text-center font-mono">${us[i].cu === null || !uc ? '—' : Math.round(us[i].cu ** 2 * 100 / uc ** 2) + ' %'}</td>
+          <td class="p-1"><button type="button" data-ucdel="${i}" class="text-rose-600 cursor-pointer">✕</button></td></tr>`).join('')}</tbody></table></div>
+        <div class="flex flex-wrap items-center justify-between gap-2"><button type="button" id="ucAdd" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs cursor-pointer">+ Qator</button>
+          <div class="text-sm">u<sub>c</sub> = <b class="font-mono">${uc ? uc.toPrecision(3) : '—'}</b> • U (k=${esc(C.k)}) = <b class="font-mono text-blue-800 text-lg">${U ? sig(U) : '—'}</b> ${esc(n?.unit || '')}</div></div>
+        ${canQ() ? `<div class="flex justify-end gap-2"><button type="button" id="ucSave" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold cursor-pointer">Byudjetni saqlash</button>
+          <button type="button" id="ucApply" class="px-3 py-1.5 rounded-lg bg-blue-700 text-white text-xs font-semibold cursor-pointer" ${U ? '' : 'disabled'}>Saqlash va U = ${U ? sig(U) : '—'} ni me’yorga yozish</button></div>` : ''}
+        ${saved ? `<p class="text-[11px] text-slate-500">Oxirgi saqlangan byudjet: ${esc(saved.at)} (${esc(saved.by)}), U = ${esc(saved.U)}</p>` : ''}</div>`;
+      $('ucNorm').addEventListener('change', e => { qUi.uncertNorm = e.target.value; qUi.comps = null; renderQuality(); });
+      $('ucK').addEventListener('change', e => { C.k = num(e.target.value) || 2; renderQuality(); });
+      document.querySelectorAll('[data-uc]').forEach(el => el.addEventListener('change', () => { C.list[el.dataset.uc][el.dataset.f] = el.value; renderQuality(); }));
+      document.querySelectorAll('[data-ucdel]').forEach(b => b.addEventListener('click', () => { C.list.splice(Number(b.dataset.ucdel), 1); renderQuality(); }));
+      bindClick('ucAdd', () => { C.list.push({ name: '', dist: 'rect', value: '', c: 1 }); renderQuality(); });
+      bindClick('ucPairs', () => { const row = C.list.find(c => c.dist === 'typeA') || (C.list.unshift({ dist: 'typeA', c: 1 }), C.list[0]); Object.assign(row, { name: `Takroriylik (arxiv, ${pairs.n} juft)`, value: pairs.sr.toFixed(4), n: 1 }); renderQuality(); });
+      const save = apply => {
+        const rec = { id: newId('UNC'), kind: 'uncert', normId: n.id, title: `${n.code} — ${n.parameter}`, k: num(C.k) || 2, comps: deepClone(C.list), uc, U: sig(U), at: nowStamp(), by: state.currentUser.name };
+        upsertQ(rec);
+        if (apply) { n.uncert = sig(U); addAudit(`Sifat: ${n.code} (${n.parameter}) uchun U = ${sig(U)} ${n.unit} noaniqlik byudjetidan yozildi`, 'warn'); }
+        else addAudit(`Sifat: noaniqlik byudjeti saqlandi — ${n.code}`, 'info');
+        persist(); renderAll(); showToast('Saqlandi.', 'success');
+      };
+      bindClick('ucSave', () => save(false));
+      bindClick('ucApply', () => { if (confirm(`${n.code} — ${n.parameter} uchun U = ${sig(U)} ${n.unit} yozilsinmi? Bu keyingi barcha protokollarda ishlatiladi.`)) save(true); });
+    }
+
+    // ---------------- 7.4 Namunalarni saqlash va utilizatsiya ----------------
+    function receivedDate(o) {
+      if (o.receivedAt) return parseIso(o.receivedAt);
+      const m = String(o.chainCustody || '').match(/(\d{2})\.(\d{2})\.(\d{4})/);
+      if (m) return new Date(+m[3], +m[2] - 1, +m[1]);
+      return parseIso(o.createdAt);
+    }
+    function sampleRows() {
+      const S = settingsDoc();
+      const t = today();
+      return state.orders.filter(o => !o.reportTemplate && (o.disposal || (STATUS_ORDER.indexOf(o.status) >= STATUS_ORDER.indexOf('S08') && o.status !== 'S11'))).map(o => {
+        const srv = state.services.find(s => s.id === o.serviceId);
+        const days = Number(srv?.retentionDays || S.retentionDays || 30);
+        const rec = receivedDate(o);
+        const due = rec ? new Date(rec.getTime() + days * 86400000) : null;
+        const left = due ? daysBetween(t, due) : null;
+        const level = o.disposal ? 'done' : left === null ? 'unknown' : left < 0 ? 'overdue' : left <= 7 ? 'soon' : 'keep';
+        return { o, days, rec, due, left, level };
+      });
+    }
+    function renderSamples(box) {
+      const rows = sampleRows();
+      const canDispose = ['lab_head', 'lab_tech', 'dispatcher', 'admin'].includes(role());
+      const lab = { done: ['Utilizatsiya qilindi', 'bg-slate-100 text-slate-600'], overdue: ['Saqlash muddati o‘tdi', 'bg-rose-100 text-rose-800'], soon: ['Muddat yaqin', 'bg-amber-100 text-amber-800'], keep: ['Saqlanmoqda', 'bg-emerald-100 text-emerald-800'], unknown: ['Qabul sanasi yo‘q', 'bg-slate-100 text-slate-600'] };
+      box.innerHTML = `<div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3">
+        <div><h3 class="font-bold text-slate-900">Namunalarni saqlash va utilizatsiya (7.4)</h3>
+        <p class="text-xs text-slate-500">Saqlash muddati: xizmat uchun belgilangan kun yoki «Sozlamalar»dagi umumiy muddat (${esc(settingsDoc().retentionDays || 30)} kun). Dala sinovlarida namuna saqlanmaydi, ular bu ro‘yxatga kirmaydi. Protokol tasdiqlanmaguncha utilizatsiya qilinmaydi.</p></div>
+        <div class="overflow-x-auto"><table class="w-full text-xs"><thead class="bg-slate-50 text-slate-500"><tr><th class="p-2 text-left">Buyurtma / namuna</th><th class="p-2">Saqlash joyi</th><th class="p-2">Qabul</th><th class="p-2">Saqlash muddati</th><th class="p-2">Holat</th><th></th></tr></thead>
+        <tbody>${rows.sort((a, b) => (a.left ?? 9e9) - (b.left ?? 9e9)).map(x => `<tr class="border-t border-slate-100">
+          <td class="p-2"><b>${esc(x.o.id)}</b><div>${esc(x.o.sampleName)} • ${esc(x.o.sampleQr || '')}</div></td>
+          <td class="p-2">${esc(x.o.storageLoc || '—')}</td><td class="p-2 text-center">${x.rec ? fmtDate(x.rec) : '—'}</td>
+          <td class="p-2 text-center">${x.due ? fmtDate(x.due) : '—'} <span class="text-slate-500">(${x.days} kun)</span></td>
+          <td class="p-2"><span class="px-2 py-0.5 rounded-full font-semibold ${lab[x.level][1]}">${lab[x.level][0]}${x.level === 'soon' ? ` (${x.left} kun)` : x.level === 'overdue' ? ` (${-x.left} kun)` : ''}</span>
+            ${x.o.disposal ? `<div class="text-[11px] text-slate-500 mt-0.5">${esc(x.o.disposal.at)} • dalolatnoma ${esc(x.o.disposal.actNo)} • ${esc(x.o.disposal.method)} (${esc(x.o.disposal.by)})</div>` : ''}</td>
+          <td class="p-2 whitespace-nowrap">${!x.o.disposal && canDispose ? `<button type="button" data-dispose="${esc(x.o.id)}" class="text-blue-700 font-semibold cursor-pointer">Utilizatsiya</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="6" class="p-3 text-center text-slate-400">Saqlanayotgan namuna yo‘q</td></tr>'}</tbody></table></div></div>`;
+      document.querySelectorAll('[data-dispose]').forEach(b => b.addEventListener('click', () => {
+        const o = state.orders.find(x => x.id === b.dataset.dispose);
+        if (!APPROVED.includes(o.status) && o.status !== 'S11') { showToast('Protokol tasdiqlanmaguncha namunani utilizatsiya qilib bo‘lmaydi.', 'error'); return; }
+        openQModal(`Namunani utilizatsiya qilish — ${o.id}`, `<div class="grid sm:grid-cols-2 gap-3">${qInput('dsAct', 'Dalolatnoma raqami *', '')}${qInput('dsMethod', 'Usuli *', 'Chiqindiga topshirildi')}</div>
+          <p class="text-[11px] text-slate-500 mt-2">${esc(o.sampleName)} • ${esc(o.storageLoc || '')}</p>`, () => {
+          if (!val('dsAct') || !val('dsMethod')) { showToast('Dalolatnoma raqami va usulini kiriting.', 'error'); return false; }
+          if (!canEditOrderFields(o)) { showToast('Bu buyurtmani o‘zgartirishga ruxsat yo‘q.', 'error'); return false; }
+          o.disposal = { at: nowStamp(), actNo: val('dsAct'), method: val('dsMethod'), by: state.currentUser.name };
+          addAudit(`${o.id}: namuna utilizatsiya qilindi — dalolatnoma ${o.disposal.actNo}, ${o.disposal.method}`, 'info', o.id);
+        }, 'Tasdiqlash');
+      }));
+    }
+    const canEditOrderFields = o => !!o && isInternalRole();
+
+    // ---------------- Sozlamalar (admin) ----------------
+    const SET_FIELDS = [
+      ['orgName', 'Tashkilot nomi'], ['address', 'Yuridik manzil'], ['stir', 'STIR (INN)'], ['oked', 'OKED'], ['bank', 'Bank nomi'], ['mfo', 'Bank MFO'],
+      ['account', 'Hisob raqami'], ['phone', 'Telefon'], ['email', 'Elektron pochta'], ['director', 'Direktor (F.I.Sh.)'], ['chiefAccountant', 'Bosh hisobchi (F.I.Sh.)'],
+      ['vatRate', 'QQS stavkasi, % (to‘lovchi bo‘lmasa 0)'], ['retentionDays', 'Namunani saqlash muddati, kun (umumiy)'], ['offerValidDays', 'Tijorat taklifi amal qilish muddati, kun'], ['normFeedUrl', 'Avtoyulnorma JSON manzili']
+    ];
+    function renderSettings(box) {
+      const S = settingsDoc();
+      box.innerHTML = `<div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3">
+        <div><h3 class="font-bold text-slate-900">Tashkilot rekvizitlari va sozlamalar</h3><p class="text-xs text-slate-500">Tijorat taklifi, shartnoma va hisob-fakturada ishlatiladi. Bank rekvizitlarini buxgalteriya hujjatlaridan aynan ko‘chiring.</p></div>
+        <div class="grid sm:grid-cols-2 gap-3">${SET_FIELDS.map(([k, l]) => qInput('set_' + k, l, S[k] ?? '')).join('')}</div>
+        <label class="flex items-center gap-2 text-xs"><input id="set_priceInclVat" type="checkbox" ${S.priceInclVat !== false ? 'checked' : ''} /> Prays-kurant narxlari QQS bilan birga</label>
+        <div class="flex justify-end"><button type="button" id="setSave" class="px-3.5 py-2 rounded-lg bg-blue-700 text-white text-sm font-semibold cursor-pointer">Saqlash</button></div></div>`;
+      bindClick('setSave', () => {
+        const rec = { ...S, id: 'org' };
+        SET_FIELDS.forEach(([k]) => { rec[k] = val('set_' + k); });
+        ['vatRate', 'retentionDays', 'offerValidDays'].forEach(k => { rec[k] = num(rec[k]); });
+        rec.priceInclVat = $('set_priceInclVat').checked;
+        const i = state.settings.findIndex(s => s.id === 'org'); if (i >= 0) state.settings[i] = rec; else state.settings.push(rec);
+        addAudit('Sozlamalar: tashkilot rekvizitlari yangilandi', 'warn'); persist(); renderAll(); showToast('Sozlamalar saqlandi.', 'success');
+      });
+    }
+
+    // ---------------- 8.3 Me'yoriy hujjatlar: Avtoyulnorma bilan solishtirish ----------------
+    const normUi = { feed: null, diffs: [], err: '' };
+    function normStatusLabel(n) { const s = String(n.docStatus || '').toLowerCase(); return !s ? '' : /bekor|отмен/.test(s) ? 'bekor' : /almasht|замен/.test(s) ? 'almashtirilgan' : ''; }
+    function diffFeed(feed) {
+      const docs = Array.isArray(feed) ? feed : (feed.documents || []);
+      const out = [];
+      const codeKey = s => String(s || '').toUpperCase().replace(/[\s‘'’`]/g, '').replace(/O'Z|OʻZ/g, 'OZ');
+      state.normatives.forEach(n => {
+        const d = docs.find(x => codeKey(x.code) === codeKey(n.code));
+        if (!d) { out.push({ n, kind: 'missing', text: 'Avtoyulnorma ro‘yxatida topilmadi' }); return; }
+        const ch = {};
+        if (d.status && d.status !== n.docStatus) ch.docStatus = d.status;
+        if (d.replacedBy && d.replacedBy !== n.replacedBy) ch.replacedBy = d.replacedBy;
+        if (d.url && d.url !== n.url) ch.url = d.url;
+        if (d.updatedAt && d.updatedAt !== n.docUpdatedAt) ch.docUpdatedAt = d.updatedAt;
+        const p = (d.parameters || []).find(x => String(x.parameter || '').toLowerCase() === String(n.parameter || '').toLowerCase());
+        if (p) { ['min', 'max', 'unit'].forEach(k => { if (p[k] !== undefined && String(p[k] ?? '') !== String(n[k] ?? '')) ch[k] = p[k]; }); }
+        if (Object.keys(ch).length) out.push({ n, kind: 'change', ch, doc: d });
+      });
+      return out;
+    }
+    function renderNormFeed(box) {
+      const S = settingsDoc();
+      box.innerHTML = `<div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3">
+        <div><h3 class="font-bold text-slate-900">Me’yoriy hujjatlar dolzarbligi (8.3)</h3>
+          <p class="text-xs text-slate-500">LIMS dagi me’yoriy hujjatlar Avtoyulnorma.uz ro‘yxati bilan solishtiriladi: hujjat bekor qilingan, almashtirilgan yoki talab chegaralari o‘zgargan bo‘lsa, shu yerda ko‘rinadi va bir tugma bilan qabul qilinadi. Oxirgi tekshiruv: <b>${esc(S.normCheckedAt || 'o‘tkazilmagan')}</b></p></div>
+        <div class="flex flex-wrap gap-2 items-end">
+          <button type="button" id="nfFetch" class="px-3 py-2 rounded-lg bg-blue-700 text-white text-xs font-semibold cursor-pointer" ${S.normFeedUrl ? '' : 'disabled title="Avval Sozlamalarda manzilni kiriting"'}>Avtoyulnorma bilan solishtirish</button>
+          <label class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold cursor-pointer">JSON fayldan<input id="nfFile" type="file" accept=".json,application/json" class="hidden" /></label>
+          <span class="text-[11px] text-slate-500">${S.normFeedUrl ? 'Manzil: ' + esc(S.normFeedUrl) : 'Manzil kiritilmagan (Sozlamalar → Avtoyulnorma JSON manzili)'}</span></div>
+        ${normUi.err ? `<p class="text-xs text-rose-700 font-semibold">${esc(normUi.err)}</p>` : ''}
+        ${normUi.feed ? `<div class="space-y-2">${normUi.diffs.length ? normUi.diffs.map((d, i) => `<div class="p-3 rounded-xl border ${d.kind === 'missing' ? 'border-slate-200 bg-slate-50' : 'border-amber-300 bg-amber-50'} text-xs flex flex-wrap justify-between gap-2">
+            <div><b>${esc(d.n.code)}</b> — ${esc(d.n.parameter)}<br>${d.kind === 'missing' ? esc(d.text) : Object.entries(d.ch).map(([k, v]) => `${esc(k)}: <s class="text-slate-500">${esc(d.n[k] ?? '—')}</s> → <b>${esc(v ?? '—')}</b>`).join(' • ')}</div>
+            ${d.kind === 'change' && canQ() ? `<button type="button" data-nfacc="${i}" class="h-fit px-2.5 py-1 rounded bg-blue-700 text-white font-semibold cursor-pointer">Qabul qilish</button>` : ''}</div>`).join('') : '<p class="text-xs text-emerald-700 font-semibold">✓ Barcha me’yoriy hujjatlar Avtoyulnorma bilan mos.</p>'}</div>` : ''}
+        <div class="overflow-x-auto"><table class="w-full text-xs"><thead class="bg-slate-50 text-slate-500"><tr><th class="p-2 text-left">Hujjat</th><th class="p-2 text-left">Ko‘rsatkich</th><th class="p-2">Talab</th><th class="p-2">Holati</th></tr></thead>
+          <tbody>${state.normatives.map(n => { const st = normStatusLabel(n); return `<tr class="border-t border-slate-100 ${st ? 'bg-rose-50' : ''}"><td class="p-2 font-semibold">${n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener" class="text-blue-700">${esc(n.code)}</a>` : esc(n.code)}</td><td class="p-2">${esc(n.parameter)}</td>
+            <td class="p-2 text-center font-mono">${n.min !== null && n.min !== undefined ? '≥ ' + esc(n.min) : ''} ${n.max !== null && n.max !== undefined ? '≤ ' + esc(n.max) : ''} ${esc(n.unit || '')}</td>
+            <td class="p-2 text-center">${st ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-semibold">${esc(n.docStatus)}${n.replacedBy ? ' → ' + esc(n.replacedBy) : ''}</span>` : esc(n.docStatus || '—')}</td></tr>`; }).join('')}</tbody></table></div>
+        <details class="text-xs"><summary class="cursor-pointer font-semibold text-slate-600">Avtoyulnorma JSON formati (dasturchilar uchun)</summary>
+<pre class="mt-2 p-3 bg-slate-900 text-slate-100 rounded-lg overflow-x-auto text-[11px]">{
+  "source": "avtoyulnorma.uz",
+  "generatedAt": "2026-12-22",
+  "documents": [
+    { "code": "MQN 29-2007", "title": "…", "status": "amal qiladi",
+      "replacedBy": null, "updatedAt": "2026-05-01",
+      "url": "https://avtoyulnorma.uz/…",
+      "parameters": [ { "parameter": "Yo‘l poyi zichlanganlik koeffitsienti",
+                        "min": 1.22, "max": null, "unit": "коэф." } ] }
+  ]
+}</pre><p class="mt-1 text-slate-500">Brauzer boshqa saytdan o‘qishi uchun Avtoyulnorma serveri <code>Access-Control-Allow-Origin</code> sarlavhasini berishi kerak; aks holda faylni yuklab, «JSON fayldan» tugmasi bilan kiriting.</p></details></div>`;
+      const take = (feed) => {
+        normUi.feed = feed; normUi.diffs = diffFeed(feed); normUi.err = '';
+        const S2 = { ...settingsDoc(), id: 'org', normCheckedAt: nowStamp() };
+        const i = state.settings.findIndex(s => s.id === 'org'); if (i >= 0) state.settings[i] = S2; else state.settings.push(S2);
+        if (role() === 'admin') persist();
+        addAudit(`Me’yoriy hujjatlar Avtoyulnorma bilan solishtirildi: ${normUi.diffs.filter(d => d.kind === 'change').length} ta o‘zgarish`, 'info');
+        renderQuality();
+      };
+      bindClick('nfFetch', async () => {
+        try { const r = await fetch(settingsDoc().normFeedUrl, { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); take(await r.json()); }
+        catch (e) { normUi.err = 'Avtoyulnorma ma’lumoti olinmadi: ' + (e.message || e) + '. Server CORS ruxsatini bermagan bo‘lishi mumkin — JSON faylni yuklab, «JSON fayldan» orqali kiriting.'; renderQuality(); }
+      });
+      $('nfFile').addEventListener('change', e => {
+        const f = e.target.files[0]; if (!f) return;
+        const rd = new FileReader();
+        rd.onload = () => { try { take(JSON.parse(rd.result)); } catch { normUi.err = 'JSON faylni o‘qib bo‘lmadi.'; renderQuality(); } };
+        rd.readAsText(f);
+      });
+      document.querySelectorAll('[data-nfacc]').forEach(b => b.addEventListener('click', () => {
+        const d = normUi.diffs[Number(b.dataset.nfacc)];
+        Object.assign(d.n, d.ch);
+        addAudit(`Me’yoriy hujjat yangilandi (Avtoyulnorma): ${d.n.code} — ${Object.entries(d.ch).map(([k, v]) => `${k}=${v}`).join(', ')}`, 'warn');
+        normUi.diffs = diffFeed(normUi.feed); persist(); renderAll(); showToast('Qabul qilindi.', 'success');
+      }));
+    }
+    // =====================================================================
+    // 20. HUJJATLAR: tijorat taklifi, shartnoma loyihasi, hisob-faktura
+    // =====================================================================
+    function numWordsUz(n) {
+      n = Math.round(Number(n) || 0);
+      if (!n) return 'nol';
+      const u = ['', 'bir', 'ikki', 'uch', 'to‘rt', 'besh', 'olti', 'yetti', 'sakkiz', 'to‘qqiz'];
+      const t = ['', 'o‘n', 'yigirma', 'o‘ttiz', 'qirq', 'ellik', 'oltmish', 'yetmish', 'sakson', 'to‘qson'];
+      const tri = x => { const h = Math.floor(x / 100), d = Math.floor(x % 100 / 10), e = x % 10; return [h ? u[h] + ' yuz' : '', t[d], u[e]].filter(Boolean).join(' '); };
+      const parts = [], names = ['', 'ming', 'million', 'milliard', 'trillion'];
+      let i = 0;
+      while (n > 0) { const g = n % 1000; if (g) parts.unshift(tri(g) + (names[i] ? ' ' + names[i] : '')); n = Math.floor(n / 1000); i++; }
+      return parts.join(' ');
+    }
+    const docUi = { type: 'act', invKind: 'final' };
+    function vatSplit(total) {
+      const S = settingsDoc(); const rate = num(S.vatRate) ?? 0;
+      if (!rate) return { rate: 0, net: total, vat: 0, total };
+      if (S.priceInclVat !== false) { const vat = Math.round(total * rate / (100 + rate)); return { rate, net: total - vat, vat, total }; }
+      const vat = Math.round(total * rate / 100); return { rate, net: total, vat, total: total + vat };
+    }
+    function reqv(k, fallback = '') {
+      const v = settingsDoc()[k];
+      return v !== undefined && v !== null && String(v).trim() !== '' ? esc(v) : (fallback ? esc(fallback) : '<span class="text-rose-600" title="Sifat → Sozlamalar bo‘limida kiriting">________</span>');
+    }
+    const orgName = () => reqv('orgName', '«Avtomobil yo‘llari ilmiy-tadqiqot instituti» davlat muassasasi');
+    function docHead(title, no, date) {
+      return `<div class="text-center border-b-2 border-slate-800 pb-3"><p class="text-[11px] font-semibold uppercase">${orgName()}</p><p class="text-[10px] text-slate-600">${reqv('address', 'Toshkent sh., Mirzo Ulug‘bek tumani, Mustaqillik ko‘chasi, 68a-uy')} • tel. ${reqv('phone', LAB.phone)} • ${reqv('email', LAB.email)}</p></div>
+        <div class="text-center pt-2"><h2 class="text-base font-extrabold">${title}</h2><p class="text-xs">№ ${esc(no)} • ${esc(date)}</p></div>`;
+    }
+    function partyBlock(o) {
+      return `<div class="grid grid-cols-2 gap-4 text-xs">
+        <div class="p-3 border border-slate-300 rounded"><p class="font-bold mb-1">Ijrochi</p>${orgName()}<br>Manzil: ${reqv('address')}<br>STIR: ${reqv('stir')} • OKED: ${reqv('oked')}<br>Bank: ${reqv('bank')}<br>MFO: ${reqv('mfo')} • h/r: ${reqv('account')}<br>Direktor: ${reqv('director')}</div>
+        <div class="p-3 border border-slate-300 rounded"><p class="font-bold mb-1">Buyurtmachi</p>${esc(o.orgName)}<br>STIR: ${esc(o.stir || '________')}<br>Manzil: ${esc(o.clientAddress || '________')}<br>Bank / h/r: ${esc(o.clientBank || '________')}<br>Mas’ul shaxs: ${esc(o.contactName || '________')}<br>Tel.: ${esc(o.contactPhone || '')}</div></div>`;
+    }
+    const docSign = (l, r) => `<div class="grid grid-cols-2 gap-6 pt-6 text-xs"><div><p class="text-slate-500">${l}</p><p class="mt-6 border-t border-slate-400 pt-1">imzo, muhr</p></div><div><p class="text-slate-500">${r}</p><p class="mt-6 border-t border-slate-400 pt-1">imzo, muhr</p></div></div>`;
+    const missingReq = () => ['stir', 'bank', 'mfo', 'account', 'director'].filter(k => !String(settingsDoc()[k] || '').trim());
+
+    function renderOffer(o, srv) {
+      const v = vatSplit(o.price || 0); const adv = Math.round(v.total * 0.3);
+      const days = num(settingsDoc().offerValidDays);
+      return `${docHead('TIJORAT TAKLIFI', 'TT-' + o.id.split('-').slice(-2).join('-'), fmtDate(new Date()))}
+        <p class="text-xs"><b>Kimga:</b> ${esc(o.orgName)} (STIR ${esc(o.stir || '—')}), ${esc(o.contactName || '')}</p>
+        <p class="text-xs">${fmtDate(o.createdAt)} sanadagi ${esc(o.id)} raqamli arizangizga javoban quyidagi sinov xizmatlarini taklif qilamiz:</p>
+        <table class="w-full border-collapse text-xs"><thead class="bg-slate-100"><tr><th class="border border-slate-400 p-1.5">№</th><th class="border border-slate-400 p-1.5">Xizmat nomi</th><th class="border border-slate-400 p-1.5">Usul / me’yoriy hujjat</th><th class="border border-slate-400 p-1.5">Bajarish muddati</th><th class="border border-slate-400 p-1.5">Narxi, so‘m</th></tr></thead>
+          <tbody><tr><td class="border border-slate-400 p-1.5 text-center">1</td><td class="border border-slate-400 p-1.5">${esc(srv ? srv.name : o.serviceId)}<div class="text-slate-500">${esc(o.sampleName || '')}${o.sampleCount ? ' • ' + esc(o.sampleCount) + ' dona' : ''}</div></td>
+            <td class="border border-slate-400 p-1.5">${esc(srv?.standard || '')}</td><td class="border border-slate-400 p-1.5 text-center">${esc(srv?.duration || '')}</td><td class="border border-slate-400 p-1.5 text-right font-mono">${fmtMoney(v.total)}</td></tr>
+          <tr class="font-semibold"><td colspan="4" class="border border-slate-400 p-1.5 text-right">${v.rate ? `shu jumladan QQS ${v.rate} %` : 'QQS'}</td><td class="border border-slate-400 p-1.5 text-right font-mono">${v.rate ? fmtMoney(v.vat) : 'hisoblanmaydi'}</td></tr></tbody></table>
+        <p class="text-xs"><b>Jami:</b> ${fmtMoney(v.total)} (${numWordsUz(v.total)} so‘m).</p>
+        <ul class="text-xs list-disc pl-5 space-y-0.5"><li>To‘lov tartibi: shartnoma imzolangach 30 % avans (${fmtMoney(adv)}), sinov protokoli topshirilgach qolgan 70 % (${fmtMoney(v.total - adv)}).</li>
+          <li>Sinovlar akkreditatsiya doirasida bajariladi: ${esc(LAB.accreditation)}.</li>
+          <li>Taklif amal qilish muddati: ${days ? days + ' kalendar kun' : '<span class="text-rose-600">____ kun</span>'}.</li></ul>
+        <div class="pt-6 text-xs"><p>Direktor ____________________ ${reqv('director')}</p></div>`;
+    }
+    function renderContractDraft(o, srv) {
+      const v = vatSplit(o.price || 0); const adv = Math.round(v.total * 0.3);
+      const days = num(srv?.retentionDays || settingsDoc().retentionDays || 30);
+      const P = (n, t, body) => `<p class="font-bold mt-3">${n}. ${t}</p><div class="space-y-1">${body}</div>`;
+      return `<div class="no-print p-2 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-900">Bu LOYIHA. Imzolashdan oldin yuridik bo‘lim tekshiradi; javobgarlik va jarima shartlari tashkilotning tasdiqlangan namunaviy shartnomasiga muvofiqlashtiriladi.</div>
+        ${docHead('XIZMAT KO‘RSATISH SHARTNOMASI', o.contractNo && o.contractNo !== '—' ? o.contractNo.replace(/^Shartnoma\s*/i, '') : '________', 'Toshkent sh., ' + fmtDate(new Date()))}
+        <div class="text-xs text-justify leading-relaxed">
+          <p>${orgName()} (keyingi o‘rinlarda «Ijrochi») nomidan Nizom asosida ish yurituvchi direktor ${reqv('director')}, bir tomondan, va ${esc(o.orgName)} (keyingi o‘rinlarda «Buyurtmachi») nomidan ________ asosida ish yurituvchi ________, ikkinchi tomondan, ushbu shartnomani quyidagilar haqida tuzdilar:</p>
+          ${P(1, 'Shartnoma predmeti', `<p>1.1. Ijrochi Buyurtmachining topshirig‘iga ko‘ra «${esc(srv ? srv.name : o.serviceId)}» xizmatini (${esc(srv?.standard || '')}) ko‘rsatadi, Buyurtmachi esa uni qabul qiladi va haqini to‘laydi.</p><p>1.2. Sinov obyekti: ${esc(o.sampleName || '')}${o.sampleCount ? ', ' + esc(o.sampleCount) + ' dona' : ''}.</p><p>1.3. Natijalar ISO/IEC 17025 talablariga muvofiq sinov protokoli (hisobot) shaklida taqdim etiladi.</p>`)}
+          ${P(2, 'Narx va to‘lov tartibi', `<p>2.1. Xizmat qiymati ${fmtMoney(v.total)} (${numWordsUz(v.total)} so‘m)${v.rate ? `, shu jumladan QQS ${v.rate} % — ${fmtMoney(v.vat)}` : ''}.</p><p>2.2. Buyurtmachi shartnoma imzolangandan keyin 5 (besh) bank kuni ichida 30 % avans — ${fmtMoney(adv)} to‘laydi.</p><p>2.3. Qolgan 70 % — ${fmtMoney(v.total - adv)} sinov protokoli va bajarilgan ishlar dalolatnomasi imzolangandan keyin 5 (besh) bank kuni ichida to‘lanadi.</p>`)}
+          ${P(3, 'Tomonlarning majburiyatlari', `<p>3.1. Ijrochi: sinovlarni akkreditatsiya sohasi (${esc(LAB.accreditation)}) doirasida, belgilangan usullar bo‘yicha va ${esc(srv?.duration || 'kelishilgan')} muddatda bajaradi; natijalarni xolis va ishonchli taqdim etadi.</p><p>3.2. Buyurtmachi: namunalar va zarur hujjatlarni (${esc(srv?.docs || 'namuna olish dalolatnomasi')}) taqdim etadi, obyektga kirish imkonini beradi va to‘lovni o‘z vaqtida amalga oshiradi.</p>`)}
+          ${P(4, 'Maxfiylik', '<p>4.1. Ijrochi Buyurtmachiga tegishli ma’lumotlar va sinov natijalarini maxfiy saqlaydi va qonunchilikda nazarda tutilgan hollardan tashqari uchinchi shaxslarga oshkor qilmaydi (ISO/IEC 17025, 4.2-band). Qonun talabiga ko‘ra ma’lumot berilganda Buyurtmachi bu haqda xabardor qilinadi.</p>')}
+          ${P(5, 'Namunalar', `<p>5.1. Sinovdan keyin namunalar ${days} kun saqlanadi, so‘ng dalolatnoma bilan utilizatsiya qilinadi, agar Buyurtmachi ularni shu muddatda qaytarib olmasa.</p>`)}
+          ${P(6, 'Javobgarlik va nizolarni hal qilish', '<p>6.1. Majburiyatlar bajarilmagan yoki lozim darajada bajarilmagan hollarda tomonlar O‘zbekiston Respublikasi qonunchiligiga muvofiq javobgar bo‘ladi.</p><p>6.2. Nizolar muzokara yo‘li bilan, kelishuvga erishilmasa — iqtisodiy sudda hal etiladi.</p>')}
+          ${P(7, 'Amal qilish muddati', '<p>7.1. Shartnoma imzolangan kundan kuchga kiradi va tomonlar o‘z majburiyatlarini to‘liq bajargunga qadar amal qiladi. Shartnoma ikki nusxada tuzildi, har biri bir xil yuridik kuchga ega.</p>')}
+          <p class="font-bold mt-3">8. Tomonlarning rekvizitlari</p></div>
+        ${partyBlock(o)}${docSign('Ijrochi: direktor', 'Buyurtmachi: rahbar')}`;
+    }
+    function renderInvoice(o, srv) {
+      const adv = docUi.invKind === 'advance';
+      const vv = vatSplit(adv ? Math.round((o.price || 0) * 0.3) : (o.price || 0));
+      const title = adv ? 'TO‘LOV UCHUN HISOB (30 % AVANS)' : 'HISOB-FAKTURA';
+      return `<div class="no-print flex gap-2 text-xs"><button type="button" data-inv="advance" class="px-2.5 py-1 rounded-full cursor-pointer ${adv ? 'bg-slate-900 text-white' : 'bg-slate-100'}">Avans uchun hisob (30 %)</button><button type="button" data-inv="final" class="px-2.5 py-1 rounded-full cursor-pointer ${!adv ? 'bg-slate-900 text-white' : 'bg-slate-100'}">Yakuniy hisob-faktura</button></div>
+        ${docHead(title, (adv ? 'AV-' : 'HF-') + o.id.split('-').slice(-2).join('-'), fmtDate(new Date()))}
+        <p class="text-xs text-center">Shartnoma: ${esc(o.contractNo && o.contractNo !== '—' ? o.contractNo : '________')}</p>
+        ${partyBlock(o)}
+        <table class="w-full border-collapse text-[11px]"><thead class="bg-slate-100"><tr>${['№', 'Xizmat nomi', 'O‘lch. birligi', 'Soni', 'Narxi', 'Yetkazib berish qiymati', 'QQS, %', 'QQS summasi', 'QQS bilan jami'].map(h => `<th class="border border-slate-400 p-1">${h}</th>`).join('')}</tr></thead>
+          <tbody><tr><td class="border border-slate-400 p-1 text-center">1</td><td class="border border-slate-400 p-1">${esc(srv ? srv.name : o.serviceId)}${adv ? ' (30 % avans)' : ''}</td><td class="border border-slate-400 p-1 text-center">xizmat</td><td class="border border-slate-400 p-1 text-center">1</td>
+            <td class="border border-slate-400 p-1 text-right font-mono">${fmtMoney(vv.net)}</td><td class="border border-slate-400 p-1 text-right font-mono">${fmtMoney(vv.net)}</td><td class="border border-slate-400 p-1 text-center">${vv.rate || 'QQSsiz'}</td>
+            <td class="border border-slate-400 p-1 text-right font-mono">${fmtMoney(vv.vat)}</td><td class="border border-slate-400 p-1 text-right font-mono font-bold">${fmtMoney(vv.total)}</td></tr></tbody></table>
+        <p class="text-xs"><b>To‘lanadigan summa:</b> ${fmtMoney(vv.total)} (${numWordsUz(vv.total)} so‘m)${vv.rate ? `, shu jumladan QQS ${fmtMoney(vv.vat)}` : ''}.</p>
+        <p class="text-[11px] text-slate-500">Elektron hisob-faktura soliq tizimi (my.soliq.uz / Didox) orqali rasmiylashtiriladi; ushbu shakl ko‘rib chiqish va solishtirish uchun.</p>
+        <div class="grid grid-cols-2 gap-6 pt-4 text-xs"><div><p>Rahbar: ${reqv('director')}</p><p class="mt-5 border-t border-slate-400 pt-1">imzo</p></div><div><p>Bosh hisobchi: ${reqv('chiefAccountant')}</p><p class="mt-5 border-t border-slate-400 pt-1">imzo</p></div></div>`;
+    }
+    function openContractModal(orderId, type) {
+      const o = state.orders.find(x => x.id === orderId);
+      if (!o) return;
+      docUi.type = type || docUi.type || 'act';
+      const r = role();
+      const tabs = [['offer', 'Tijorat taklifi'], ['contract', 'Shartnoma loyihasi'], ['invoice', 'Hisob-faktura'], ['act', 'Solishtirma dalolatnoma']]
+        .filter(([k]) => k !== 'contract' || ['legal', 'admin', 'client', 'finance'].includes(r));
+      if (!tabs.some(([k]) => k === docUi.type)) docUi.type = 'act';
+      if (docUi.type === 'act') openActDoc(orderId);
+      else {
+        const srv = state.services.find(s => s.id === o.serviceId);
+        const body = docUi.type === 'offer' ? renderOffer(o, srv) : docUi.type === 'contract' ? renderContractDraft(o, srv) : renderInvoice(o, srv);
+        $('contractBody').innerHTML = `${body}<div class="no-print flex justify-end gap-2 pt-3 border-t border-slate-200"><button id="btnPrintContract" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer">Chop etish / PDF</button></div>`;
+        bindClick('btnPrintContract', () => printModal('contractModal'));
+        document.querySelectorAll('[data-inv]').forEach(b => b.addEventListener('click', () => { docUi.invKind = b.dataset.inv; openContractModal(orderId, 'invoice'); }));
+        openModal('contractModal');
+      }
+      const miss = missingReq();
+      $('contractBody').insertAdjacentHTML('afterbegin', `<div class="no-print flex flex-wrap gap-1.5 pb-3 border-b border-slate-200">${tabs.map(([k, l]) => `<button type="button" data-doc="${k}" class="px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${docUi.type === k ? 'bg-blue-800 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${l}</button>`).join('')}</div>
+        ${miss.length && docUi.type !== 'act' && r !== 'client' ? `<div class="no-print p-2 rounded-lg bg-rose-50 border border-rose-200 text-[11px] text-rose-800">Rekvizitlar to‘liq emas (${miss.join(', ')}). Administrator «Sifat → Sozlamalar» bo‘limida kiritadi.</div>` : ''}`);
+      document.querySelectorAll('[data-doc]').forEach(b => b.addEventListener('click', () => openContractModal(orderId, b.dataset.doc)));
+    }
+
+    // ---- Dala va sifat bo'limlari: hodisalar ----
+    $('fdOrder').addEventListener('change', e => { fieldUi.orderId = e.target.value; $('fdBulk').value = ''; renderField(); });
+    $('fdStaff').addEventListener('change', e => { fieldUi.staffId = e.target.value; });
+    document.querySelectorAll('.fd-inp').forEach(i => i.addEventListener('input', fieldPreview));
+    bindClick('fdGpsBtn', getGps);
+    bindClick('fdSave', saveFieldEntry);
+    $('fdPhoto').addEventListener('change', async e => {
+      const f = e.target.files[0]; if (!f) { fieldUi.photo = ''; $('fdPhotoPrev').innerHTML = ''; return; }
+      try { fieldUi.photo = await compressImage(f, 1024, 0.6); $('fdPhotoPrev').innerHTML = `<img src="${fieldUi.photo}" alt="Tanlangan rasm" class="h-24 rounded-lg border border-slate-200" />`; }
+      catch { showToast('Rasmni o‘qib bo‘lmadi.', 'error'); }
+    });
+    $('archQ').addEventListener('input', e => { archUi.q = e.target.value; renderArchive(); });
+    $('archLayer').addEventListener('change', e => { archUi.layer = e.target.value; renderArchive(); });
+    $('archBad').addEventListener('change', e => { archUi.bad = e.target.checked; renderArchive(); });
+    $('archDiff').addEventListener('change', e => { archUi.diff = e.target.checked; renderArchive(); });
+    bindClick('archExport', exportArchive);
+    document.addEventListener('click', e => { const b = e.target.closest('#labWorkspace [data-photo]'); if (b) openFieldPhoto(b.dataset.photo); });
+    window.addEventListener('online', async () => {
+      renderFieldStatus();
+      if (!CLOUD || !state.currentUser) { flushFieldQueue(); return; }
+      await queueSync(); await flushFieldQueue();
+      if (ui.fromCache) { ui.fromCache = false; try { await refreshFromServer(); cloudSubscribe(); } catch (e) { console.error(e); } }
+    });
+    window.addEventListener('offline', renderFieldStatus);
+    if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
     // =====================================================================
     // 17. ISHGA TUSHIRISH
