@@ -63,6 +63,7 @@
               <div id="headerUserName" class="text-xs font-bold text-slate-900">Меҳмон</div>
               <div id="headerUserRole" class="text-[10px] font-medium text-blue-700">Тизимга кирилмаган</div>
             </div>
+            <button id="btnTelegram" title="Telegram xabarnomalari" class="ml-1 px-2 py-1 rounded bg-white border border-sky-300 hover:bg-sky-50 text-[11px] font-semibold text-sky-700 transition cursor-pointer">✈️ Telegram</button>
             <button id="btnLogout" class="ml-1 px-2 py-1 rounded bg-white border border-slate-300 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-[11px] font-semibold text-slate-700 transition cursor-pointer">Чиқиш</button>
           </div>
           <button id="btnPresentTop" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer" title="Барча ролларни намунавий маълумотлар билан кўрсатиш">🎬 <span class="hidden sm:inline">Намойиш</span></button>
@@ -4455,6 +4456,7 @@
     const SET_FIELDS = [
       ['orgName', 'Tashkilot nomi'], ['address', 'Yuridik manzil'], ['stir', 'STIR (INN)'], ['oked', 'OKED'], ['bank', 'Bank nomi'], ['mfo', 'Bank MFO'],
       ['account', 'Hisob raqami'], ['phone', 'Telefon'], ['email', 'Elektron pochta'], ['director', 'Direktor (F.I.Sh.)'], ['chiefAccountant', 'Bosh hisobchi (F.I.Sh.)'],
+      ['tgBot', 'Telegram bot nomi (@ belgisisiz, masalan ayiti_lims_bot)'], ['siteUrl', 'LIMS sayt manzili (Telegram havolalari uchun)'],
       ['vatRate', 'QQS stavkasi, % (to‘lovchi bo‘lmasa 0)'], ['retentionDays', 'Namunani saqlash muddati, kun (umumiy)'], ['offerValidDays', 'Tijorat taklifi amal qilish muddati, kun'], ['normFeedUrl', 'Avtoyulnorma JSON manzili']
     ];
     function renderSettings(box) {
@@ -4846,7 +4848,53 @@
       setTimeout(() => URL.revokeObjectURL(url), 2000);
     }
 
+    // =====================================================================
+    // 22. TELEGRAM: hisobni botga ulash
+    // =====================================================================
+    async function openTelegramModal() {
+      $('qModalTitle').textContent = 'Telegram xabarnomalari';
+      if (!CLOUD) {
+        $('qModalBody').innerHTML = `<p class="text-sm text-slate-700">Telegram bot faqat server (Supabase) rejimida ishlaydi. Namoyish va demo rejimida xabar yuborilmaydi.</p>
+          <ul class="text-xs text-slate-600 list-disc pl-5 space-y-1"><li>Buyurtmachiga: «Avans kutilmoqda», «Protokolingiz tayyor».</li><li>Xodimlarga: o‘z navbatidagi buyurtma kelganda darhol xabar.</li><li>Har kuni 08:30 da «Bugungi navbatingiz»: kutayotgan buyurtmalar, kalibrlash muddati yaqin uskunalar, muddati o‘tgan nomuvofiqliklar.</li></ul>`;
+        openModal('qModal'); return;
+      }
+      $('qModalBody').innerHTML = '<p class="text-sm text-slate-500">Yuklanmoqda…</p>';
+      openModal('qModal');
+      const draw = async () => {
+        const { data: s, error } = await sb.rpc('tg_my_status');
+        if (error) { $('qModalBody').innerHTML = `<p class="text-sm text-rose-700">Telegram sozlanmagan (07_telegram.sql ishga tushirilmagan): ${esc(error.message)}</p>`; return; }
+        if (!s.ready || !s.bot) {
+          $('qModalBody').innerHTML = `<p class="text-sm text-amber-800">Bot hali to‘liq sozlanmagan: ${!s.ready ? 'bot tokeni Supabase Vault’ga kiritilmagan' : ''}${!s.ready && !s.bot ? '; ' : ''}${!s.bot ? 'bot nomi «Sifat → Sozlamalar»da kiritilmagan' : ''}. Administratorga murojaat qiling.</p>`;
+          return;
+        }
+        if (s.linked) {
+          $('qModalBody').innerHTML = `<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-900">✅ Telegram ulangan${s.username ? ': <b>@' + esc(s.username) + '</b>' : ''}. Xabarlar <b>@${esc(s.bot)}</b> boti orqali keladi.</div>
+            <p class="text-xs text-slate-500">Botda: <code>/navbat</code> — bugungi ishlarim, <code>/stop</code> — xabarlarni o‘chirish.</p>
+            <div class="flex justify-end gap-2 pt-2"><button type="button" id="tgTest" class="px-3.5 py-2 rounded-lg border border-slate-300 text-sm cursor-pointer">Sinov xabari</button>
+              <button type="button" id="tgUnlink" class="px-3.5 py-2 rounded-lg border border-rose-300 text-rose-700 text-sm font-semibold cursor-pointer">Uzish</button></div>`;
+          bindClick('tgTest', async () => { const { data, error } = await sb.rpc('tg_test'); showToast(error ? error.message : data ? 'Sinov xabari yuborildi — Telegram’ni tekshiring.' : 'Ulanmagan.', error ? 'error' : 'success'); });
+          bindClick('tgUnlink', async () => { if (!confirm('Telegram xabarnomalari o‘chirilsinmi?')) return; const { error } = await sb.rpc('tg_unlink'); if (error) showToast(error.message, 'error'); else { showToast('Uzildi.'); draw(); } });
+          return;
+        }
+        const { data: c, error: e2 } = await sb.rpc('tg_link_code');
+        if (e2) { $('qModalBody').innerHTML = `<p class="text-sm text-rose-700">${esc(e2.message)}</p>`; return; }
+        const link = `https://t.me/${encodeURIComponent(c.bot)}?start=${encodeURIComponent(c.code)}`;
+        $('qModalBody').innerHTML = `<div class="grid sm:grid-cols-[auto_1fr] gap-4 items-center">
+            <div class="p-2 bg-white border border-slate-200 rounded-xl">${qrSvg(link, 'w-36 h-36')}</div>
+            <div class="space-y-2 text-sm">
+              <p><b>1.</b> Telefonda QR-kodni skanerlang yoki tugmani bosing.</p>
+              <a href="${esc(link)}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold">✈️ @${esc(c.bot)} ni ochish</a>
+              <p><b>2.</b> Telegram’da <b>«Start»</b> tugmasini bosing.</p>
+              <p class="text-xs text-slate-500">Bir martalik kod: <code class="font-mono font-bold">${esc(c.code)}</code> • 15 daqiqa amal qiladi. Bot bir daqiqa ichida «Ulandi» deb javob beradi.</p>
+            </div></div>
+          <div class="flex justify-end pt-2"><button type="button" id="tgCheck" class="px-3.5 py-2 rounded-lg bg-blue-700 text-white text-sm font-semibold cursor-pointer">Ulandimi? Tekshirish</button></div>`;
+        bindClick('tgCheck', draw);
+      };
+      try { await draw(); } catch (e) { $('qModalBody').innerHTML = `<p class="text-sm text-rose-700">${esc(e.message || e)}</p>`; }
+    }
+
     // ---- Dala va sifat bo'limlari: hodisalar ----
+    bindClick('btnTelegram', openTelegramModal);
     $('fdOrder').addEventListener('change', e => { fieldUi.orderId = e.target.value; $('fdBulk').value = ''; renderField(); });
     $('fdStaff').addEventListener('change', e => { fieldUi.staffId = e.target.value; });
     document.querySelectorAll('.fd-inp').forEach(i => i.addEventListener('input', fieldPreview));
