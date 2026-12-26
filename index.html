@@ -69,7 +69,7 @@
           <button id="btnPresentTop" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer" title="Барча ролларни намунавий маълумотлар билан кўрсатиш">🎬 <span class="hidden sm:inline">Намойиш</span></button>
           <button id="btnOpenVerifyModal" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
             <svg class="w-4 h-4 text-blue-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-            <span class="hidden sm:inline">QR Текширув</span>
+            <span id="verifyBtnLabel" class="hidden sm:inline">QR Текширув</span>
           </button>
           <button id="btnNewOrderTop" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
@@ -1723,7 +1723,12 @@
       $('modeBadge').textContent = CLOUD ? 'Сервер: Supabase' : PRESENT ? 'Намойиш режими' : 'Демо режим';
       $('modeBadge').className = `inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border ${CLOUD ? 'bg-blue-50 text-blue-700 border-blue-200' : 'bg-amber-50 text-amber-800 border-amber-200'}`;
       $('modeBadge').title = CLOUD ? 'Маълумотлар Supabase серверида сақланади' : 'Маълумотлар фақат шу браузерда сақланади (синов учун)';
-      $('btnNewOrderTop').classList.toggle('hidden', !CAN_CREATE_ORDER.includes(r));
+      // Yuqoridagi «Yangi buyurtma» — buyurtmachi va qabul bo'limi uchun (rahbariyat katalog orqali kirita oladi)
+      $('btnNewOrderTop').classList.toggle('hidden', !['client', 'dispatcher'].includes(r));
+      // QR tekshiruv — tashqi foydalanuvchilar uchun to'liq tugma, xodimlarda kichik belgi
+      const internalHdr = !['guest', 'client'].includes(r);
+      $('verifyBtnLabel').classList.toggle('sm:inline', !internalHdr);
+      $('btnOpenVerifyModal').title = 'Protokol haqiqiyligini QR / raqam bo‘yicha tekshirish';
       $('normImportLabel').classList.toggle('hidden', !CAN_IMPORT_NORMS.includes(r));
       $('closeAuthModal').classList.toggle('hidden', !u);
 
