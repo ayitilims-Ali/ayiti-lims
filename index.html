@@ -36,7 +36,196 @@
     /* Yuqori menyu: kompyuterda sig'masa keyingi qatorga o'tadi, telefonda suriladi */
     #mainNav { flex-wrap: wrap; overflow-x: visible; }
     @media (max-width: 767px) { #mainNav { flex-wrap: nowrap; overflow-x: auto; } }
-  </style>
+
+    /* ---- Tun rejimi (html.dark) — hujjat varaqlari (.print-area) oq qoladi ---- */
+    html.dark body:not(.print-area, .print-area *) { background-color: #0b1220; color: #cbd5e1; }
+    html.dark .bg-white:not(.print-area, .print-area *) { background-color: #162033; }
+    html.dark .bg-slate-50:not(.print-area, .print-area *) { background-color: #111a2b; }
+    html.dark .bg-slate-100:not(.print-area, .print-area *) { background-color: #1c273b; }
+    html.dark .bg-slate-200:not(.print-area, .print-area *) { background-color: #2a364b; }
+    html.dark .bg-gray-50:not(.print-area, .print-area *) { background-color: #111a2b; }
+    html.dark .bg-gray-100:not(.print-area, .print-area *) { background-color: #1c273b; }
+    html.dark .text-slate-900:not(.print-area, .print-area *) { color: #f1f5f9; }
+    html.dark .text-slate-800:not(.print-area, .print-area *) { color: #e2e8f0; }
+    html.dark .text-slate-700:not(.print-area, .print-area *) { color: #d6dee9; }
+    html.dark .text-slate-600:not(.print-area, .print-area *) { color: #b8c3d3; }
+    html.dark .text-slate-500:not(.print-area, .print-area *) { color: #95a3b8; }
+    html.dark .text-slate-400:not(.print-area, .print-area *) { color: #7c8aa0; }
+    html.dark .text-gray-900:not(.print-area, .print-area *) { color: #f1f5f9; }
+    html.dark .text-gray-700:not(.print-area, .print-area *) { color: #d6dee9; }
+    html.dark .text-gray-600:not(.print-area, .print-area *) { color: #b8c3d3; }
+    html.dark .text-gray-500:not(.print-area, .print-area *) { color: #95a3b8; }
+    html.dark .border-slate-100:not(.print-area, .print-area *) { border-color: #2d3a52; }
+    html.dark .border-slate-200:not(.print-area, .print-area *) { border-color: #2d3a52; }
+    html.dark .border-slate-300:not(.print-area, .print-area *) { border-color: #2d3a52; }
+    html.dark .border-gray-200:not(.print-area, .print-area *) { border-color: #2d3a52; }
+    html.dark .border-gray-300:not(.print-area, .print-area *) { border-color: #2d3a52; }
+    html.dark .divide-slate-100:not(.print-area, .print-area *), html.dark .divide-slate-100:not(.print-area, .print-area *) > * { border-color: #2d3a52; }
+    html.dark .divide-slate-200:not(.print-area, .print-area *), html.dark .divide-slate-200:not(.print-area, .print-area *) > * { border-color: #2d3a52; }
+    html.dark .hover\:bg-slate-50:hover:not(.print-area, .print-area *), html.dark .hover\:bg-slate-100:hover:not(.print-area, .print-area *), html.dark .hover\:bg-white:hover:not(.print-area, .print-area *) { background-color: #24324a; }
+    html.dark .bg-blue-50:not(.print-area, .print-area *) { background-color: rgba(59,130,246,0.12); }
+    html.dark .bg-blue-100:not(.print-area, .print-area *) { background-color: rgba(59,130,246,0.20); }
+    html.dark .hover\:bg-blue-50:hover:not(.print-area, .print-area *), html.dark .hover\:bg-blue-100:hover:not(.print-area, .print-area *) { background-color: rgba(59,130,246,0.25); }
+    html.dark .text-blue-700:not(.print-area, .print-area *) { color: #93c5fd; }
+    html.dark .text-blue-800:not(.print-area, .print-area *) { color: #93c5fd; }
+    html.dark .text-blue-900:not(.print-area, .print-area *) { color: #93c5fd; }
+    html.dark .border-blue-100:not(.print-area, .print-area *) { border-color: rgba(59,130,246,0.40); }
+    html.dark .border-blue-200:not(.print-area, .print-area *) { border-color: rgba(59,130,246,0.40); }
+    html.dark .border-blue-300:not(.print-area, .print-area *) { border-color: rgba(59,130,246,0.40); }
+    html.dark .bg-emerald-50:not(.print-area, .print-area *) { background-color: rgba(16,185,129,0.12); }
+    html.dark .bg-emerald-100:not(.print-area, .print-area *) { background-color: rgba(16,185,129,0.20); }
+    html.dark .hover\:bg-emerald-50:hover:not(.print-area, .print-area *), html.dark .hover\:bg-emerald-100:hover:not(.print-area, .print-area *) { background-color: rgba(16,185,129,0.25); }
+    html.dark .text-emerald-700:not(.print-area, .print-area *) { color: #6ee7b7; }
+    html.dark .text-emerald-800:not(.print-area, .print-area *) { color: #6ee7b7; }
+    html.dark .text-emerald-900:not(.print-area, .print-area *) { color: #6ee7b7; }
+    html.dark .border-emerald-100:not(.print-area, .print-area *) { border-color: rgba(16,185,129,0.40); }
+    html.dark .border-emerald-200:not(.print-area, .print-area *) { border-color: rgba(16,185,129,0.40); }
+    html.dark .border-emerald-300:not(.print-area, .print-area *) { border-color: rgba(16,185,129,0.40); }
+    html.dark .bg-amber-50:not(.print-area, .print-area *) { background-color: rgba(245,158,11,0.12); }
+    html.dark .bg-amber-100:not(.print-area, .print-area *) { background-color: rgba(245,158,11,0.20); }
+    html.dark .hover\:bg-amber-50:hover:not(.print-area, .print-area *), html.dark .hover\:bg-amber-100:hover:not(.print-area, .print-area *) { background-color: rgba(245,158,11,0.25); }
+    html.dark .text-amber-700:not(.print-area, .print-area *) { color: #fcd34d; }
+    html.dark .text-amber-800:not(.print-area, .print-area *) { color: #fcd34d; }
+    html.dark .text-amber-900:not(.print-area, .print-area *) { color: #fcd34d; }
+    html.dark .border-amber-100:not(.print-area, .print-area *) { border-color: rgba(245,158,11,0.40); }
+    html.dark .border-amber-200:not(.print-area, .print-area *) { border-color: rgba(245,158,11,0.40); }
+    html.dark .border-amber-300:not(.print-area, .print-area *) { border-color: rgba(245,158,11,0.40); }
+    html.dark .bg-rose-50:not(.print-area, .print-area *) { background-color: rgba(244,63,94,0.12); }
+    html.dark .bg-rose-100:not(.print-area, .print-area *) { background-color: rgba(244,63,94,0.20); }
+    html.dark .hover\:bg-rose-50:hover:not(.print-area, .print-area *), html.dark .hover\:bg-rose-100:hover:not(.print-area, .print-area *) { background-color: rgba(244,63,94,0.25); }
+    html.dark .text-rose-700:not(.print-area, .print-area *) { color: #fda4af; }
+    html.dark .text-rose-800:not(.print-area, .print-area *) { color: #fda4af; }
+    html.dark .text-rose-900:not(.print-area, .print-area *) { color: #fda4af; }
+    html.dark .border-rose-100:not(.print-area, .print-area *) { border-color: rgba(244,63,94,0.40); }
+    html.dark .border-rose-200:not(.print-area, .print-area *) { border-color: rgba(244,63,94,0.40); }
+    html.dark .border-rose-300:not(.print-area, .print-area *) { border-color: rgba(244,63,94,0.40); }
+    html.dark .bg-sky-50:not(.print-area, .print-area *) { background-color: rgba(14,165,233,0.12); }
+    html.dark .bg-sky-100:not(.print-area, .print-area *) { background-color: rgba(14,165,233,0.20); }
+    html.dark .hover\:bg-sky-50:hover:not(.print-area, .print-area *), html.dark .hover\:bg-sky-100:hover:not(.print-area, .print-area *) { background-color: rgba(14,165,233,0.25); }
+    html.dark .text-sky-700:not(.print-area, .print-area *) { color: #7dd3fc; }
+    html.dark .text-sky-800:not(.print-area, .print-area *) { color: #7dd3fc; }
+    html.dark .text-sky-900:not(.print-area, .print-area *) { color: #7dd3fc; }
+    html.dark .border-sky-100:not(.print-area, .print-area *) { border-color: rgba(14,165,233,0.40); }
+    html.dark .border-sky-200:not(.print-area, .print-area *) { border-color: rgba(14,165,233,0.40); }
+    html.dark .border-sky-300:not(.print-area, .print-area *) { border-color: rgba(14,165,233,0.40); }
+    html.dark .bg-indigo-50:not(.print-area, .print-area *) { background-color: rgba(99,102,241,0.12); }
+    html.dark .bg-indigo-100:not(.print-area, .print-area *) { background-color: rgba(99,102,241,0.20); }
+    html.dark .hover\:bg-indigo-50:hover:not(.print-area, .print-area *), html.dark .hover\:bg-indigo-100:hover:not(.print-area, .print-area *) { background-color: rgba(99,102,241,0.25); }
+    html.dark .text-indigo-700:not(.print-area, .print-area *) { color: #a5b4fc; }
+    html.dark .text-indigo-800:not(.print-area, .print-area *) { color: #a5b4fc; }
+    html.dark .text-indigo-900:not(.print-area, .print-area *) { color: #a5b4fc; }
+    html.dark .border-indigo-100:not(.print-area, .print-area *) { border-color: rgba(99,102,241,0.40); }
+    html.dark .border-indigo-200:not(.print-area, .print-area *) { border-color: rgba(99,102,241,0.40); }
+    html.dark .border-indigo-300:not(.print-area, .print-area *) { border-color: rgba(99,102,241,0.40); }
+    html.dark .bg-violet-50:not(.print-area, .print-area *) { background-color: rgba(139,92,246,0.12); }
+    html.dark .bg-violet-100:not(.print-area, .print-area *) { background-color: rgba(139,92,246,0.20); }
+    html.dark .hover\:bg-violet-50:hover:not(.print-area, .print-area *), html.dark .hover\:bg-violet-100:hover:not(.print-area, .print-area *) { background-color: rgba(139,92,246,0.25); }
+    html.dark .text-violet-700:not(.print-area, .print-area *) { color: #c4b5fd; }
+    html.dark .text-violet-800:not(.print-area, .print-area *) { color: #c4b5fd; }
+    html.dark .text-violet-900:not(.print-area, .print-area *) { color: #c4b5fd; }
+    html.dark .border-violet-100:not(.print-area, .print-area *) { border-color: rgba(139,92,246,0.40); }
+    html.dark .border-violet-200:not(.print-area, .print-area *) { border-color: rgba(139,92,246,0.40); }
+    html.dark .border-violet-300:not(.print-area, .print-area *) { border-color: rgba(139,92,246,0.40); }
+    html.dark .bg-purple-50:not(.print-area, .print-area *) { background-color: rgba(168,85,247,0.12); }
+    html.dark .bg-purple-100:not(.print-area, .print-area *) { background-color: rgba(168,85,247,0.20); }
+    html.dark .hover\:bg-purple-50:hover:not(.print-area, .print-area *), html.dark .hover\:bg-purple-100:hover:not(.print-area, .print-area *) { background-color: rgba(168,85,247,0.25); }
+    html.dark .text-purple-700:not(.print-area, .print-area *) { color: #d8b4fe; }
+    html.dark .text-purple-800:not(.print-area, .print-area *) { color: #d8b4fe; }
+    html.dark .text-purple-900:not(.print-area, .print-area *) { color: #d8b4fe; }
+    html.dark .border-purple-100:not(.print-area, .print-area *) { border-color: rgba(168,85,247,0.40); }
+    html.dark .border-purple-200:not(.print-area, .print-area *) { border-color: rgba(168,85,247,0.40); }
+    html.dark .border-purple-300:not(.print-area, .print-area *) { border-color: rgba(168,85,247,0.40); }
+    html.dark .bg-orange-50:not(.print-area, .print-area *) { background-color: rgba(249,115,22,0.12); }
+    html.dark .bg-orange-100:not(.print-area, .print-area *) { background-color: rgba(249,115,22,0.20); }
+    html.dark .hover\:bg-orange-50:hover:not(.print-area, .print-area *), html.dark .hover\:bg-orange-100:hover:not(.print-area, .print-area *) { background-color: rgba(249,115,22,0.25); }
+    html.dark .text-orange-700:not(.print-area, .print-area *) { color: #fdba74; }
+    html.dark .text-orange-800:not(.print-area, .print-area *) { color: #fdba74; }
+    html.dark .text-orange-900:not(.print-area, .print-area *) { color: #fdba74; }
+    html.dark .border-orange-100:not(.print-area, .print-area *) { border-color: rgba(249,115,22,0.40); }
+    html.dark .border-orange-200:not(.print-area, .print-area *) { border-color: rgba(249,115,22,0.40); }
+    html.dark .border-orange-300:not(.print-area, .print-area *) { border-color: rgba(249,115,22,0.40); }
+    html.dark .bg-teal-50:not(.print-area, .print-area *) { background-color: rgba(20,184,166,0.12); }
+    html.dark .bg-teal-100:not(.print-area, .print-area *) { background-color: rgba(20,184,166,0.20); }
+    html.dark .hover\:bg-teal-50:hover:not(.print-area, .print-area *), html.dark .hover\:bg-teal-100:hover:not(.print-area, .print-area *) { background-color: rgba(20,184,166,0.25); }
+    html.dark .text-teal-700:not(.print-area, .print-area *) { color: #5eead4; }
+    html.dark .text-teal-800:not(.print-area, .print-area *) { color: #5eead4; }
+    html.dark .text-teal-900:not(.print-area, .print-area *) { color: #5eead4; }
+    html.dark .border-teal-100:not(.print-area, .print-area *) { border-color: rgba(20,184,166,0.40); }
+    html.dark .border-teal-200:not(.print-area, .print-area *) { border-color: rgba(20,184,166,0.40); }
+    html.dark .border-teal-300:not(.print-area, .print-area *) { border-color: rgba(20,184,166,0.40); }
+    html.dark .bg-cyan-50:not(.print-area, .print-area *) { background-color: rgba(6,182,212,0.12); }
+    html.dark .bg-cyan-100:not(.print-area, .print-area *) { background-color: rgba(6,182,212,0.20); }
+    html.dark .hover\:bg-cyan-50:hover:not(.print-area, .print-area *), html.dark .hover\:bg-cyan-100:hover:not(.print-area, .print-area *) { background-color: rgba(6,182,212,0.25); }
+    html.dark .text-cyan-700:not(.print-area, .print-area *) { color: #67e8f9; }
+    html.dark .text-cyan-800:not(.print-area, .print-area *) { color: #67e8f9; }
+    html.dark .text-cyan-900:not(.print-area, .print-area *) { color: #67e8f9; }
+    html.dark .border-cyan-100:not(.print-area, .print-area *) { border-color: rgba(6,182,212,0.40); }
+    html.dark .border-cyan-200:not(.print-area, .print-area *) { border-color: rgba(6,182,212,0.40); }
+    html.dark .border-cyan-300:not(.print-area, .print-area *) { border-color: rgba(6,182,212,0.40); }
+    html.dark .bg-green-50:not(.print-area, .print-area *) { background-color: rgba(34,197,94,0.12); }
+    html.dark .bg-green-100:not(.print-area, .print-area *) { background-color: rgba(34,197,94,0.20); }
+    html.dark .hover\:bg-green-50:hover:not(.print-area, .print-area *), html.dark .hover\:bg-green-100:hover:not(.print-area, .print-area *) { background-color: rgba(34,197,94,0.25); }
+    html.dark .text-green-700:not(.print-area, .print-area *) { color: #86efac; }
+    html.dark .text-green-800:not(.print-area, .print-area *) { color: #86efac; }
+    html.dark .text-green-900:not(.print-area, .print-area *) { color: #86efac; }
+    html.dark .border-green-100:not(.print-area, .print-area *) { border-color: rgba(34,197,94,0.40); }
+    html.dark .border-green-200:not(.print-area, .print-area *) { border-color: rgba(34,197,94,0.40); }
+    html.dark .border-green-300:not(.print-area, .print-area *) { border-color: rgba(34,197,94,0.40); }
+    html.dark .bg-red-50:not(.print-area, .print-area *) { background-color: rgba(239,68,68,0.12); }
+    html.dark .bg-red-100:not(.print-area, .print-area *) { background-color: rgba(239,68,68,0.20); }
+    html.dark .hover\:bg-red-50:hover:not(.print-area, .print-area *), html.dark .hover\:bg-red-100:hover:not(.print-area, .print-area *) { background-color: rgba(239,68,68,0.25); }
+    html.dark .text-red-700:not(.print-area, .print-area *) { color: #fca5a5; }
+    html.dark .text-red-800:not(.print-area, .print-area *) { color: #fca5a5; }
+    html.dark .text-red-900:not(.print-area, .print-area *) { color: #fca5a5; }
+    html.dark .border-red-100:not(.print-area, .print-area *) { border-color: rgba(239,68,68,0.40); }
+    html.dark .border-red-200:not(.print-area, .print-area *) { border-color: rgba(239,68,68,0.40); }
+    html.dark .border-red-300:not(.print-area, .print-area *) { border-color: rgba(239,68,68,0.40); }
+    html.dark .bg-yellow-50:not(.print-area, .print-area *) { background-color: rgba(234,179,8,0.12); }
+    html.dark .bg-yellow-100:not(.print-area, .print-area *) { background-color: rgba(234,179,8,0.20); }
+    html.dark .hover\:bg-yellow-50:hover:not(.print-area, .print-area *), html.dark .hover\:bg-yellow-100:hover:not(.print-area, .print-area *) { background-color: rgba(234,179,8,0.25); }
+    html.dark .text-yellow-700:not(.print-area, .print-area *) { color: #fde047; }
+    html.dark .text-yellow-800:not(.print-area, .print-area *) { color: #fde047; }
+    html.dark .text-yellow-900:not(.print-area, .print-area *) { color: #fde047; }
+    html.dark .border-yellow-100:not(.print-area, .print-area *) { border-color: rgba(234,179,8,0.40); }
+    html.dark .border-yellow-200:not(.print-area, .print-area *) { border-color: rgba(234,179,8,0.40); }
+    html.dark .border-yellow-300:not(.print-area, .print-area *) { border-color: rgba(234,179,8,0.40); }
+    html.dark input:not(.print-area, .print-area *), html.dark select:not(.print-area, .print-area *), html.dark textarea:not(.print-area, .print-area *) { background-color: #0f1829; color: #e2e8f0; border-color: #33425c; }
+    html.dark input:disabled:not(.print-area, .print-area *), html.dark select:disabled:not(.print-area, .print-area *), html.dark textarea:disabled:not(.print-area, .print-area *) { background-color: #1a2436; color: #8b98ad; }
+    html.dark input::placeholder, html.dark textarea::placeholder { color: #6b7a92; }
+    html.dark .shadow-sm:not(.print-area, .print-area *), html.dark .shadow:not(.print-area, .print-area *), html.dark .shadow-md:not(.print-area, .print-area *) { box-shadow: 0 1px 2px rgba(0,0,0,.5); }
+    html.dark .custom-scroll::-webkit-scrollbar-thumb { background: #33425c; }
+    html.dark { color-scheme: dark; }
+    html.dark .from-amber-50:not(.print-area, .print-area *) { background-image: linear-gradient(to right, rgba(245,158,11,.14), rgba(249,115,22,.10)); }
+    html.dark .bg-gradient-to-r.from-blue-50:not(.print-area, .print-area *), html.dark .bg-gradient-to-br.from-blue-50:not(.print-area, .print-area *), html.dark .bg-gradient-to-r.from-slate-50:not(.print-area, .print-area *) { background-image: none; background-color: #162033; }
+    html.dark .print-area { color-scheme: light; }
+    html { transition: background-color .25s ease; }
+    body, header, main, .bg-white { transition: background-color .25s ease, color .25s ease, border-color .25s ease; }
+
+    /* ---- Ikonkalar animatsiyasi ---- */
+    @keyframes icoPop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+    @keyframes icoFloat { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-2px) rotate(-4deg); } }
+    @keyframes icoSpin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+    main svg, header svg, footer svg, .modal svg { transition: transform .25s cubic-bezier(.34,1.56,.64,1), color .2s; }
+    button:hover svg, a:hover svg, [role="button"]:hover svg, label:hover svg { transform: scale(1.15) rotate(-6deg); }
+    button:active svg { transform: scale(.92); }
+    main .rounded-xl > svg, main .rounded-lg > svg, main .rounded-full > svg { animation: icoPop .45s ease-out both; }
+    #brandHome .brand-ico svg { animation: icoFloat 4s ease-in-out infinite; }
+    #brandHome:hover .brand-ico { transform: rotate(-8deg) scale(1.06); }
+    #brandHome .brand-ico { transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+    #btnTheme:hover svg { animation: icoSpin .6s ease-in-out; }
+    .nav-btn { transition: background-color .2s, color .2s, transform .15s; }
+    .nav-btn:active { transform: scale(.97); }
+    footer .foot-dim { color: #b9c8e6; }
+    footer .foot-link:hover { color: #ffffff; }
+    footer h3 { color: #ffffff; }
+    .foot-stat { transition: transform .2s, background-color .2s; }
+    .foot-stat:hover { transform: translateY(-2px); background-color: rgba(255,255,255,.09); }
+    @keyframes pulseDot { 0%, 100% { box-shadow: 0 0 0 0 rgba(52,211,153,.6); } 50% { box-shadow: 0 0 0 6px rgba(52,211,153,0); } }
+    .live-dot { animation: pulseDot 2s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+    </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900">
 
@@ -44,8 +233,8 @@
   <header class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-wrap items-center justify-between gap-3 py-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-900 to-blue-600 text-white flex items-center justify-center shadow-sm shrink-0">
+        <div id="brandHome" role="button" tabindex="0" title="Бош саҳифа" class="flex items-center gap-3 cursor-pointer select-none rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+          <div class="brand-ico w-10 h-10 rounded-xl bg-gradient-to-br from-blue-900 to-blue-600 text-white flex items-center justify-center shadow-sm shrink-0">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
             </svg>
@@ -61,6 +250,14 @@
         </div>
 
         <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+          <div class="flex items-center gap-1.5" data-notr>
+            <select id="langSel" aria-label="Til / Тил" class="text-xs font-semibold border border-slate-300 rounded-lg bg-white text-slate-700 px-2 py-2 cursor-pointer" title="Til / Тил">
+              <option value="cyr">Ўзбекча (кирилл)</option>
+              <option value="lat">O‘zbekcha (lotin)</option>
+              <option value="yangi">Özbekça (yangi alifbo)</option>
+            </select>
+            <button id="btnTheme" type="button" class="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer" title="Тунги режим" aria-label="Тунги режим"></button>
+          </div>
           <div id="userBox" class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
             <div class="w-6 h-6 rounded-full bg-blue-800 text-white text-[11px] font-bold flex items-center justify-center" id="userAvatarInitials">—</div>
             <div class="leading-tight">
@@ -497,6 +694,52 @@
       </div>
     </section>
   </main>
+
+  <footer class="no-print mt-10" style="background:#0c2350;color:#dbe4f5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" style="padding-top:40px;padding-bottom:24px">
+      <div class="grid gap-8 md:grid-cols-3">
+        <div>
+          <h3 class="font-bold text-white text-base">AYITI LIMS</h3>
+          <p class="mt-3 text-sm leading-relaxed foot-dim">Автомобиль йўллари илмий-тадқиқот институти синов лабораториясининг ахборот тизими: буюртмадан тасдиқланган протоколгача (ISO/IEC 17025).</p>
+          <p class="mt-3 text-sm italic foot-dim">«Ҳар бир натижа — ишончли ва текширса бўладиган.»</p>
+          <a href="https://t.me/ayiti_lims_bot" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-blue-200">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M9.04 15.47l-.37 5.22c.53 0 .76-.23 1.04-.5l2.5-2.39 5.18 3.79c.95.52 1.62.25 1.88-.88l3.4-15.93c.31-1.4-.5-1.95-1.42-1.61L1.3 10.85c-1.36.53-1.34 1.29-.23 1.63l5.1 1.59L18 6.7c.56-.37 1.07-.17.65.2"/></svg>
+            Telegram: @ayiti_lims_bot
+          </a>
+        </div>
+        <div>
+          <h3 class="font-bold text-white text-base">Бўлимлар</h3>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><button type="button" data-foot-tab="catalog" class="foot-link foot-dim cursor-pointer">Хизматлар каталоги</button></li>
+            <li><button type="button" data-foot-tab="orders" class="foot-link foot-dim cursor-pointer">Буюртмалар</button></li>
+            <li><button type="button" data-foot-tab="lab" class="foot-link foot-dim cursor-pointer">Синовлар</button></li>
+            <li><button type="button" data-foot-tab="quality" class="foot-link foot-dim cursor-pointer">Сифат (ISO)</button></li>
+            <li><button type="button" id="footVerify" class="foot-link foot-dim cursor-pointer">Протоколни QR бўйича текшириш</button></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold text-white text-base">Фойдали ҳаволалар</h3>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a class="foot-link foot-dim" target="_blank" rel="noopener" href="https://gov.uz/oz/uzavtoyul">Автомобиль йўллари қўмитаси</a></li>
+            <li><a class="foot-link foot-dim" target="_blank" rel="noopener" href="https://akkred.uz">Ўзбекистон аккредитация маркази</a></li>
+            <li><a class="foot-link foot-dim" target="_blank" rel="noopener" href="https://avtoyulnorma.uz">Avtoyulnorma.uz — меъёрий ҳужжатлар</a></li>
+            <li><a class="foot-link foot-dim" target="_blank" rel="noopener" href="https://avtoyulilm.uz">Avtoyulilm.uz — ўқув ва сертификатлаш</a></li>
+            <li><a class="foot-link foot-dim" target="_blank" rel="noopener" href="https://lex.uz">Lex.uz — қонунчилик маълумотлари базаси</a></li>
+          </ul>
+        </div>
+      </div>
+      <div id="footStats" class="hidden mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="foot-stat rounded-xl px-4 py-3" style="border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05)"><div class="flex items-center gap-2"><span class="live-dot" style="width:10px;height:10px;border-radius:9999px;background:#34d399;display:inline-block"></span><span id="statOnline" class="text-2xl font-bold text-white">—</span></div><div class="text-xs foot-dim mt-1">Ҳозир сайтда</div></div>
+        <div class="foot-stat rounded-xl px-4 py-3" style="border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05)"><div id="statToday" class="text-2xl font-bold text-white">—</div><div class="text-xs foot-dim mt-1">Бугун ташриф буюрди</div></div>
+        <div class="foot-stat rounded-xl px-4 py-3" style="border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05)"><div id="statVisitors" class="text-2xl font-bold text-white">—</div><div class="text-xs foot-dim mt-1">Жами ташриф буюрувчилар</div></div>
+        <div class="foot-stat rounded-xl px-4 py-3" style="border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05)"><div id="statViews" class="text-2xl font-bold text-white">—</div><div class="text-xs foot-dim mt-1">Жами кўришлар</div></div>
+      </div>
+      <div class="mt-8 pt-4 flex flex-wrap justify-between gap-2 text-xs foot-dim" style="border-top:1px solid rgba(255,255,255,.12)">
+        <span>© <span id="footYear">2026</span> Автомобиль йўллари илмий-тадқиқот институти · ISO/IEC 17025</span>
+        <span>«Рақамли Ўзбекистон — 2030» стратегияси асосида</span>
+      </div>
+    </div>
+  </footer>
 
   <!-- MODAL: NEW ORDER -->
   <div id="newOrderModal" class="modal fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
@@ -4971,6 +5214,220 @@
     });
     window.addEventListener('offline', renderFieldStatus);
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+
+    // =====================================================================
+    // 18. TIL (кирилл / lotin / yangi alifbo), KUN-TUN REJIMI, FOOTER
+    // =====================================================================
+    const LANGS = { cyr: 'Ўзбекча (кирилл)', lat: "O‘zbekcha (lotin)", yangi: 'Özbekça (yangi alifbo)' };
+    const UI_LANG_KEY = 'ayiti_lang', UI_THEME_KEY = 'ayiti_theme';
+    let uiLang = (() => { try { const v = localStorage.getItem(UI_LANG_KEY); return LANGS[v] ? v : 'cyr'; } catch { return 'cyr'; } })();
+
+    const CYR_VOWELS = 'аеёиоуўэюяАЕЁИОУЎЭЮЯ';
+    const CYR_MAP = {
+      'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'д': 'd', 'ё': 'yo', 'ж': 'j', 'з': 'z', 'и': 'i', 'й': 'y', 'к': 'k', 'л': 'l',
+      'м': 'm', 'н': 'n', 'о': 'o', 'п': 'p', 'р': 'r', 'с': 's', 'т': 't', 'у': 'u', 'ф': 'f', 'х': 'x', 'ч': 'ch', 'ш': 'sh',
+      'щ': 'sh', 'ъ': 'ʼ', 'ы': 'i', 'ь': '', 'э': 'e', 'ю': 'yu', 'я': 'ya', 'ў': 'oʻ', 'қ': 'q', 'ғ': 'gʻ', 'ҳ': 'h'
+    };
+    const YANGI_OVR = { 'ч': 'ç', 'ш': 'ş', 'щ': 'ş', 'ў': 'ö', 'ғ': 'ğ' };
+    const isCyrUpper = c => c && c !== c.toLowerCase() && /[А-ЯЁЎҚҒҲ]/.test(c);
+    const isLetter = c => !!c && /[A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ]/.test(c);
+    function cyrToLat(str, yangi) {
+      if (!/[А-Яа-яЁёЎўҚқҒғҲҳ]/.test(str)) {
+        return yangi ? str.replace(/([OoGg])[‘ʻ’]/g, (m, a) => ({ O: 'Ö', o: 'ö', G: 'Ğ', g: 'ğ' })[a]) : str;
+      }
+      let out = '';
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i], lo = ch.toLowerCase();
+        let t;
+        if (lo === 'ъ' && /[бБ]/.test(str[i - 1] || '') && /[еёюяЕЁЮЯ]/.test(str[i + 1] || '')) continue;
+        if (lo === 'е') {
+          const prev = str[i - 1];
+          t = (!prev || !isLetter(prev) || CYR_VOWELS.includes(prev) || 'ъьЪЬ'.includes(prev)) ? 'ye' : 'e';
+        } else if (lo === 'ц') {
+          const prev = str[i - 1];
+          t = (prev && CYR_VOWELS.includes(prev)) ? 'ts' : 's';
+        } else if (yangi && YANGI_OVR[lo]) t = YANGI_OVR[lo];
+        else if (CYR_MAP[lo] !== undefined) t = CYR_MAP[lo];
+        else { out += ch; continue; }
+        if (ch !== lo && t) {
+          const next = str[i + 1], prev = str[i - 1];
+          const allCaps = isCyrUpper(next) || (isCyrUpper(prev) && !(next && isLetter(next) && next === next.toLowerCase()));
+          t = allCaps ? t.toUpperCase() : t[0].toUpperCase() + t.slice(1);
+        }
+        out += t;
+      }
+      return out;
+    }
+    const RU_ONLY = /[ыщЫЩ]/;   // ruscha matn (protokol) o'girilmaydi
+    function trText(s) {
+      if (uiLang === 'cyr' || !s || RU_ONLY.test(s)) return s;
+      return cyrToLat(s, uiLang === 'yangi');
+    }
+    window.trText = trText;
+
+    const TR_ATTRS = ['placeholder', 'title', 'aria-label'];
+    const trOrig = new WeakMap();      // text node -> asl matn
+    const trOut = new WeakMap();       // text node -> biz yozgan matn
+    const trAttrOrig = new WeakMap();  // element -> {attr: asl}
+    const trAttrOut = new WeakMap();
+    function trSkip(el) {
+      return !el || el.closest('script,style,textarea,[data-notr],#protocolModal,[contenteditable="true"]');
+    }
+    function trNode(n) {
+      const p = n.parentElement;
+      if (trSkip(p)) return;
+      if (trOut.get(n) !== n.data) trOrig.set(n, n.data);   // ilova matnni yangiladi
+      const orig = trOrig.get(n);
+      const out = trText(orig);
+      trOut.set(n, out);
+      if (n.data !== out) n.data = out;
+    }
+    function trEl(el) {
+      if (trSkip(el)) return;
+      let o = trAttrOrig.get(el), w = trAttrOut.get(el);
+      if (!o) { o = {}; w = {}; trAttrOrig.set(el, o); trAttrOut.set(el, w); }
+      TR_ATTRS.forEach(a => {
+        if (!el.hasAttribute(a)) return;
+        const v = el.getAttribute(a);
+        if (w[a] !== v) o[a] = v;
+        const out = trText(o[a]);
+        w[a] = out;
+        if (v !== out) el.setAttribute(a, out);
+      });
+    }
+    function trTree(root) {
+      if (!root) return;
+      if (root.nodeType === 3) { trNode(root); return; }
+      if (root.nodeType !== 1) return;
+      if (TR_ATTRS.some(a => root.hasAttribute(a))) trEl(root);
+      const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+      let n;
+      while ((n = tw.nextNode())) {
+        if (n.nodeType === 3) { if (/[^\s]/.test(n.data)) trNode(n); }
+        else if (TR_ATTRS.some(a => n.hasAttribute(a))) trEl(n);
+      }
+    }
+    let trObserver = null, docTitleOrig = document.title;
+    function applyLang() {
+      document.documentElement.lang = uiLang === 'cyr' ? 'uz-Cyrl' : 'uz-Latn';
+      document.title = trText(docTitleOrig);
+      trTree(document.body);
+      if (!trObserver) {
+        trObserver = new MutationObserver(muts => {
+          if (uiLang === 'cyr' && !muts.length) return;
+          muts.forEach(m => {
+            if (m.type === 'characterData') trNode(m.target);
+            else if (m.type === 'attributes') trEl(m.target);
+            else m.addedNodes.forEach(trTree);
+          });
+        });
+        trObserver.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: TR_ATTRS });
+      }
+      const sel = $('langSel'); if (sel) sel.value = uiLang;
+    }
+    function setLang(v) {
+      if (!LANGS[v]) return;
+      uiLang = v;
+      try { localStorage.setItem(UI_LANG_KEY, v); } catch {}
+      applyLang();
+    }
+    // Brauzer oynalari (alert/confirm/prompt) ham tanlangan yozuvda
+    ['alert', 'confirm', 'prompt'].forEach(fn => {
+      const orig = window[fn].bind(window);
+      window[fn] = (msg, ...rest) => orig(typeof msg === 'string' ? trText(msg) : msg, ...rest);
+    });
+
+    // ---- Kun / tun rejimi ----
+    function applyTheme(t) {
+      const dark = t === 'dark';
+      document.documentElement.classList.toggle('dark', dark);
+      const b = $('btnTheme');
+      if (b) {
+        b.innerHTML = dark
+          ? '<svg class="w-5 h-5 ui-ico" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.36.39l-1.59 1.59M21 12h-2.25m-.39 6.36l-1.59-1.59M12 18.75V21m-4.77-4.23l-1.59 1.59M5.25 12H3m4.23-4.77L5.64 5.64M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>'
+          : '<svg class="w-5 h-5 ui-ico" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 15A9.72 9.72 0 0118 15.75 9.75 9.75 0 018.25 6c0-1.33.27-2.6.75-3.75A9.75 9.75 0 1021.75 15z"/></svg>';
+        const t2 = dark ? 'Кундузги режим' : 'Тунги режим';
+        b.title = t2; b.setAttribute('aria-label', t2);
+      }
+    }
+    let uiTheme = (() => { try { return localStorage.getItem(UI_THEME_KEY) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch { return 'light'; } })();
+
+    // ---- Footer: tashriflar hisoblagichi ----
+    const statsClient = (() => {
+      try {
+        if (sb) return sb;
+        if (SUPABASE_URL && SUPABASE_KEY && window.supabase) return window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false, storageKey: 'ayiti-stats' } });
+      } catch {}
+      return null;
+    })();
+    const visitorId = (() => {
+      try {
+        let v = localStorage.getItem('ayiti_visitor');
+        if (!/^[0-9a-f-]{36}$/.test(v || '')) { v = (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, () => (Math.random() * 16 | 0).toString(16))); localStorage.setItem('ayiti_visitor', v); }
+        return v;
+      } catch { return null; }
+    })();
+    function fmtCount(n) { return Number(n || 0).toLocaleString('ru-RU').replace(/\u00a0/g, ' '); }
+    function showStats(s) {
+      if (!s) return;
+      $('statOnline').textContent = fmtCount(Math.max(1, s.online));
+      $('statToday').textContent = fmtCount(s.today);
+      $('statVisitors').textContent = fmtCount(s.total_visitors);
+      $('statViews').textContent = fmtCount(s.total_views);
+      $('footStats').classList.remove('hidden');
+    }
+    function localStats(newView) {
+      try {
+        const d = new Date().toISOString().slice(0, 10);
+        const st = JSON.parse(localStorage.getItem('ayiti_local_stats') || '{}');
+        if (st.day !== d) { st.day = d; st.today = 1; }
+        st.visitors = st.visitors || 1;
+        if (newView) st.views = (st.views || 0) + 1;
+        localStorage.setItem('ayiti_local_stats', JSON.stringify(st));
+        return { online: 1, today: st.today, total_visitors: st.visitors, total_views: st.views || 1 };
+      } catch { return null; }
+    }
+    async function siteHit(newView) {
+      if (!visitorId) return;
+      if (!statsClient) { showStats(localStats(newView)); return; }
+      try {
+        const { data, error } = await statsClient.rpc('site_hit', { p_visitor: visitorId, p_new_view: newView });
+        if (error) throw error;
+        showStats(data);
+      } catch (e) { console.warn('site_hit', e && e.message); }
+    }
+
+    function initUiExtras() {
+      // Logotip — bosh sahifaga
+      const home = $('brandHome');
+      if (home) {
+        const go = () => { closeAllModalsSafe(); switchTab('dashboard'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        home.addEventListener('click', go);
+        home.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+      }
+      // Tema
+      applyTheme(uiTheme);
+      $('btnTheme')?.addEventListener('click', () => {
+        uiTheme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+        try { localStorage.setItem(UI_THEME_KEY, uiTheme); } catch {}
+        applyTheme(uiTheme);
+      });
+      // Til
+      const sel = $('langSel');
+      if (sel) { sel.value = uiLang; sel.addEventListener('change', () => setLang(sel.value)); }
+      if (uiLang !== 'cyr') applyLang(); else { const s2 = $('langSel'); if (s2) s2.value = 'cyr'; }
+      // Footer
+      document.querySelectorAll('[data-foot-tab]').forEach(b => b.addEventListener('click', () => { switchTab(b.dataset.footTab); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+      $('footVerify')?.addEventListener('click', () => { openModal('verifyModal'); setTimeout(() => $('verifyInput')?.focus(), 50); });
+      $('footYear').textContent = new Date().getFullYear();
+      siteHit(true);
+      setInterval(() => { if (!document.hidden) siteHit(false); }, 60000);
+    }
+    function closeAllModalsSafe() {
+      try { [...modalStack].reverse().forEach(id => { if (id !== 'authModal') closeModal(id); }); } catch {}
+    }
+    try { initUiExtras(); } catch (e) { console.warn('ui extras', e); }
 
     // =====================================================================
     // 17. ISHGA TUSHIRISH
